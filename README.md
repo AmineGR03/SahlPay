@@ -72,7 +72,10 @@ lake/
 │   └── transactions_history.jsonl  # historique généré (50 000 événements)
 ├── notebooks/                      # exploration Jupyter
 └── rapport/
-    └── rapport-jalon1.md           # réponses théoriques + commentaires (Parties 1–3)
+    ├── rapport-jalon1.md           # réponses théoriques + commentaires (Parties 1–3)
+    ├── rapport-jalon1.pdf          # le même rapport mis en page, à rendre
+    ├── build_pdf.py                # Markdown → PDF (Edge headless, sans dépendance lourde)
+    └── captures/                   # copies d'écran à joindre au rapport
 ```
 
 ---
@@ -193,7 +196,24 @@ Options utiles :
 
 ---
 
-## 8. Versions et dépendances
+## 8. Rapport
+
+Le compte rendu du jalon 1 est rédigé en Markdown
+([rapport/rapport-jalon1.md](rapport/rapport-jalon1.md)) et mis en page en PDF :
+
+```bash
+pip install markdown
+python rapport/build_pdf.py --binome "Nom Prénom, Nom Prénom" --encadrant "Nom"
+```
+
+La conversion passe par Microsoft Edge en mode *headless* (présent par défaut
+sous Windows ; `--navigateur` accepte aussi Chrome). Les marqueurs `CAPTURE` et
+`MESURE` surlignés dans le PDF signalent les copies d'écran et les valeurs à
+relever lors de votre propre exécution.
+
+---
+
+## 9. Versions et dépendances
 
 | Dépendance | Version | Usage |
 |---|---|---|
@@ -211,7 +231,7 @@ le cluster fonctionne sans accès réseau une fois construit.
 
 ---
 
-## 9. Échéances
+## 10. Échéances
 
 | Jalon | Contenu | Date |
 |---|---|---|
