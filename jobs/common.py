@@ -1,4 +1,4 @@
-"""Utilitaires partages par les jobs SahlPay (Parties 1 a 3).
+"""Utilitaires partages par les jobs SahlPay (Parties 1 a 6).
 
 Ce module n'est charge que par le driver : il ne contient aucune fonction
 envoyee aux executors (les UDF restent definies dans chaque job).
@@ -17,9 +17,17 @@ MINIO_ENDPOINT = os.environ.get("MINIO_ENDPOINT", "http://minio:9000")
 MINIO_ACCESS_KEY = os.environ.get("MINIO_ACCESS_KEY", "minioadmin")
 MINIO_SECRET_KEY = os.environ.get("MINIO_SECRET_KEY", "minioadmin")
 
+KAFKA_BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "kafka:29092")
+KAFKA_TOPIC = os.environ.get("KAFKA_TOPIC", "transactions")
+
 LAKE = "s3a://lake"
 BRONZE_HISTORY = f"{LAKE}/bronze/history"
+BRONZE_RAW = f"{LAKE}/bronze/transactions_raw"
 SILVER_HISTORY = f"{LAKE}/silver/transactions_history"
+SILVER_CLEAN = f"{LAKE}/silver/transactions_clean"
+GOLD_KPI = f"{LAKE}/gold/kpi_city_10min"
+GOLD_GRAPH = f"{LAKE}/gold/graph_analysis"
+CHECKPOINTS = f"{LAKE}/checkpoints"
 
 
 def build_session(app_name: str, master: str | None = None) -> SparkSession:

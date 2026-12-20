@@ -1,5 +1,6 @@
 # SahlPay.ma - Plateforme Big Data (Ecosysteme Big Data 2, 5eme annee EMSI)
-# Jalon 1 : Parties 1, 2 et 3 (cluster + batch RDD + Spark SQL)
+# Parties 1 a 6 : cluster, batch RDD, Spark SQL, Structured Streaming,
+# pipeline de production et analyse de graphes (GraphX / GraphFrames).
 #
 # Services : Kafka (KRaft) / Spark Master + 2 Workers / MinIO / Jupyter PySpark
 # Lancement : docker compose up -d --build
@@ -113,6 +114,7 @@ services:
       - "7077:7077"    # spark://spark-master:7077
     volumes:
       - ./jobs:/opt/sahlpay/jobs:ro
+      - ./scala:/opt/sahlpay/scala:ro     # code GraphX (Partie 6)
       - ./data:/opt/sahlpay/data
       - ./producer:/opt/sahlpay/producer:ro
       - spark-events:/opt/sahlpay/spark-events

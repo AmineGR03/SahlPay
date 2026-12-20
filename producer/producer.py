@@ -282,6 +282,34 @@ class TransactionGenerator:
 # --------------------------------------------------------------------------
 # Modes de sortie
 # --------------------------------------------------------------------------
+def ecrire_verite_terrain(catalog: Catalog, chemin: str) -> None:
+    """Note les scenarios injectes, pour les confronter a la detection (Partie 6).
+
+    Ce fichier est la verite terrain : il dit quels appareils, quels anneaux et
+    quels comptes collecteurs ont reellement ete fabriques. L'analyse de
+    graphes ne le lit jamais pour detecter : elle s'y compare apres coup.
+    """
+    out = Path(chemin)
+    if out.parent != Path(""):
+        out.parent.mkdir(parents=True, exist_ok=True)
+    verite = {
+        "appareils_partages": sorted(catalog.shared_devices),
+        "comptes_par_appareil": {
+            device: sorted(wallets)
+            for device, wallets in catalog.shared_device_wallets.items()
+        },
+        "anneaux": [sorted(ring) for ring in catalog.rings],
+        "comptes_collecteurs": sorted(catalog.collectors),
+        "seuils_du_generateur": {
+            "comptes_par_appareil_partage": ACCOUNTS_PER_SHARED_DEVICE,
+            "taille_des_anneaux": RING_SIZE,
+            "part_des_transactions_suspectes": FRAUD_EVENT_RATIO,
+        },
+    }
+    out.write_text(json.dumps(verite, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Verite terrain ecrite dans {out}")
+
+
 def run_file_mode(args, generator: TransactionGenerator) -> None:
     """Ecrit --n evenements dans un fichier JSON Lines."""
     out = Path(args.out)
@@ -376,6 +404,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help="referentiel des commercants (JSON Lines)")
     parser.add_argument("--seed", type=int, default=2026,
                         help="graine aleatoire (reproductibilite)")
+    parser.add_argument("--verite", default=None,
+                        help="fichier JSON ou noter les scenarios injectes "
+                             "(verite terrain de la Partie 6)")
     parser.add_argument("--start", default=None,
                         help="instant de depart ISO-8601, ex. 2026-11-15T08:00:00Z "
                              "(defaut : maintenant en mode kafka, "
@@ -397,6 +428,9 @@ def main() -> None:
 
     catalog = Catalog(Path(args.merchants), rng)
     generator = TransactionGenerator(catalog, rng, start)
+
+    if args.verite:
+        ecrire_verite_terrain(catalog, args.verite)
 
     if args.mode == "file":
         run_file_mode(args, generator)

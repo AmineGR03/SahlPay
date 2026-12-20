@@ -226,6 +226,10 @@ blockquote p:last-child { margin-bottom: 0; }
 
 table {
     width: 100%;
+    /* layout fixe : les colonnes se partagent la largeur disponible au lieu
+       de s'elargir sur le contenu le plus long, ce qui faisait deborder les
+       tableaux hors de la marge. */
+    table-layout: fixed;
     border-collapse: collapse;
     margin: 0 0 4mm 0;
     font-size: 9.6pt;
@@ -237,7 +241,12 @@ th, td {
     padding: 1.8mm 2.5mm;
     text-align: left;
     vertical-align: top;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
+
+/* Un extrait de code dans une cellule ne doit pas imposer sa largeur. */
+td code, th code { white-space: normal; }
 
 th {
     background: var(--fond-code);
@@ -274,16 +283,15 @@ GABARIT = """<!DOCTYPE html>
 
 <section class="couverture">
   <div class="etablissement">EMSI &middot; 5<sup>e</sup> ann&eacute;e IIR &middot; &Eacute;cosyst&egrave;me Big Data 2 &middot; 2026-2027</div>
-  <div class="jalon">Compte rendu &mdash; Jalon 1</div>
+  <div class="jalon">{jalon}</div>
   <h1>SahlPay.ma<br>Plateforme Big Data pour un portefeuille mobile</h1>
-  <div class="sous-titre">Mise en place du cluster, traitement batch avec SparkCore
-    et analyse structur&eacute;e avec Spark SQL (Parties 1, 2 et 3).</div>
+  <div class="sous-titre">{sous_titre}</div>
   <div class="chaine">SahlPay (API / PostgreSQL) &rarr; Kafka &rarr; Spark &rarr; GraphX / GraphFrames &rarr; Parquet / Tableau de bord</div>
   <table class="meta">
     <tr><td>Bin&ocirc;me</td><td>{binome}</td></tr>
     <tr><td>Encadrant</td><td>{encadrant}</td></tr>
-    <tr><td>P&eacute;rim&egrave;tre</td><td>Parties 1, 2 et 3 &mdash; traitement batch</td></tr>
-    <tr><td>&Eacute;ch&eacute;ance</td><td>22 / 11 / 2026</td></tr>
+    <tr><td>P&eacute;rim&egrave;tre</td><td>{perimetre}</td></tr>
+    <tr><td>&Eacute;ch&eacute;ance</td><td>{echeance}</td></tr>
     <tr><td>D&eacute;p&ocirc;t</td><td>github.com/AmineGR03/SahlPay</td></tr>
   </table>
   <div class="pied">
@@ -304,6 +312,35 @@ GABARIT = """<!DOCTYPE html>
 """
 
 
+# Variante compacte : utilisee quand le rapport doit tenir dans un nombre de
+# pages impose (10 pages pour le rendu final). Elle resserre la typographie et
+# supprime les sauts de page entre les parties.
+CSS_COMPACT = """
+@page { margin: 15mm 15mm 14mm 15mm; }
+body { font-size: 9.4pt; line-height: 1.42; }
+.couverture { height: 228mm; }
+.couverture h1 { font-size: 23pt; }
+.couverture .sous-titre { margin-bottom: 10mm; }
+.couverture .chaine { margin-bottom: 10mm; font-size: 8pt; }
+.couverture .etablissement { padding-bottom: 7mm; margin-bottom: 12mm; }
+.sommaire { page-break-after: always; }
+.sommaire .toc > ul > li { margin-top: 2.6mm; }
+h2 { font-size: 13.5pt; margin: 7mm 0 3.5mm 0; padding-bottom: 1.8mm; }
+h2:first-of-type { margin-top: 0; }
+h3 { font-size: 10.6pt; margin: 5mm 0 2mm 0; }
+p { margin: 0 0 2.4mm 0; }
+ul, ol { margin: 0 0 2.4mm 0; }
+li { margin-bottom: 0.6mm; }
+pre { padding: 2.5mm 3mm; margin: 0 0 2.6mm 0; }
+pre code { font-size: 7.8pt; line-height: 1.34; }
+code { font-size: 8.3pt; }
+blockquote { padding: 2.2mm 3mm; margin: 0 0 2.6mm 0; font-size: 8.8pt; }
+table { font-size: 8.6pt; margin: 0 0 2.6mm 0; }
+th, td { padding: 1.2mm 1.8mm; }
+.todo { font-size: 7.6pt; }
+"""
+
+
 def charger_corps(chemin: Path) -> str:
     """Renvoie le Markdown prive de son titre et de son bloc d'en-tete."""
     texte = chemin.read_text(encoding="utf-8")
@@ -312,18 +349,20 @@ def charger_corps(chemin: Path) -> str:
     return corps or texte
 
 
-def convertir(corps_md: str):
+def convertir(corps_md: str, sauts_de_page: bool = True):
     md = markdown.Markdown(
         extensions=["extra", "toc", "sane_lists", "attr_list"],
         extension_configs={"toc": {"toc_depth": "2-3"}},
     )
     html = md.convert(corps_md)
 
-    # Chaque partie commence sur une nouvelle page, sauf la premiere.
-    titres = list(re.finditer(r"<h2\b", html))
-    for correspondance in reversed(titres[1:]):
-        debut = correspondance.start()
-        html = html[:debut] + '<h2 class="nouvelle-page"' + html[debut + 3:]
+    # Chaque partie commence sur une nouvelle page, sauf la premiere - sauf en
+    # mode compact, ou le nombre de pages prime sur l'aeration.
+    if sauts_de_page:
+        titres = list(re.finditer(r"<h2\b", html))
+        for correspondance in reversed(titres[1:]):
+            debut = correspondance.start()
+            html = html[:debut] + '<h2 class="nouvelle-page"' + html[debut + 3:]
 
     # Mise en evidence des marqueurs a completer.
     html = re.sub(
@@ -376,11 +415,21 @@ def trouver_navigateur(explicite: str | None) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Genere le PDF du rapport")
-    parser.add_argument("--source", default=str(RACINE / "rapport-jalon1.md"))
-    parser.add_argument("--sortie", default=str(RACINE / "rapport-jalon1.pdf"))
+    parser.add_argument("--source", default=str(RACINE / "rapport-final.md"))
+    parser.add_argument("--sortie", default=str(RACINE / "rapport-final.pdf"))
     parser.add_argument("--binome", default="&Agrave; compl&eacute;ter")
     parser.add_argument("--encadrant", default="&Agrave; compl&eacute;ter")
-    parser.add_argument("--date", default="Novembre 2026")
+    parser.add_argument("--date", default="D&eacute;cembre 2026")
+    parser.add_argument("--jalon", default="Compte rendu final &mdash; Parties 1 &agrave; 6")
+    parser.add_argument("--sous-titre", dest="sous_titre",
+                        default="Cluster, traitement batch, Spark SQL, Structured Streaming, "
+                                "pipeline de production et analyse de graphes.")
+    parser.add_argument("--perimetre", default="Parties 1 &agrave; 6 &mdash; jalons 1 et 2")
+    parser.add_argument("--echeance", default="20 / 12 / 2026")
+    parser.add_argument("--compact", dest="compact", action="store_true", default=True,
+                        help="typographie resserree, sans saut de page par partie (defaut)")
+    parser.add_argument("--aere", dest="compact", action="store_false",
+                        help="une partie par page, typographie aeree")
     parser.add_argument("--navigateur", default=None,
                         help="chemin de msedge.exe ou chrome.exe")
     parser.add_argument("--html", default=None,
@@ -390,16 +439,20 @@ def main() -> None:
     source = Path(args.source)
     sortie = Path(args.sortie).resolve()
     corps_md = charger_corps(source)
-    corps_html, toc = convertir(corps_md)
+    corps_html, toc = convertir(corps_md, sauts_de_page=not args.compact)
 
     page = GABARIT.format(
-        titre="Rapport Jalon 1 - SahlPay",
-        css=CSS,
+        titre="Rapport SahlPay",
+        css=CSS + (CSS_COMPACT if args.compact else ""),
         toc=toc,
         corps=corps_html,
         binome=args.binome,
         encadrant=args.encadrant,
         date=args.date,
+        jalon=args.jalon,
+        sous_titre=args.sous_titre,
+        perimetre=args.perimetre,
+        echeance=args.echeance,
     )
 
     if args.html:
