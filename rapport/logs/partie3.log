@@ -1,0 +1,308 @@
+26/12/20 23:38:59 INFO SparkContext: Running Spark version 3.5.1
+26/12/20 23:38:59 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/20 23:38:59 INFO SparkContext: Java version 11.0.22
+26/12/20 23:38:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/20 23:38:59 INFO ResourceUtils: ==============================================================
+26/12/20 23:38:59 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/20 23:38:59 INFO ResourceUtils: ==============================================================
+26/12/20 23:38:59 INFO SparkContext: Submitted application: sahlpay-partie3-sql-dataframes
+26/12/20 23:38:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/20 23:38:59 INFO ResourceProfile: Limiting resource is cpu
+26/12/20 23:38:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/20 23:38:59 INFO SecurityManager: Changing view acls to: root
+26/12/20 23:38:59 INFO SecurityManager: Changing modify acls to: root
+26/12/20 23:38:59 INFO SecurityManager: Changing view acls groups to: 
+26/12/20 23:38:59 INFO SecurityManager: Changing modify acls groups to: 
+26/12/20 23:38:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/20 23:39:00 INFO Utils: Successfully started service 'sparkDriver' on port 36623.
+26/12/20 23:39:00 INFO SparkEnv: Registering MapOutputTracker
+26/12/20 23:39:00 INFO SparkEnv: Registering BlockManagerMaster
+26/12/20 23:39:00 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/20 23:39:00 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/20 23:39:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/20 23:39:00 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-eaacb17a-acce-4de2-be1e-943073afea6d
+26/12/20 23:39:00 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/20 23:39:00 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/20 23:39:00 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/20 23:39:00 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/20 23:39:00 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 19 ms (0 ms spent in bootstraps)
+26/12/20 23:39:00 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261220233900-0003
+26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220233900-0003/0 on worker-20261220233701-172.19.0.4-46841 (172.19.0.4:46841) with 2 core(s)
+26/12/20 23:39:00 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220233900-0003/0 on hostPort 172.19.0.4:46841 with 2 core(s), 1500.0 MiB RAM
+26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220233900-0003/1 on worker-20261220233701-172.19.0.6-41979 (172.19.0.6:41979) with 2 core(s)
+26/12/20 23:39:00 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220233900-0003/1 on hostPort 172.19.0.6:41979 with 2 core(s), 1500.0 MiB RAM
+26/12/20 23:39:00 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44245.
+26/12/20 23:39:00 INFO NettyBlockTransferService: Server created on aa744afe0644:44245
+26/12/20 23:39:00 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/20 23:39:00 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, aa744afe0644, 44245, None)
+26/12/20 23:39:00 INFO BlockManagerMasterEndpoint: Registering block manager aa744afe0644:44245 with 434.4 MiB RAM, BlockManagerId(driver, aa744afe0644, 44245, None)
+26/12/20 23:39:00 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, aa744afe0644, 44245, None)
+26/12/20 23:39:00 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, aa744afe0644, 44245, None)
+26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261220233900-0003/1 is now RUNNING
+26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261220233900-0003/0 is now RUNNING
+26/12/20 23:39:00 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261220233900-0003.inprogress
+26/12/20 23:39:00 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+
+==============================================================================
+  1. Lecture avec schema explicite (sans inference)
+==============================================================================
+26/12/20 23:39:02 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+root
+ |-- tx_id: string (nullable = true)
+ |-- type: string (nullable = true)
+ |-- payer_wallet: string (nullable = true)
+ |-- payee_id: string (nullable = true)
+ |-- device_id: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- channel: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- amount_mad: double (nullable = true)
+ |-- event_time: string (nullable = true)
+ |-- event_ts: timestamp (nullable = true)
+ |-- event_date: date (nullable = true)
+
+root
+ |-- merchant_id: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- category: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+
+[Stage 0:>                                                          (0 + 3) / 3][Stage 0:===================>                                       (1 + 2) / 3]                                                                                Transactions : 50000 evenements
+Merchants    : 300 commercants
+[Stage 6:>                                                          (0 + 3) / 3][Stage 6:===================>                                       (1 + 2) / 3]                                                                                COMPLETED    : 15115 evenements
+
+==============================================================================
+  2a. Montant par ville - API DataFrame
+==============================================================================
++----------+---------------+-------------+-------------+
+|city      |nb_transactions|montant_total|montant_moyen|
++----------+---------------+-------------+-------------+
+|Marrakech |1575           |599090.91    |380.38       |
+|Oujda     |991            |570737.93    |575.92       |
+|Kenitra   |1031           |495510.14    |480.61       |
+|Casablanca|2999           |475984.43    |158.71       |
+|Rabat     |2502           |462840.88    |184.99       |
+|Agadir    |1102           |416983.73    |378.39       |
+|Fes       |1563           |382361.62    |244.63       |
+|Tanger    |1393           |218278.2     |156.7        |
+|Meknes    |1007           |180024.47    |178.77       |
+|Tetouan   |952            |160293.52    |168.38       |
++----------+---------------+-------------+-------------+
+
+[duree] montant par ville (API DataFrame) : 1.49 s
+
+==============================================================================
+  2b. Montant par ville - SQL
+==============================================================================
++----------+---------------+-------------+-------------+
+|city      |nb_transactions|montant_total|montant_moyen|
++----------+---------------+-------------+-------------+
+|Marrakech |1575           |599090.91    |380.38       |
+|Oujda     |991            |570737.93    |575.92       |
+|Kenitra   |1031           |495510.14    |480.61       |
+|Casablanca|2999           |475984.43    |158.71       |
+|Rabat     |2502           |462840.88    |184.99       |
+|Agadir    |1102           |416983.73    |378.39       |
+|Fes       |1563           |382361.62    |244.63       |
+|Tanger    |1393           |218278.2     |156.7        |
+|Meknes    |1007           |180024.47    |178.77       |
+|Tetouan   |952            |160293.52    |168.38       |
++----------+---------------+-------------+-------------+
+
+[duree] montant par ville (SQL) : 0.29 s
+Les deux ecritures produisent le meme plan physique : l'API DataFrame et SQL passent par le meme optimiseur Catalyst.
+
+==============================================================================
+  3. Jointure des paiements P2M avec le referentiel merchants
+==============================================================================
++-------------+------------+------------+-------------+
+|merchant_city|category    |nb_paiements|montant_total|
++-------------+------------+------------+-------------+
+|Casablanca   |epicerie    |371         |45942.71     |
+|Casablanca   |mode        |410         |45784.87     |
+|Rabat        |telecom     |344         |42812.64     |
+|Casablanca   |restauration|347         |39562.36     |
+|Casablanca   |carburant   |304         |38249.69     |
+|Casablanca   |e-commerce  |331         |38072.82     |
+|Rabat        |transport   |311         |37329.16     |
+|Marrakech    |mode        |294         |34793.95     |
+|Rabat        |mode        |276         |32909.97     |
+|Casablanca   |pharmacie   |246         |31947.68     |
+|Rabat        |restauration|266         |27194.63     |
+|Casablanca   |transport   |245         |26326.89     |
+|Rabat        |pharmacie   |233         |25110.66     |
+|Tanger       |mode        |198         |24332.57     |
+|Tetouan      |carburant   |163         |22528.29     |
+|Rabat        |carburant   |225         |22412.56     |
+|Tanger       |e-commerce  |180         |21722.87     |
+|Marrakech    |pharmacie   |177         |21597.67     |
+|Casablanca   |telecom     |185         |19628.72     |
+|Rabat        |e-commerce  |138         |19031.8      |
++-------------+------------+------------+-------------+
+only showing top 20 rows
+
+[duree] montant par categorie et par ville : 0.65 s
+
+==============================================================================
+  4. UDF amount_band comparee a when/otherwise
+==============================================================================
+[Stage 20:>                                                         (0 + 3) / 3]                                                                                +-----------+-----+
+|amount_band|count|
++-----------+-----+
+|      eleve|  313|
+|      micro| 4206|
+|   standard|10596|
++-----------+-----+
+
+[duree] repartition des bandes - version UDF Python : 0.77 s
++-----------+-----+
+|amount_band|count|
++-----------+-----+
+|      eleve|  313|
+|      micro| 4206|
+|   standard|10596|
++-----------+-----+
+
+[duree] repartition des bandes - version when/otherwise : 0.32 s
+Pourquoi when/otherwise est plus rapide :
+  - l'UDF Python est une boite noire pour Catalyst : aucune optimisation,
+    ni pushdown ni generation de code (Tungsten / whole-stage codegen) ;
+  - chaque ligne doit etre serialisee de la JVM vers un worker Python
+    puis deserialisee au retour, ce qui domine le cout du calcul ;
+  - when/otherwise reste une expression Catalyst evaluee dans la JVM
+    sur le format binaire Tungsten, sans changement de processus.
+
+==============================================================================
+  5. Ecriture Parquet partitionnee par city -> s3a://lake/silver/transactions_history
+==============================================================================
+[Stage 26:>                                                         (0 + 3) / 3]                                                                                [duree] ecriture Parquet (Silver) : 3.62 s
+Relecture : 15115 lignes, 12 colonnes, partitionnement par city.
+Verification : mc ls --recursive local/lake/silver/transactions_history/
+
+==============================================================================
+  6. explain(True) sur la jointure P2M x merchants
+==============================================================================
+== Parsed Logical Plan ==
+'Sort ['montant_total DESC NULLS LAST], true
++- Aggregate [merchant_city#1173, category#49], [merchant_city#1173, category#49, count(1) AS nb_paiements#1236L, round(sum(amount_mad#8), 2) AS montant_total#1238]
+   +- Join Inner, (payee_id#3 = merchant_id#46)
+      :- Filter (type#1 = P2M)
+      :  +- Filter (status#7 = COMPLETED)
+      :     +- Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, to_date(event_ts#20, None, Some(Etc/UTC), false) AS event_date#33]
+      :        +- Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, to_timestamp(event_time#9, Some(yyyy-MM-dd'T'HH:mm:ss'Z'), TimestampType, Some(Etc/UTC), false) AS event_ts#20]
+      :           +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json
+      +- Project [merchant_id#46, name#47, city#48 AS merchant_city#1173, category#49, latitude#50, longitude#51]
+         +- Relation [merchant_id#46,name#47,city#48,category#49,latitude#50,longitude#51] json
+
+== Analyzed Logical Plan ==
+merchant_city: string, category: string, nb_paiements: bigint, montant_total: double
+Sort [montant_total#1238 DESC NULLS LAST], true
++- Aggregate [merchant_city#1173, category#49], [merchant_city#1173, category#49, count(1) AS nb_paiements#1236L, round(sum(amount_mad#8), 2) AS montant_total#1238]
+   +- Join Inner, (payee_id#3 = merchant_id#46)
+      :- Filter (type#1 = P2M)
+      :  +- Filter (status#7 = COMPLETED)
+      :     +- Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, to_date(event_ts#20, None, Some(Etc/UTC), false) AS event_date#33]
+      :        +- Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, to_timestamp(event_time#9, Some(yyyy-MM-dd'T'HH:mm:ss'Z'), TimestampType, Some(Etc/UTC), false) AS event_ts#20]
+      :           +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json
+      +- Project [merchant_id#46, name#47, city#48 AS merchant_city#1173, category#49, latitude#50, longitude#51]
+         +- Relation [merchant_id#46,name#47,city#48,category#49,latitude#50,longitude#51] json
+
+== Optimized Logical Plan ==
+Sort [montant_total#1238 DESC NULLS LAST], true
++- Aggregate [merchant_city#1173, category#49], [merchant_city#1173, category#49, count(1) AS nb_paiements#1236L, round(sum(amount_mad#8), 2) AS montant_total#1238]
+   +- Project [amount_mad#8, merchant_city#1173, category#49]
+      +- Join Inner, (payee_id#3 = merchant_id#46)
+         :- Project [payee_id#3, amount_mad#8]
+         :  +- Filter ((isnotnull(type#1) AND (type#1 = P2M)) AND isnotnull(payee_id#3))
+         :     +- InMemoryRelation [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, event_date#33], StorageLevel(disk, memory, deserialized, 1 replicas)
+         :           +- *(1) Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, cast(event_ts#20 as date) AS event_date#33]
+         :              +- *(1) Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, gettimestamp(event_time#9, yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(Etc/UTC), false) AS event_ts#20]
+         :                 +- *(1) Filter (isnotnull(status#7) AND (status#7 = COMPLETED))
+         :                    +- FileScan json [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] Batched: false, DataFilters: [isnotnull(status#7), (status#7 = COMPLETED)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/transactions_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,COMPLETED)], ReadSchema: struct<tx_id:string,type:string,payer_wallet:string,payee_id:string,device_id:string,city:string,...
+         +- Project [merchant_id#46, city#48 AS merchant_city#1173, category#49]
+            +- Filter isnotnull(merchant_id#46)
+               +- Relation [merchant_id#46,name#47,city#48,category#49,latitude#50,longitude#51] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [montant_total#1238 DESC NULLS LAST], true, 0
+   +- Exchange rangepartitioning(montant_total#1238 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=779]
+      +- HashAggregate(keys=[merchant_city#1173, category#49], functions=[count(1), sum(amount_mad#8)], output=[merchant_city#1173, category#49, nb_paiements#1236L, montant_total#1238])
+         +- Exchange hashpartitioning(merchant_city#1173, category#49, 4), ENSURE_REQUIREMENTS, [plan_id=776]
+            +- HashAggregate(keys=[merchant_city#1173, category#49], functions=[partial_count(1), partial_sum(amount_mad#8)], output=[merchant_city#1173, category#49, count#1437L, sum#1438])
+               +- Project [amount_mad#8, merchant_city#1173, category#49]
+                  +- BroadcastHashJoin [payee_id#3], [merchant_id#46], Inner, BuildRight, false
+                     :- Project [payee_id#3, amount_mad#8]
+                     :  +- Filter ((isnotnull(type#1) AND (type#1 = P2M)) AND isnotnull(payee_id#3))
+                     :     +- InMemoryTableScan [amount_mad#8, payee_id#3, type#1], [isnotnull(type#1), (type#1 = P2M), isnotnull(payee_id#3)]
+                     :           +- InMemoryRelation [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, event_date#33], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     :                 +- *(1) Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, cast(event_ts#20 as date) AS event_date#33]
+                     :                    +- *(1) Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, gettimestamp(event_time#9, yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(Etc/UTC), false) AS event_ts#20]
+                     :                       +- *(1) Filter (isnotnull(status#7) AND (status#7 = COMPLETED))
+                     :                          +- FileScan json [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] Batched: false, DataFilters: [isnotnull(status#7), (status#7 = COMPLETED)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/transactions_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,COMPLETED)], ReadSchema: struct<tx_id:string,type:string,payer_wallet:string,payee_id:string,device_id:string,city:string,...
+                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=771]
+                        +- Project [merchant_id#46, city#48 AS merchant_city#1173, category#49]
+                           +- Filter isnotnull(merchant_id#46)
+                              +- FileScan json [merchant_id#46,city#48,category#49] Batched: false, DataFilters: [isnotnull(merchant_id#46)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/merchants.json], PartitionFilters: [], PushedFilters: [IsNotNull(merchant_id)], ReadSchema: struct<merchant_id:string,city:string,category:string>
+
+
+Lecture du plan :
+  - Parsed / Analyzed Logical Plan : la requete telle qu'ecrite, puis
+    resolue (colonnes et types verifies) ;
+  - Optimized Logical Plan : Catalyst a remonte les filtres sous la
+    jointure (predicate pushdown) et elague les colonnes inutiles ;
+  - Physical Plan : le referentiel merchants ne pese que 300 lignes,
+    donc sous le seuil spark.sql.autoBroadcastJoinThreshold (10 Mo) :
+    Catalyst choisit un BroadcastHashJoin, qui diffuse la petite table
+    a tous les executors et evite le shuffle du gros cote.
+    En desactivant le broadcast (seuil a -1), le plan repasse en
+    SortMergeJoin, avec Exchange hashpartitioning des deux cotes.
+
+==============================================================================
+  6b. Meme jointure avec le broadcast desactive (SortMergeJoin)
+==============================================================================
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[category#49], functions=[count(1)])
+   +- Exchange hashpartitioning(category#49, 4), ENSURE_REQUIREMENTS, [plan_id=831]
+      +- HashAggregate(keys=[category#49], functions=[partial_count(1)])
+         +- Project [category#49]
+            +- SortMergeJoin [payee_id#3], [merchant_id#46], Inner
+               :- Sort [payee_id#3 ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(payee_id#3, 4), ENSURE_REQUIREMENTS, [plan_id=823]
+               :     +- Project [payee_id#3]
+               :        +- Filter ((isnotnull(type#1) AND (type#1 = P2M)) AND isnotnull(payee_id#3))
+               :           +- InMemoryTableScan [payee_id#3, type#1], [isnotnull(type#1), (type#1 = P2M), isnotnull(payee_id#3)]
+               :                 +- InMemoryRelation [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, event_date#33], StorageLevel(disk, memory, deserialized, 1 replicas)
+               :                       +- *(1) Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, event_ts#20, cast(event_ts#20 as date) AS event_date#33]
+               :                          +- *(1) Project [tx_id#0, type#1, payer_wallet#2, payee_id#3, device_id#4, city#5, channel#6, status#7, amount_mad#8, event_time#9, gettimestamp(event_time#9, yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(Etc/UTC), false) AS event_ts#20]
+               :                             +- *(1) Filter (isnotnull(status#7) AND (status#7 = COMPLETED))
+               :                                +- FileScan json [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] Batched: false, DataFilters: [isnotnull(status#7), (status#7 = COMPLETED)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/transactions_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,COMPLETED)], ReadSchema: struct<tx_id:string,type:string,payer_wallet:string,payee_id:string,device_id:string,city:string,...
+               +- Sort [merchant_id#46 ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(merchant_id#46, 4), ENSURE_REQUIREMENTS, [plan_id=824]
+                     +- Filter isnotnull(merchant_id#46)
+                        +- FileScan json [merchant_id#46,category#49] Batched: false, DataFilters: [isnotnull(merchant_id#46)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/merchants.json], PartitionFilters: [], PushedFilters: [IsNotNull(merchant_id)], ReadSchema: struct<merchant_id:string,category:string>
+
+
+
+==============================================================================
+  7. Durees mesurees (a comparer avec la Partie 2)
+==============================================================================
+  - montant par ville (API DataFrame)                    1.49 s
+  - montant par ville (SQL)                              0.29 s
+  - montant par categorie et par ville                   0.65 s
+  - repartition des bandes - version UDF Python          0.77 s
+  - repartition des bandes - version when/otherwise      0.32 s
+  - ecriture Parquet (Silver)                            3.62 s
+
+RDD / DataFrame / Dataset :
+  - RDD : collection distribuee d'objets Python, typage non connu de
+    Spark, aucune optimisation automatique, serialisation Python ;
+  - DataFrame : lignes typees par un schema, optimisees par Catalyst
+    et compilees par Tungsten ; en PySpark c'est l'API a privilegier ;
+  - Dataset : typage statique fort (Scala / Java uniquement), memes
+    optimisations que DataFrame, verifications a la compilation.
+    En Python, Dataset[T] n'existe pas : DataFrame = Dataset[Row].

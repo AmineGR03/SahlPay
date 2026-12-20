@@ -1,0 +1,146 @@
+{
+  "evenements": 50000,
+  "completed": 15115,
+  "statuts": {
+    "INITIATED": 17081,
+    "AUTHORIZED": 15076,
+    "COMPLETED": 15115,
+    "REVERSED": 719,
+    "REJECTED": 2009
+  },
+  "canaux": {
+    "APP": 22378,
+    "QR": 20273,
+    "USSD": 7349
+  },
+  "types": {
+    "P2P": 18086,
+    "P2M": 31914
+  },
+  "par_ville": {
+    "Marrakech": {
+      "nb": 1575,
+      "total": 599090.91,
+      "moyen": 380.38
+    },
+    "Oujda": {
+      "nb": 991,
+      "total": 570737.93,
+      "moyen": 575.92
+    },
+    "Kenitra": {
+      "nb": 1031,
+      "total": 495510.14,
+      "moyen": 480.61
+    },
+    "Casablanca": {
+      "nb": 2999,
+      "total": 475984.43,
+      "moyen": 158.71
+    },
+    "Rabat": {
+      "nb": 2502,
+      "total": 462840.88,
+      "moyen": 184.99
+    },
+    "Agadir": {
+      "nb": 1102,
+      "total": 416983.73,
+      "moyen": 378.39
+    },
+    "Fes": {
+      "nb": 1563,
+      "total": 382361.62,
+      "moyen": 244.63
+    },
+    "Tanger": {
+      "nb": 1393,
+      "total": 218278.2,
+      "moyen": 156.7
+    },
+    "Meknes": {
+      "nb": 1007,
+      "total": 180024.47,
+      "moyen": 178.77
+    },
+    "Tetouan": {
+      "nb": 952,
+      "total": 160293.52,
+      "moyen": 168.38
+    }
+  },
+  "evenements_hors_ordre": 49272,
+  "part_hors_ordre": 98.54,
+  "retard_max_min": 16.0,
+  "au_dela_du_watermark": 840,
+  "bandes": {
+    "standard": 10596,
+    "micro": 4206,
+    "eleve": 313
+  },
+  "comptes_par_appareil": {
+    "1": 549,
+    "2": 382,
+    "3": 136,
+    "4": 47,
+    "5": 17,
+    "6": 1,
+    "24": 2,
+    "25": 2
+  },
+  "courbe_seuil_appareil": {
+    "seuils": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "faux_positifs": [
+      201,
+      65,
+      18,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "retrouves": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "detection": {
+    "appareil_partage": {
+      "injectes": 4,
+      "detectes": 4,
+      "retrouves": 4,
+      "faux_positifs": 0
+    },
+    "compte_collecteur": {
+      "injectes": 5,
+      "detectes": 5,
+      "retrouves": 5,
+      "faux_positifs": 0
+    }
+  }
+}

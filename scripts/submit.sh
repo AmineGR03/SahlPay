@@ -10,7 +10,7 @@ JOB="${1:?usage: submit.sh <fichier_job.py> [args...]}"
 shift || true
 
 docker exec -i sahlpay-spark-master \
-  /opt/bitnami/spark/bin/spark-submit \
+  /opt/spark/bin/spark-submit \
     --master spark://spark-master:7077 \
     --deploy-mode client \
     --total-executor-cores 4 \

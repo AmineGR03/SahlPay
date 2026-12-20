@@ -28,7 +28,9 @@ RUN set -eux; \
 
 COPY spark-defaults.conf ${SPARK_HOME}/conf/spark-defaults.conf
 
-RUN pip install --no-cache-dir kafka-python==2.0.2 graphframes==0.6 delta-spark==3.2.0
+COPY fix_graphframes.py /tmp/fix_graphframes.py
+RUN pip install --no-cache-dir kafka-python==2.0.2 graphframes==0.6 delta-spark==3.2.0 \
+    && python3 /tmp/fix_graphframes.py
 
 USER ${NB_UID}
 WORKDIR /home/jovyan/work

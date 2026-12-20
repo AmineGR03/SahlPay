@@ -12,7 +12,7 @@ SCRIPT="${1:-/opt/sahlpay/scala/partie6_graphx.scala}"
 echo "[graphx] execution de ${SCRIPT} dans ${CONTENEUR}"
 docker exec -i -e GRAPH_ROOT="${GRAPH_ROOT:-s3a://lake/gold/graph_analysis}" \
   "${CONTENEUR}" \
-  /opt/bitnami/spark/bin/spark-shell \
+  /opt/spark/bin/spark-shell \
     --master spark://spark-master:7077 \
     --total-executor-cores 4 \
     --executor-memory 1500m \

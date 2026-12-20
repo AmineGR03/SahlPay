@@ -8,19 +8,19 @@ PARTITIONS="${KAFKA_PARTITIONS:-3}"
 
 echo "[init-kafka] attente du broker ${BOOTSTRAP}..."
 for _ in $(seq 1 30); do
-  if kafka-topics.sh --bootstrap-server "${BOOTSTRAP}" --list >/dev/null 2>&1; then
+  if /opt/kafka/bin/kafka-topics.sh --bootstrap-server "${BOOTSTRAP}" --list >/dev/null 2>&1; then
     break
   fi
   sleep 2
 done
 
 echo "[init-kafka] creation du topic ${TOPIC} (${PARTITIONS} partitions)"
-kafka-topics.sh --bootstrap-server "${BOOTSTRAP}" \
+/opt/kafka/bin/kafka-topics.sh --bootstrap-server "${BOOTSTRAP}" \
   --create --if-not-exists \
   --topic "${TOPIC}" \
   --partitions "${PARTITIONS}" \
   --replication-factor 1
 
 echo "[init-kafka] description du topic :"
-kafka-topics.sh --bootstrap-server "${BOOTSTRAP}" --describe --topic "${TOPIC}"
+/opt/kafka/bin/kafka-topics.sh --bootstrap-server "${BOOTSTRAP}" --describe --topic "${TOPIC}"
 echo "[init-kafka] termine."

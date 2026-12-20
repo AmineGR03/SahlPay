@@ -19,3 +19,7 @@ derby.log
 # Captures du rapport
 rapport/captures/*
 !rapport/captures/.gitkeep
+
+# Journaux d execution produits par les conteneurs
+data/producer-kafka.log
+data/graph/

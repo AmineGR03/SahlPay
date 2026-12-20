@@ -1,0 +1,887 @@
+\documentclass[a4paper,12pt]{report}
+
+% --- Encodage et langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% --- Mise en page ---
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\linespread{1.3}
+\setlength{\parindent}{0pt}
+
+% --- Graphiques et tableaux ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% --- Mathematiques et code ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+% --- Liens ---
+\usepackage[hidelinks]{hyperref}
+
+% --- En-tetes et pieds de page ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{50pt}
+
+\fancyhead[L]{%
+  \vspace{5pt}%
+  \includegraphics[height=1.2cm]{images/emsi.png}%
+}
+\fancyhead[C]{%
+  \vspace{5pt}%
+  \leftmark
+}
+\fancyfoot[C]{\thepage}
+
+% --- Cadre esthetique ---
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+\usepackage{atbegshi}
+\AtBeginShipout{\AtBeginShipoutAddToBox{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=0.5pt,gray]
+      ([xshift=1cm,yshift=-1cm]current page.north west)
+      rectangle
+      ([xshift=-1cm,yshift=1cm]current page.south east);
+  \end{tikzpicture}%
+}}
+
+% --- Table des matieres ---
+\usepackage{tocloft}
+\usepackage{needspace}
+
+\setlength{\cftbeforechapskip}{10pt}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{10pt}
+\setlength{\cftsubsecindent}{20pt}
+
+\renewcommand{\cftchapfont}{\normalsize\bfseries}
+\renewcommand{\cftsecfont}{\normalsize}
+\renewcommand{\cftsubsecfont}{\small}
+
+% --- Styles propres a ce rapport ---
+\definecolor{codebg}{RGB}{246,247,249}
+\definecolor{accent}{RGB}{59,110,165}
+\definecolor{warn}{RGB}{192,57,43}
+\definecolor{vert}{RGB}{46,139,87}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  breaklines=true, frame=single,
+  framesep=4pt, xleftmargin=6pt, numbers=none, showstringspaces=false,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {û}{{\^u}}1
+           {ô}{{\^o}}1 {î}{{\^i}}1 {ç}{{\c c}}1 {É}{{\'E}}1 {-}{-}1
+}
+
+\emergencystretch=2.5em
+
+% --- Reglages de mise en page : eviter les pages creuses ---
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Titres de chapitre compacts
+\makeatletter
+\renewcommand\chapter{%
+  \if@openright\cleardoublepage\else\clearpage\fi
+  \thispagestyle{fancy}%
+  \global\@topnum\z@
+  \@afterindentfalse
+  \secdef\@chapter\@schapter}
+\def\@makechapterhead#1{%
+  \vspace*{6pt}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+        \Large\bfseries \@chapapp\space \thechapter
+        \par\nobreak
+        \vskip 8\p@
+    \fi
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 20\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{6pt}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 20\p@
+  }}
+\makeatother
+
+% =============================
+% Debut du document
+% =============================
+\begin{document}
+
+% -------- Page de garde --------
+\begin{titlepage}
+    \begin{center}
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \includegraphics[width=0.4\textwidth]{images/emsi.png}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \includegraphics[width=0.8\textwidth]{images/honoris.png}
+        \end{minipage}
+
+        \vspace{1.5cm}
+
+        \textsc{\LARGE EMSI : École Marocaine des Sciences de l'Ingénieur}\\[0.4cm]
+
+        \rule{\linewidth}{0.5mm} \\[0.4cm]
+        {\Huge \bfseries Plateforme Big Data pour un portefeuille mobile}\\[0.3cm]
+        {\Large \bfseries Suivi des paiements en temps réel et analyse de graphes
+        avec Apache Spark, Kafka, GraphX et GraphFrames}\\[0.4cm]
+        \rule{\linewidth}{0.5mm} \\[1.8cm]
+
+        {\Large \textit{Projet Écosystème Big Data 2}}\\[1.2cm]
+
+        \begin{flushleft}
+        \textbf{Réalisé par :} \underline{\hspace{6cm}}\\[0.5cm]
+        \textbf{Filière :} Informatique et Réseaux\\
+        \textbf{Groupe :} 5IIR\\
+        \textbf{Cas d'étude :} SahlPay.ma (entreprise fictive)\\
+        \end{flushleft}
+
+        \vfill
+        \textsc{Année universitaire : 2026 -- 2027}
+    \end{center}
+\end{titlepage}
+
+
+\tableofcontents
+\thispagestyle{empty}
+
+\listoffigures
+\listoftables
+\thispagestyle{empty}
+\newpage
+
+% =========================
+% Abstract
+% =========================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Mobile wallets generate a continuous stream of payment events whose analysis
+cannot run on the transactional database without degrading the payment service
+itself. This project builds a complete analytical platform alongside --- and not
+instead of --- the production database of SahlPay.ma, a fictitious Moroccan
+mobile wallet.
+
+The platform covers the whole chain: an event generator publishing to Apache
+Kafka, distributed processing with Spark in both batch and streaming mode, a
+Bronze / Silver / Gold layered data lake on object storage, and a graph
+analysis of the accounts--devices--beneficiaries relations carried out twice
+over, once with GraphFrames in PySpark and once with GraphX in Scala.
+
+Beyond the implementation, this report insists on \emph{what was actually
+measured}. Every figure comes from a real run; the deliberately injected
+anomalies are checked against a ground-truth file the detection never reads;
+and the detection thresholds are derived from the observed distribution rather
+than chosen beforehand. Seven real defects were met and fixed along the way,
+from Docker images withdrawn from public registries to a generator that did not
+actually produce the late events it claimed to.
+
+\textbf{Keywords:} big data, Apache Spark, Kafka, Structured Streaming, Delta
+Lake, GraphX, GraphFrames, graph analysis, fraud patterns, data lake.
+
+% =========================
+% Resume
+% =========================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Un portefeuille mobile produit un flux continu d'événements de paiement dont
+l'analyse ne peut pas être menée sur la base transactionnelle sans dégrader le
+service de paiement lui-même. Ce projet construit une plateforme analytique
+complète \emph{à côté} de la base de production de SahlPay.ma, portefeuille
+mobile marocain fictif, et non à sa place.
+
+La plateforme couvre toute la chaîne : un générateur d'événements publiant dans
+Apache Kafka, un traitement distribué avec Spark en mode batch puis en flux, un
+lac de données organisé en couches Bronze / Silver / Gold sur un stockage
+objet, et une analyse du graphe \emph{comptes--appareils--bénéficiaires} menée
+deux fois, avec GraphFrames en PySpark puis avec GraphX en Scala.
+
+Au-delà de l'implémentation, ce rapport insiste sur \emph{ce qui a réellement
+été mesuré}. Chaque chiffre provient d'une exécution; les anomalies injectées
+volontairement sont confrontées à un fichier de vérité terrain que la détection
+ne lit jamais; et les seuils de détection sont déduits de la distribution
+observée au lieu d'être fixés à l'avance. Sept défauts réels ont été rencontrés
+et corrigés en cours de route, depuis des images Docker retirées des registres
+publics jusqu'à un générateur qui ne produisait pas réellement les événements
+en retard qu'il annonçait.
+
+\bigskip
+\noindent
+\textbf{Mots-clés :} big data, Apache Spark, Kafka, Structured Streaming, Delta
+Lake, GraphX, GraphFrames, analyse de graphes, motifs de fraude, lac de
+données.
+
+% =========================
+% Introduction generale
+% =========================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+Le paiement mobile s'est imposé en quelques années comme un moyen de règlement
+courant : paiement chez un commerçant par code QR, transfert d'argent entre
+particuliers, recharge téléphonique. Chaque opération laisse une trace
+horodatée, et ces traces s'accumulent à un rythme que les outils de
+l'informatique de gestion classique ne savent plus absorber.
+
+Le présent projet porte sur SahlPay.ma, un portefeuille mobile fictif dont
+l'application repose sur une API Spring Boot et une base PostgreSQL. La
+question posée n'est pas de refaire ce système de paiement, mais d'en
+\textbf{observer} le fonctionnement : obtenir une vue analytique par ville et
+par type de commerçant, suivre les volumes et les taux de rejet presque en
+temps réel, et repérer des structures inhabituelles dans les relations entre
+comptes, appareils et bénéficiaires.
+
+Une contrainte gouverne tout le projet : cette analyse ne doit pas surcharger
+la base transactionnelle. Un rapport analytique lancé sur la base de production
+entre en concurrence avec les paiements en cours; la réponse habituelle
+consiste à construire une chaîne séparée, alimentée par les événements du
+système de paiement, qui porte la charge d'analyse. C'est exactement
+l'architecture retenue ici :
+
+\begin{center}
+SahlPay (API / PostgreSQL) $\rightarrow$ Kafka $\rightarrow$ Spark
+$\rightarrow$ GraphX et GraphFrames $\rightarrow$ Parquet / Tableau de bord
+\end{center}
+
+Le travail a été conduit autour d'un principe directeur : \emph{ne rien
+affirmer qui n'ait été mesuré}. Un projet de traitement distribué se prête
+particulièrement aux affirmations invérifiables --- « le cache accélère », « le
+broadcast évite le shuffle », « la détection fonctionne ». Chacune de ces
+affirmations est ici rattachée à une sortie de programme, à un plan d'exécution
+ou à un comptage. Lorsqu'une mesure n'a pas pu être faite, le rapport le dit.
+
+Ce rapport s'articule autour de sept chapitres. Le premier présente
+l'environnement technique et les choix d'infrastructure. Le deuxième décrit les
+données, leur génération et leurs imperfections volontaires. Le troisième
+traite les deux approches du traitement batch, l'API RDD de bas niveau puis
+l'API structurée. Le quatrième passe au temps réel avec Structured Streaming et
+construit le pipeline de production. Le cinquième est consacré à l'analyse de
+graphes, menée deux fois avec deux API différentes. Le sixième rassemble la
+démarche de validation et les défauts réellement rencontrés. Le septième traite
+des limites du système et de l'usage responsable de ses résultats.
+
+% =========================
+% Chapitre 1
+% =========================
+\chapter{Présentation de l'environnement de travail}
+\label{chap:env}
+
+\section*{Introduction du chapitre}
+Une plateforme Big Data n'est pas un programme mais un assemblage de services
+qui doivent tourner ensemble : un bus de messages, un moteur de calcul
+distribué, un stockage objet. Le choix de ces briques et la façon de les
+déployer conditionnent tout le reste du projet, jusqu'à la possibilité même de
+reproduire les résultats.
+
+Ce chapitre présente l'architecture retenue, les technologies et leurs
+versions, le socle Docker qui les assemble, puis l'organisation du code produit.
+
+\section{Architecture de la plateforme}
+\label{sec:archi}
+
+L'application de paiement de SahlPay.ma repose sur une API Spring Boot et une
+base PostgreSQL. L'objectif n'est pas de remplacer cette base mais de dériver
+ses événements métier vers une chaîne analytique indépendante, de sorte qu'une
+requête d'analyse ne vienne jamais concurrencer un paiement en cours. La
+figure~\ref{fig:archi} présente cette chaîne.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small\sffamily, node distance=0.6cm,
+  bloc/.style   = {draw=black!55, rounded corners=3pt, minimum height=1.0cm,
+                   align=center, inner sep=5pt},
+  source/.style = {bloc, fill=black!6,   text width=3.0cm},
+  bus/.style    = {bloc, fill=orange!16, text width=3.0cm},
+  calcul/.style = {bloc, fill=blue!12,   text width=3.2cm},
+  stock/.style  = {bloc, fill=teal!14,   text width=3.0cm},
+  fleche/.style = {-{Stealth[length=2mm]}, black!55}]
+
+\node[source] (api)  at (0,0)      {\textbf{SahlPay}\\API / PostgreSQL};
+\node[source] (prod) at (0,-1.7)   {\texttt{producer.py}\\générateur};
+\node[bus]    (kafka) at (3.9,-0.85) {\textbf{Kafka 3.7}\\topic \texttt{transactions}\\3 partitions};
+\node[calcul] (spark) at (8.0,-0.85) {\textbf{Spark 3.5}\\1 Master + 2 Workers\\batch et streaming};
+\node[stock]  (minio) at (12.0,-0.85) {\textbf{MinIO}\\bucket \texttt{lake}};
+
+\node[bloc, fill=teal!8, text width=11.3cm] (couches) at (7.6,-3.3)
+  {\textbf{Bronze} JSON bruts \quad$\rightarrow$\quad
+   \textbf{Silver} Parquet nettoyé et enrichi \quad$\rightarrow$\quad
+   \textbf{Gold} Delta Lake, KPI et graphe};
+
+\draw[fleche] (api) -- (kafka);
+\draw[fleche] (prod) -- (kafka);
+\draw[fleche] (kafka) -- (spark);
+\draw[fleche] (spark) -- (minio);
+\draw[fleche] (minio.south) |- (couches.east);
+\draw[fleche] (couches.west) -| (spark.south);
+\end{tikzpicture}
+\caption{Chaîne analytique de SahlPay. La base PostgreSQL reste la source de
+vérité des paiements; la plateforme ne fait que consommer ses événements.}
+\label{fig:archi}
+\end{figure}
+
+La flèche de retour entre les couches et Spark n'est pas décorative : chaque
+couche est relue par le traitement suivant. La couche Bronze conserve les
+événements tels qu'ils ont été lus, sans aucune transformation, ce qui permet
+de rejouer un traitement après correction d'un bogue. La couche Silver porte
+les données nettoyées et enrichies. La couche Gold ne contient que des
+résultats agrégés, destinés au tableau de bord conformité.
+
+\section{Technologies utilisées}
+\label{sec:technos}
+
+Le tableau~\ref{tab:technos} détaille les composants et leurs versions. Celles-ci
+sont indiquées parce qu'elles ne sont pas interchangeables : la
+section~\ref{sec:images} montre que le projet a dû changer d'images de base en
+cours de route, et la section~\ref{sec:diff:python} qu'une version de Python
+trop récente empêche purement et simplement PySpark de fonctionner.
+
+\begin{table}[htbp]
+\centering
+\caption{Technologies utilisées et rôle dans le projet}
+\label{tab:technos}
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Composant} & \textbf{Version} & \textbf{Rôle} \\
+\hline
+Apache Spark & 3.5.1 & Moteur de calcul distribué, batch et streaming \\
+Apache Kafka & 3.7.0 & Bus de messages, mode KRaft, 3 partitions \\
+MinIO & 2024 & Stockage objet compatible S3, bucket \texttt{lake} \\
+Delta Lake & 3.2.0 & Table transactionnelle de la couche Gold \\
+GraphFrames & 0.8.3-spark3.5-s\_2.12 & Motifs et degrés, depuis PySpark \\
+GraphX & inclus dans Spark & Algorithmes de graphe, en Scala \\
+\hline
+hadoop-aws & 3.3.4 & Connecteur S3A entre Spark et MinIO \\
+aws-java-sdk-bundle & 1.12.262 & Dépendance de hadoop-aws \\
+spark-sql-kafka-0-10 & 3.5.1 & Source Kafka de Structured Streaming \\
+\hline
+Python & 3.8 (conteneurs) & Langage des jobs PySpark \\
+Scala & 2.12 & Langage du traitement GraphX \\
+kafka-python & 2.0.2 & Producteur d'événements \\
+Docker Engine & 29.10.1 & Déploiement de l'ensemble \\
+\hline
+\LaTeX{} (MiKTeX) & 25.x & Composition de ce rapport \\
+Matplotlib & 3.11 & Génération des figures de ce rapport \\
+Windows & 11 Pro & Système hôte \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Le socle Docker et le retrait des images Bitnami}
+\label{sec:images}
+
+L'environnement est décrit dans un unique fichier \texttt{docker-compose.yml}
+qui déclare huit services : le broker Kafka, un job éphémère de création du
+topic, MinIO, un job éphémère de création du bucket, le Spark Master, deux
+Spark Workers et un notebook Jupyter.
+
+Le projet a d'abord été écrit avec les images \texttt{bitnami/spark} et
+\texttt{bitnami/kafka}, très répandues dans l'enseignement parce qu'elles
+exposent une configuration par variables d'environnement. \textbf{Ces images ne
+sont plus disponibles} : leur éditeur a retiré le catalogue public de Docker
+Hub. La tentative de construction échoue sans ambiguïté :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+ERROR: docker.io/bitnami/spark:3.5: not found
+target spark-master: failed to solve: bitnami/spark:3.5: not found
+\end{lstlisting}
+
+Le même constat vaut pour MinIO, dont les images ne sont plus publiques ni sur
+Docker Hub ni sur quay.io, qui répond une erreur d'authentification. Le
+tableau~\ref{tab:images} récapitule les substitutions retenues.
+
+\begin{table}[htbp]
+\centering
+\caption{Images Docker : état constaté et substitution retenue}
+\label{tab:images}
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Image initiale} & \textbf{État} & \textbf{Image retenue et raison} \\
+\hline
+\texttt{bitnami/spark:3.5} & retirée & \texttt{apache/spark:3.5.1} --- image
+officielle du projet Apache, maintenue \\
+\texttt{bitnami/kafka:3.7} & retirée & \texttt{apache/kafka:3.7.0} --- idem,
+mode KRaft natif \\
+\texttt{minio/minio} & non publique & \texttt{bitnamilegacy/minio:2024} ---
+archive, faute d'image publique disponible \\
+\texttt{minio/mc} & non publique & \texttt{bitnamilegacy/minio-client} \\
+\texttt{jupyter/pyspark-notebook} & disponible & conservée \\
+\hline
+\end{tabularx}
+\end{table}
+
+Ce changement n'est pas cosmétique. Les images Bitnami fournissaient un point
+d'entrée qui lisait une variable \texttt{SPARK\_MODE} pour décider de démarrer
+un Master ou un Worker; l'image officielle n'en a pas. Il a fallu écrire les
+commandes de démarrage explicitement :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+entrypoint: ["/opt/spark/bin/spark-class"]
+command: ["org.apache.spark.deploy.master.Master",
+          "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+\end{lstlisting}
+
+Les chemins changent également : les binaires et les JAR passent de
+\texttt{/opt/bitnami/spark} à \texttt{/opt/spark}, ce qui touche les scripts de
+soumission. En contrepartie, le projet ne dépend plus que d'images officielles
+pour ses deux composants de calcul.
+
+\subsection{Les JAR embarqués à la construction}
+
+Spark ne sait pas, en lui-même, lire un bucket S3 ni un topic Kafka : ces
+connecteurs sont des JAR externes. L'usage courant consiste à les demander au
+lancement avec l'option \texttt{-{}-packages}, qui déclenche une résolution de
+dépendances Ivy à chaque soumission. Ce projet retient l'approche inverse : les
+JAR sont téléchargés une fois, à la construction de l'image.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+hadoop-aws-3.3.4.jar                      acces S3A vers MinIO
+aws-java-sdk-bundle-1.12.262.jar          dependance du precedent
+spark-sql-kafka-0-10_2.12-3.5.1.jar       source Kafka
+spark-token-provider-kafka-0-10_2.12...   dependance du precedent
+kafka-clients-3.5.1.jar, commons-pool2    client Kafka
+delta-spark_2.12-3.2.0.jar, delta-storage couche Gold transactionnelle
+graphframes-0.8.3-spark3.5-s_2.12.jar     motifs de graphe
+\end{lstlisting}
+
+L'avantage est double : chaque soumission démarre immédiatement, et le cluster
+fonctionne sans accès réseau une fois les images construites. L'inconvénient
+est qu'un changement de version impose de reconstruire l'image, ce qui est
+précisément le comportement souhaité pour un environnement reproductible.
+
+\section{Contrainte matérielle}
+\label{sec:materiel}
+
+La machine de développement dispose de 20 cœurs logiques et de 16,6~Go de
+mémoire alloués au moteur Docker. Le cluster est volontairement dimensionné
+en dessous : \textbf{deux Workers de deux cœurs et deux gigaoctets chacun},
+soit quatre cœurs de calcul.
+
+Ce choix n'est pas une limitation subie mais une décision : un cluster à deux
+Workers rend \emph{visible} tout ce qu'un mode local masque. Le shuffle
+traverse réellement le réseau entre deux processus, les tâches se répartissent
+entre deux exécuteurs, et la perte d'un Worker se constate. Un
+\texttt{local[*]} sur 20 cœurs aurait été plus rapide et aurait tout caché.
+
+La conséquence directe est que \texttt{sc.defaultParallelism} vaut 4, et que
+\texttt{spark.sql.shuffle.partitions} a été ramené de 200 (valeur par défaut) à
+4. Laisser la valeur par défaut sur un cluster de quatre cœurs produit 200
+partitions dont la plupart sont vides, et le coût d'ordonnancement dépasse
+alors le coût du calcul.
+
+\section{Organisation du code}
+
+Le projet est découpé en modules à responsabilité unique, chacun correspondant
+à une partie de l'énoncé, de façon à pouvoir exécuter et vérifier chaque
+maillon indépendamment.
+
+\begin{table}[htbp]
+\centering
+\caption{Organisation des fichiers du projet}
+\label{tab:fichiers}
+\begin{tabular}{|l|p{8.3cm}|}
+\hline
+\textbf{Fichier} & \textbf{Rôle} \\
+\hline
+\texttt{docker-compose.yml} & Déclaration des huit services \\
+\texttt{docker/Dockerfile.spark} & Image Spark du projet, JAR inclus \\
+\texttt{docker/spark-defaults.conf} & Accès S3A, Delta, parallélisme \\
+\hline
+\texttt{producer/gen\_merchants.py} & Référentiel des 300 commerçants \\
+\texttt{producer/producer.py} & Générateur d'événements (fichier ou Kafka) \\
+\hline
+\texttt{jobs/common.py} & Session Spark, chemins du lac, chronomètre \\
+\texttt{jobs/partie1\_cluster\_check.py} & Vérification du cluster \\
+\texttt{jobs/partie2\_rdd\_batch.py} & Traitement batch en API RDD \\
+\texttt{jobs/partie3\_sql\_dataframes.py} & Traitement batch en API structurée \\
+\texttt{jobs/partie4\_streaming\_kafka.py} & Lecture du flux Kafka \\
+\texttt{jobs/partie5\_pipeline\_production.py} & Pipeline complet, Silver et Gold \\
+\texttt{jobs/partie6\_graph\_prepare.py} & Sommets et arêtes du graphe \\
+\texttt{jobs/partie6\_graphframes.py} & Motifs, degrés, anomalies \\
+\texttt{jobs/partie6\_compare.py} & GraphFrames face à GraphX \\
+\texttt{scala/partie6\_graphx.scala} & Degrés, composantes, PageRank \\
+\hline
+\texttt{scripts/submit.sh} & Soumission d'un job au Master \\
+\texttt{scripts/run-graphx.sh} & Exécution du code Scala \\
+\texttt{scripts/seed-lake.sh} & Dépôt de l'historique en couche Bronze \\
+\hline
+\texttt{rapport/make\_figures.py} & Figures de ce rapport, depuis les données \\
+\hline
+\end{tabular}
+\end{table}
+
+\needspace{8\baselineskip}
+\section*{Conclusion du chapitre}
+L'environnement repose sur huit services déclarés dans un seul fichier, et sur
+des images officielles Apache pour les deux composants de calcul. Le retrait
+des images Bitnami, découvert en cours de projet, a imposé une réécriture du
+démarrage des services : c'est le premier des défauts réels rassemblés au
+chapitre~\ref{chap:validation}. Le cluster est volontairement petit, pour que
+la distribution du calcul reste observable.
+
+% =========================
+% Chapitre 2
+% =========================
+\chapter{Les données et leur génération}
+\label{chap:donnees}
+
+\section*{Introduction du chapitre}
+Le projet ne dispose pas de données de paiement réelles --- et ne pourrait pas
+en disposer, s'agissant de données bancaires nominatives. Les événements sont
+donc produits par un générateur écrit pour ce projet. Cette situation impose
+une exigence supplémentaire : un générateur trop régulier produirait des
+données sans difficulté, sur lesquelles n'importe quel traitement paraîtrait
+fonctionner.
+
+Ce chapitre décrit le schéma des événements, le fonctionnement du générateur,
+les imperfections qu'il injecte volontairement, et les statistiques
+effectivement mesurées sur le jeu de référence.
+
+\section{Schéma d'un événement}
+
+Un événement correspond à un \emph{changement d'état} d'une transaction, et non
+à une transaction entière. Le cycle de vie normal est
+\texttt{INITIATED} $\rightarrow$ \texttt{AUTHORIZED} $\rightarrow$
+\texttt{COMPLETED}, avec deux branches : \texttt{REJECTED} lorsque
+l'autorisation échoue, et \texttt{REVERSED} lorsqu'un paiement abouti est
+annulé.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+{
+  "tx_id": "TX-00004512",   "type": "P2M",
+  "payer_wallet": "W-10233", "payee_id": "M-087",
+  "device_id": "D-5f2a91",   "city": "Rabat",
+  "channel": "QR",           "status": "COMPLETED",
+  "amount_mad": 320.00,      "event_time": "2026-11-15T12:34:56Z"
+}
+\end{lstlisting}
+
+Le champ \texttt{type} vaut \texttt{P2M} pour un paiement chez un commerçant
+(le bénéficiaire est alors un identifiant \texttt{M-...}) ou \texttt{P2P} pour
+un transfert entre particuliers (bénéficiaire \texttt{W-...}). Le champ
+\texttt{channel} distingue l'application, le code QR et l'USSD. Un second
+fichier, \texttt{merchants.json}, contient le référentiel de 300 commerçants
+avec leur ville, leur catégorie et leurs coordonnées.
+
+Le couple \texttt{(tx\_id, status)} constitue la \textbf{clé métier} d'un
+événement : deux lignes partageant ce couple décrivent le même fait et l'une
+des deux est un doublon. Cette clé est utilisée telle quelle par le
+dédoublonnage de la section~\ref{sec:dedup}.
+
+\section{Le générateur et ses deux modes}
+
+Le générateur est écrit en Python et fonctionne selon deux modes. En mode
+\texttt{file}, il écrit un historique au format JSON Lines, utilisé par les
+traitements batch. En mode \texttt{kafka}, il publie en continu dans le topic
+à une cadence réglable, utilisé par les traitements en flux.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+python producer/producer.py --mode file --n 50000 \
+    --out data/transactions_history.jsonl \
+    --verite data/scenarios_injectes.json
+python producer/producer.py --mode kafka --rate 20
+\end{lstlisting}
+
+En mode Kafka, la clé de partitionnement est le \texttt{tx\_id}. Ce choix a une
+conséquence utile : tous les états d'une même transaction tombent dans la même
+partition, donc arrivent dans l'ordre. Un partitionnement aléatoire aurait pu
+livrer un \texttt{COMPLETED} avant l'\texttt{INITIATED} correspondant.
+
+Le générateur est entièrement déterministe à graine fixée (\texttt{-{}-seed}),
+ce qui est la condition pour que les chiffres de ce rapport soient
+reproductibles.
+
+\section{Imperfections volontaires}
+\label{sec:imperfections}
+
+Trois familles de défauts sont injectées, parce qu'elles correspondent à ce
+qu'un système de paiement réel produit.
+
+\textbf{Les événements en retard.} Un téléphone hors réseau envoie ses
+événements à la reconnexion : l'horodatage métier est celui du paiement, mais
+l'arrivée dans le flux a lieu bien plus tard. Environ 5~\% des événements sont
+dans ce cas, avec un retard allant jusqu'à 15 minutes.
+
+\textbf{Les doublons.} Une tentative de réémission après un délai réseau
+produit deux fois le même événement. Le jeu de référence contient
+\textbf{1\,051 doublons stricts}, soit 2,10~\% des lignes.
+
+\textbf{Les structures suspectes.} Trois scénarios sont fabriqués : quatre
+appareils utilisés chacun par 24 ou 25 comptes différents, six anneaux de trois
+comptes se transférant de l'argent en cercle, et cinq comptes recevant de
+nombreux petits virements. Ces scénarios sont consignés dans un fichier de
+\textbf{vérité terrain} (\texttt{scenarios\_injectes.json}) que l'analyse de
+graphes ne lit jamais : il ne sert qu'à mesurer, après coup, ce qui a été
+retrouvé (section~\ref{sec:verite}).
+
+\section{Statistiques du jeu de référence}
+
+Le jeu de référence compte 50\,000 événements, couvrant 16\,848 transactions
+distinctes sur sept jours. La figure~\ref{fig:volumetrie} présente la
+répartition par état et par canal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/volumetrie.pdf}
+\caption{Cycle de vie des transactions et canal d'initiation. L'écart entre
+\texttt{INITIATED} (17\,081) et \texttt{COMPLETED} (15\,115) correspond aux
+transactions rejetées et à celles encore en cours en fin de période.}
+\label{fig:volumetrie}
+\end{figure}
+
+Sur ces 50\,000 événements, 31\,914 concernent des paiements chez un commerçant
+et 18\,086 des transferts entre particuliers. Les 15\,115 événements
+\texttt{COMPLETED} sont ceux qui portent un encaissement réel : ce sont les
+seuls retenus par les agrégations financières et par la construction du graphe.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/villes.pdf}
+\caption{Montant encaissé par ville et montant moyen par transaction. Les
+barres et la courbe ne classent pas les villes dans le même ordre, ce qui est
+le point intéressant.}
+\label{fig:villes}
+\end{figure}
+
+La figure~\ref{fig:villes} appelle un commentaire, car elle contient un
+résultat contre-intuitif. Casablanca concentre le plus grand nombre de
+transactions (2\,999) mais n'arrive qu'en quatrième position pour le montant
+encaissé, avec un montant moyen de 158,71~MAD. Marrakech, avec presque deux
+fois moins de transactions, encaisse davantage, et Oujda affiche le montant
+moyen le plus élevé (575,92~MAD).
+
+L'explication tient à la construction du jeu : le référentiel des commerçants
+est volontairement concentré sur Casablanca et Rabat, qui reçoivent donc
+beaucoup de paiements \texttt{P2M} de montant modeste, tandis que les
+transferts \texttt{P2P}, de montant nettement plus élevé, se répartissent
+uniformément entre les villes. Une ville à faible densité commerçante voit donc
+sa moyenne tirée vers le haut par les transferts. Cette asymétrie, non voulue
+au départ, s'est révélée utile : elle interdit de confondre « ville la plus
+active » et « ville au plus gros chiffre ».
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/bandes.pdf}
+\caption{Répartition des transactions abouties selon la bande de montant
+définie en section~\ref{sec:udf} : \texttt{micro} sous 50~MAD, \texttt{standard}
+jusqu'à 2\,000~MAD, \texttt{eleve} au-delà.}
+\label{fig:bandes}
+\end{figure}
+
+\section{Le retard des événements}
+\label{sec:retards}
+
+Le retard est la grandeur que le watermark de Structured Streaming doit
+arbitrer : il est donc mesuré, et non supposé. Pour un flux lu dans l'ordre
+d'arrivée, le retard observable d'un événement est l'écart entre son horodatage
+métier et le plus grand horodatage déjà rencontré.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/retards.pdf}
+\caption{Distribution du retard à l'arrivée, en échelle logarithmique. Le gros
+de la distribution, sous la minute, correspond au chevauchement normal des
+cycles de vie; la queue au-delà de 10 minutes correspond aux retards injectés.}
+\label{fig:retards}
+\end{figure}
+
+La lecture de cette figure demande de distinguer deux phénomènes qui se
+superposent. D'abord, 98,5~\% des événements arrivent après un événement plus
+récent qu'eux. Ce chiffre, spectaculaire en apparence, n'a rien d'anormal :
+une transaction dure plusieurs dizaines de secondes alors qu'une nouvelle
+transaction commence toutes les quelques centaines de millisecondes, si bien
+que des centaines de cycles de vie se chevauchent en permanence. Le désordre
+correspondant se compte en secondes.
+
+Ensuite, et c'est le phénomène qui intéresse le watermark, \textbf{840
+événements} présentent un retard supérieur à 10 minutes, pour un maximum
+mesuré de 16,0 minutes. Ce sont ceux qu'un watermark de 10 minutes écartera des
+agrégations fenêtrées : 1,7~\% des lignes, pour une économie d'état
+substantielle. Le chapitre~\ref{chap:streaming} revient sur ce compromis.
+
+\needspace{8\baselineskip}
+\section*{Conclusion du chapitre}
+Les données sont synthétiques mais pas simples : elles comportent un cycle de
+vie à plusieurs états, des doublons, un désordre temporel à deux échelles et
+des structures suspectes consignées séparément. Le fichier de vérité terrain
+est l'élément qui rend la suite vérifiable : sans lui, l'analyse de graphes du
+chapitre~\ref{chap:graphes} ne pourrait produire qu'une liste invérifiable.
+
+% =========================
+% Chapitre 7
+% =========================
+\chapter{Limites et usage responsable}
+\label{chap:limites}
+
+\section*{Introduction du chapitre}
+Un système qui désigne des comptes comme « inhabituels » touche à des décisions
+qui engagent des personnes : un blocage de compte, un signalement, un refus de
+transaction. Ce chapitre expose ce que le système ne fait pas, ce que ses
+résultats ne prouvent pas, et les conditions dans lesquelles ils peuvent être
+utilisés.
+
+\section{Ce que la détection ne prouve pas}
+
+Les indicateurs produits au chapitre~\ref{chap:graphes} sont des mesures de
+\textbf{structure} du graphe. Ils ne portent aucune information sur l'intention.
+
+Un appareil partagé par vingt-cinq comptes est une structure inhabituelle; c'est
+aussi, exactement, ce que produit un téléphone familial dans un foyer nombreux,
+une borne de paiement partagée dans un commerce, ou un appareil de
+démonstration en agence. Un compte recevant des virements de cinquante payeurs
+distincts correspond au profil d'une collecte frauduleuse; il correspond tout
+autant à un trésorier d'association, à un commerçant encaissant en
+\texttt{P2P}, ou à une cagnotte familiale.
+
+Le PageRank mesure la convergence du trafic vers un compte. Un commerce
+populaire et un compte collecteur produisent le même signal : l'algorithme ne
+les distingue pas, et aucune valeur de seuil ne le permettra.
+
+Ces listes doivent donc être lues comme des \textbf{files d'examen}, à
+destination d'analystes humains, et jamais comme des décisions. C'est la raison
+pour laquelle les sorties du projet sont nommées « cas inhabituels » et non
+« fraudes », et pour laquelle chaque ligne exportée porte un champ
+\texttt{motif} qui explicite le critère déclenché.
+
+\section{Les limites du jeu de données}
+
+Les seuils retenus ont été calibrés sur un jeu dont nous connaissons la
+fabrication. La séparation nette observée à la
+section~\ref{sec:seuils} --- les appareils ordinaires plafonnant à six comptes,
+les appareils fabriqués en comptant vingt-quatre --- est une propriété du
+générateur, pas du monde réel. Sur des données authentiques, les deux
+populations se recouvrent, et le choix du seuil devient un arbitrage explicite
+entre le nombre de dossiers à instruire et le nombre de cas manqués.
+
+Deux autres limites tiennent à la construction du graphe. D'une part, seules
+les transactions abouties sont retenues : les tentatives rejetées sont
+écartées, alors qu'une série de refus sur un même appareil est en soi un signal
+intéressant. D'autre part, l'analyse est menée en batch sur un historique; un
+graphe maintenu en continu demanderait une structure incrémentale que ni
+GraphX ni GraphFrames ne proposent nativement.
+
+\section{Données personnelles}
+
+Les données manipulées sont synthétiques : aucun identifiant ne correspond à
+une personne réelle. Un déploiement sur des données réelles relèverait
+directement de la loi 09-08 relative à la protection des personnes physiques à
+l'égard du traitement des données à caractère personnel, et imposerait au
+minimum la pseudonymisation des identifiants de portefeuille et d'appareil dans
+les couches Silver et Gold, une durée de conservation définie, et la
+traçabilité des accès à la couche Gold.
+
+La couche Bronze pose une difficulté particulière : elle conserve les
+événements bruts, sans transformation, ce qui est précisément sa raison d'être.
+Une politique de rétention y est donc indispensable, faute de quoi elle devient
+un entrepôt permanent de données nominatives.
+
+\needspace{8\baselineskip}
+\section*{Conclusion du chapitre}
+Le système produit des signaux de structure, utiles pour orienter un examen
+humain, et rien de plus. Cette limite n'est pas un défaut d'implémentation à
+corriger dans une version ultérieure : elle est inhérente à ce que mesure un
+graphe de transactions.
+
+% =========================
+% Conclusion generale
+% =========================
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+
+Ce projet a construit une chaîne analytique complète pour le portefeuille
+mobile SahlPay.ma : génération d'événements, publication dans Kafka,
+traitement distribué en batch puis en flux, lac de données en trois couches sur
+stockage objet, et analyse de graphes menée deux fois avec deux API
+différentes.
+
+L'objectif pédagogique était de parcourir l'ensemble des notions du module.
+L'objectif technique, lui, était de produire une chaîne \emph{qui tourne} et
+dont chaque affirmation soit vérifiable. C'est ce second objectif qui a
+structuré le travail, et c'est lui qui explique la place donnée, dans ce
+rapport, aux difficultés rencontrées : des images Docker disparues, un
+générateur qui n'engendrait pas le défaut qu'il prétendait engendrer, un paquet
+Python inutilisable en l'état. Aucune de ces difficultés n'est intellectuellement
+profonde, mais toutes étaient bloquantes, et aucune n'apparaît dans les
+tutoriels.
+
+Trois résultats méritent d'être retenus. Le premier est que le choix d'un
+cluster volontairement petit rend le comportement distribué observable : le
+shuffle, la répartition des tâches et le parallélisme cessent d'être des
+notions abstraites. Le deuxième est que la comparaison systématique de deux
+façons de faire --- RDD contre DataFrame, UDF contre expression native,
+diffusion contre tri-fusion, GraphFrames contre GraphX --- apprend davantage
+que la seule mise en \oe{}uvre de la solution recommandée. Le troisième est
+qu'une détection ne vaut que confrontée à une vérité terrain : sans le fichier
+des scénarios injectés, la liste de cas inhabituels produite par l'analyse de
+graphes aurait été impossible à juger.
+
+Les prolongements naturels sont identifiés. Alimenter le graphe en continu
+plutôt qu'en batch supposerait une structure incrémentale. Calibrer les seuils
+sur des cas confirmés par des analystes remplacerait un réglage sur données
+fabriquées par un apprentissage sur données réelles. Enfin, mesurer le débit
+soutenu avec plusieurs producteurs et davantage de partitions donnerait une
+idée du dimensionnement nécessaire en production, ce que deux Workers de deux
+c\oe{}urs sur une seule machine ne permettent pas d'extrapoler.
+
+% =========================
+% Webographie
+% =========================
+\chapter*{Webographie}
+\addcontentsline{toc}{chapter}{Webographie}
+
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+  \item Apache Spark, \emph{Spark SQL, DataFrames and Datasets Guide},
+        version 3.5.1. \url{https://spark.apache.org/docs/3.5.1/sql-programming-guide.html}
+  \item Apache Spark, \emph{Structured Streaming Programming Guide},
+        version 3.5.1. \url{https://spark.apache.org/docs/3.5.1/structured-streaming-programming-guide.html}
+  \item Apache Spark, \emph{Structured Streaming + Kafka Integration Guide},
+        version 3.5.1. \url{https://spark.apache.org/docs/3.5.1/structured-streaming-kafka-integration.html}
+  \item Apache Spark, \emph{GraphX Programming Guide}, version 3.5.1.
+        \url{https://spark.apache.org/docs/3.5.1/graphx-programming-guide.html}
+  \item GraphFrames, \emph{User Guide}.
+        \url{https://graphframes.github.io/graphframes/docs/_site/user-guide.html}
+  \item Apache Kafka, \emph{KRaft -- Apache Kafka Without ZooKeeper}.
+        \url{https://kafka.apache.org/documentation/#kraft}
+  \item Delta Lake, \emph{Table utility commands} (\texttt{DESCRIBE HISTORY}).
+        \url{https://docs.delta.io/latest/delta-utility.html}
+  \item Apache Hadoop, \emph{Hadoop-AWS module: Integration with Amazon S3}.
+        \url{https://hadoop.apache.org/docs/r3.3.4/hadoop-aws/tools/hadoop-aws/index.html}
+  \item Royaume du Maroc, \emph{Loi 09-08 relative à la protection des
+        personnes physiques à l'égard du traitement des données à caractère
+        personnel}. \url{https://www.cndp.ma}
+\end{enumerate}
+
+\end{document}

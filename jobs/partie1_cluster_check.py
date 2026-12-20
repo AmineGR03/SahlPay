@@ -13,10 +13,30 @@ import argparse
 import os
 import socket
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from common import LAKE, banner, build_session, hold_ui  # noqa: E402
+
+
+def attendre_executors(spark, attendus: int = 1, timeout: int = 60):
+    """Attend que les executors se soient enregistres aupres du Driver.
+
+    L'allocation est asynchrone : au retour de getOrCreate(), le Cluster
+    Manager n'a pas encore lance les executors. Les interroger immediatement
+    renvoie une liste vide, ce qui donnerait l'impression fausse d'un cluster
+    sans Workers. On attend donc explicitement.
+    """
+    sc = spark.sparkContext
+    debut = time.time()
+    while time.time() - debut < timeout:
+        # getExecutorInfos inclut le driver : on retranche 1.
+        infos = sc._jsc.sc().statusTracker().getExecutorInfos()
+        if len(infos) - 1 >= attendus:
+            return list(infos), time.time() - debut
+        time.sleep(1)
+    return list(sc._jsc.sc().statusTracker().getExecutorInfos()), time.time() - debut
 
 
 def show_session(spark) -> None:
@@ -31,10 +51,10 @@ def show_session(spark) -> None:
     print(f"Driver (hote)           : {socket.gethostname()}")
     print(f"deployMode              : {sc.getConf().get('spark.submit.deployMode', 'client')}")
 
-    # Executors enregistres : la liste exclut le driver.
-    status = sc._jsc.sc().statusTracker()
-    executors = [e for e in status.getExecutorInfos()]
-    print(f"\nExecutors enregistres   : {len(executors) - 1} (hors driver)")
+    # Executors enregistres : la liste inclut le driver, on le retranche.
+    executors, attente = attendre_executors(spark, attendus=2)
+    print(f"\nExecutors enregistres   : {len(executors) - 1} (hors driver), "
+          f"apres {attente:.1f} s d'attente")
     for info in executors:
         print(f"  - {info.host()}")
 

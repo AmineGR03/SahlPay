@@ -1,12 +1,14 @@
 # Image Spark 3.5 du projet SahlPay.
-# Elle part de bitnami/spark:3.5 et ajoute les JAR necessaires au projet,
-# telecharges une fois a la construction (pas de --packages a l'execution,
-# donc pas de resolution Ivy a chaque soumission de job).
-FROM bitnami/spark:3.5
+#
+# Elle part de l'image officielle Apache (apache/spark) et ajoute les JAR
+# necessaires au projet, telecharges une fois a la construction : pas de
+# --packages a l'execution, donc pas de resolution Ivy a chaque soumission
+# et un cluster qui fonctionne sans acces reseau une fois construit.
+FROM apache/spark:3.5.1
 
 USER root
 
-# Versions alignees sur Spark 3.5 / Scala 2.12 / Hadoop 3.3.4
+# Versions alignees sur Spark 3.5.1 / Scala 2.12 / Hadoop 3.3.4
 ENV HADOOP_AWS_VERSION=3.3.4 \
     AWS_SDK_VERSION=1.12.262 \
     SPARK_KAFKA_VERSION=3.5.1 \
@@ -15,13 +17,14 @@ ENV HADOOP_AWS_VERSION=3.3.4 \
     DELTA_VERSION=3.2.0 \
     GRAPHFRAMES_VERSION=0.8.3-spark3.5-s_2.12
 
-WORKDIR /opt/bitnami/spark/jars
+WORKDIR /opt/spark/jars
 
 RUN set -eux; \
     M2=https://repo1.maven.org/maven2; \
+    # --- S3A vers MinIO ---
     curl -fsSLO ${M2}/org/apache/hadoop/hadoop-aws/${HADOOP_AWS_VERSION}/hadoop-aws-${HADOOP_AWS_VERSION}.jar; \
     curl -fsSLO ${M2}/com/amazonaws/aws-java-sdk-bundle/${AWS_SDK_VERSION}/aws-java-sdk-bundle-${AWS_SDK_VERSION}.jar; \
-    # --- Kafka (Partie 4/5, deja present pour le jalon 2) ---
+    # --- Kafka (Parties 4 et 5) ---
     curl -fsSLO ${M2}/org/apache/spark/spark-sql-kafka-0-10_2.12/${SPARK_KAFKA_VERSION}/spark-sql-kafka-0-10_2.12-${SPARK_KAFKA_VERSION}.jar; \
     curl -fsSLO ${M2}/org/apache/spark/spark-token-provider-kafka-0-10_2.12/${SPARK_KAFKA_VERSION}/spark-token-provider-kafka-0-10_2.12-${SPARK_KAFKA_VERSION}.jar; \
     curl -fsSLO ${M2}/org/apache/kafka/kafka-clients/${KAFKA_CLIENTS_VERSION}/kafka-clients-${KAFKA_CLIENTS_VERSION}.jar; \
@@ -33,14 +36,22 @@ RUN set -eux; \
     curl -fsSL -o graphframes-${GRAPHFRAMES_VERSION}.jar \
       https://repos.spark-packages.org/graphframes/graphframes/${GRAPHFRAMES_VERSION}/graphframes-${GRAPHFRAMES_VERSION}.jar
 
-# Dependances Python du driver / des workers
+# Dependances Python du driver et des executors
 COPY requirements-spark.txt /tmp/requirements-spark.txt
-RUN pip install --no-cache-dir -r /tmp/requirements-spark.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements-spark.txt
 
-# Configuration Spark commune (S3A vers MinIO, event log, Delta)
-COPY spark-defaults.conf /opt/bitnami/spark/conf/spark-defaults.conf
+# Le paquet Python graphframes est ancien : il importe nose au chargement,
+# ce qui n'existe plus. On neutralise cet import, l'API elle-meme fonctionne.
+COPY fix_graphframes.py /tmp/fix_graphframes.py
+RUN python3 /tmp/fix_graphframes.py
 
-RUN mkdir -p /opt/sahlpay/spark-events && chmod -R 777 /opt/sahlpay
+# Configuration Spark commune (S3A vers MinIO, Delta, event log)
+COPY spark-defaults.conf /opt/spark/conf/spark-defaults.conf
 
-USER 1001
-WORKDIR /opt/bitnami/spark
+RUN mkdir -p /opt/sahlpay/spark-events /opt/sahlpay/data \
+    && chmod -R 777 /opt/sahlpay
+
+ENV PYSPARK_PYTHON=python3 \
+    PYTHONPATH=/opt/sahlpay/jobs
+
+WORKDIR /opt/spark

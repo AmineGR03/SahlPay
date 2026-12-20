@@ -1,0 +1,140 @@
+26/12/20 23:38:39 INFO SparkContext: Running Spark version 3.5.1
+26/12/20 23:38:39 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/20 23:38:39 INFO SparkContext: Java version 11.0.22
+26/12/20 23:38:39 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/20 23:38:39 INFO ResourceUtils: ==============================================================
+26/12/20 23:38:39 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/20 23:38:39 INFO ResourceUtils: ==============================================================
+26/12/20 23:38:39 INFO SparkContext: Submitted application: sahlpay-partie2-rdd-batch
+26/12/20 23:38:39 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/20 23:38:39 INFO ResourceProfile: Limiting resource is cpu
+26/12/20 23:38:39 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/20 23:38:39 INFO SecurityManager: Changing view acls to: root
+26/12/20 23:38:39 INFO SecurityManager: Changing modify acls to: root
+26/12/20 23:38:39 INFO SecurityManager: Changing view acls groups to: 
+26/12/20 23:38:39 INFO SecurityManager: Changing modify acls groups to: 
+26/12/20 23:38:39 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/20 23:38:39 INFO Utils: Successfully started service 'sparkDriver' on port 41521.
+26/12/20 23:38:39 INFO SparkEnv: Registering MapOutputTracker
+26/12/20 23:38:39 INFO SparkEnv: Registering BlockManagerMaster
+26/12/20 23:38:39 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/20 23:38:39 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/20 23:38:39 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/20 23:38:39 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-dab07395-5edb-42dd-a561-ea0d666e58aa
+26/12/20 23:38:39 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/20 23:38:39 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/20 23:38:40 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/20 23:38:40 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/20 23:38:40 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/20 23:38:40 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 26 ms (0 ms spent in bootstraps)
+26/12/20 23:38:40 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261220233840-0002
+26/12/20 23:38:40 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220233840-0002/0 on worker-20261220233701-172.19.0.4-46841 (172.19.0.4:46841) with 2 core(s)
+26/12/20 23:38:40 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220233840-0002/0 on hostPort 172.19.0.4:46841 with 2 core(s), 1500.0 MiB RAM
+26/12/20 23:38:40 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220233840-0002/1 on worker-20261220233701-172.19.0.6-41979 (172.19.0.6:41979) with 2 core(s)
+26/12/20 23:38:40 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220233840-0002/1 on hostPort 172.19.0.6:41979 with 2 core(s), 1500.0 MiB RAM
+26/12/20 23:38:40 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37423.
+26/12/20 23:38:40 INFO NettyBlockTransferService: Server created on aa744afe0644:37423
+26/12/20 23:38:40 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/20 23:38:40 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, aa744afe0644, 37423, None)
+26/12/20 23:38:40 INFO BlockManagerMasterEndpoint: Registering block manager aa744afe0644:37423 with 434.4 MiB RAM, BlockManagerId(driver, aa744afe0644, 37423, None)
+26/12/20 23:38:40 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, aa744afe0644, 37423, None)
+26/12/20 23:38:40 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, aa744afe0644, 37423, None)
+26/12/20 23:38:40 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261220233840-0002.inprogress
+26/12/20 23:38:40 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261220233840-0002/1 is now RUNNING
+26/12/20 23:38:40 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261220233840-0002/0 is now RUNNING
+26/12/20 23:38:40 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+
+==============================================================================
+  1. Chargement du fichier en RDD et parsing JSON
+==============================================================================
+Source                  : s3a://lake/bronze/history/transactions_history.jsonl
+26/12/20 23:38:41 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Partitions du RDD source: 2
+
+==============================================================================
+  2. Filtrage des transactions COMPLETED
+==============================================================================
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [duree] comptage des evenements COMPLETED : 2.38 s
+[Stage 1:=============================>                             (1 + 1) / 2]                                                                                [duree] comptage des evenements bruts : 1.64 s
+Evenements lus          : 50000
+Dont COMPLETED          : 15115 (30.2%)
+Couples (tx_id, status) distincts : 14781 -> 334 doublons stricts
+
+==============================================================================
+  3. Montant total encaisse par ville (map + reduceByKey)
+==============================================================================
+[duree] montant total par ville : 0.39 s
+  Marrakech         599,090.91 MAD
+  Oujda             570,737.93 MAD
+  Kenitra           495,510.14 MAD
+  Casablanca        475,984.43 MAD
+  Rabat             462,840.88 MAD
+  Agadir            416,983.73 MAD
+  Fes               382,361.62 MAD
+  Tanger            218,278.20 MAD
+  Meknes            180,024.47 MAD
+  Tetouan           160,293.52 MAD
+
+==============================================================================
+  4. Montant total ET moyen par ville (aggregateByKey, un seul passage)
+==============================================================================
+[duree] montant total et moyen par ville : 0.20 s
+Ville         Nb transactions      Montant total    Montant moyen
+------------------------------------------------------------------
+Marrakech               1,575         599,090.91           380.38
+Oujda                     991         570,737.93           575.92
+Kenitra                 1,031         495,510.14           480.61
+Casablanca              2,999         475,984.43           158.71
+Rabat                   2,502         462,840.88           184.99
+Agadir                  1,102         416,983.73           378.39
+Fes                     1,563         382,361.62           244.63
+Tanger                  1,393         218,278.20           156.70
+Meknes                  1,007         180,024.47           178.77
+Tetouan                   952         160,293.52           168.38
+
+==============================================================================
+  5. Top 5 des commercants par nombre de paiements valides
+==============================================================================
+[duree] top 5 commercants (takeOrdered) : 0.19 s
+  1. M-278 : 50 paiements valides
+  2. M-113 : 50 paiements valides
+  3. M-242 : 47 paiements valides
+  4. M-136 : 46 paiements valides
+  5. M-162 : 46 paiements valides
+
+==============================================================================
+  6. Lineage du RDD (toDebugString)
+==============================================================================
+(4) PythonRDD[14] at collect at /opt/sahlpay/jobs/partie2_rdd_batch.py:141 []
+ |  MapPartitionsRDD[13] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[12] at partitionBy at <unknown>:0 []
+ +-(2) PairwiseRDD[11] at reduceByKey at /opt/sahlpay/jobs/partie2_rdd_batch.py:139 []
+    |  PythonRDD[10] at reduceByKey at /opt/sahlpay/jobs/partie2_rdd_batch.py:139 []
+    |  PythonRDD[2] at RDD at PythonRDD.scala:53 []
+    |      CachedPartitions: 2; MemorySize: 682.4 KiB; DiskSize: 0.0 B
+    |  s3a://lake/bronze/history/transactions_history.jsonl MapPartitionsRDD[1] at textFile at <unknown>:0 []
+    |  s3a://lake/bronze/history/transactions_history.jsonl HadoopRDD[0] at textFile at <unknown>:0 []
+
+Lecture du lineage :
+  - chaque indentation supplementaire = un nouveau stage, donc un shuffle ;
+  - ShuffledRDD correspond au reduceByKey : les couples sont redistribues
+    par hash de la cle (la ville) entre les executors.
+
+Transformations (lazy, rien n'est calcule) : textFile, map, filter,
+  reduceByKey, aggregateByKey, distinct, cache.
+Actions (declenchent l'execution) : count, collect, takeOrdered.
+
+==============================================================================
+  7. Elements pour le rapport
+==============================================================================
+Partitions apres shuffle : 4
+Dependances shuffle dans le lineage : 0
+Durees mesurees :
+  - comptage des evenements COMPLETED          2.38 s
+  - comptage des evenements bruts              1.64 s
+  - montant total par ville                    0.39 s
+  - montant total et moyen par ville           0.20 s
+  - top 5 commercants (takeOrdered)            0.19 s
+
+A capturer pour le rapport : onglet Jobs puis Stages de la Spark UI
+(http://aa744afe0644:4040), avec la DAG Visualization du job 'montant total par ville'.

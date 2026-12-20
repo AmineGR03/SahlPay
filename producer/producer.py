@@ -33,6 +33,7 @@ Format d'un evenement :
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import random
 import signal
@@ -132,6 +133,11 @@ class TransactionGenerator:
         self.clock = start
         self.counter = 0
         self.pending_duplicates = []
+        # File d'attente des evenements en retard : (heure de publication,
+        # numero d'ordre, evenement). Le numero d'ordre evite de comparer des
+        # dictionnaires quand deux evenements ont la meme heure.
+        self.pending_late = []
+        self.late_seq = 0
 
     # -- choix d'une transaction -------------------------------------------
     def _next_tx_id(self) -> str:
@@ -222,13 +228,34 @@ class TransactionGenerator:
             return ["INITIATED", "AUTHORIZED", "COMPLETED", "REVERSED"]
         return ["INITIATED", "AUTHORIZED", "COMPLETED"]
 
+    def liberer_retardataires(self, tout: bool = False):
+        """Publie les evenements retardes dont l'heure de publication est venue.
+
+        C'est ce qui fait d'un evenement un vrai retardataire : son
+        ``event_time`` reste celui du moment ou la transaction a eu lieu, mais
+        il n'apparait dans le flux que bien plus tard, derriere des evenements
+        plus recents. C'est exactement la situation qu'un watermark doit
+        arbitrer.
+        """
+        sorties = []
+        while self.pending_late and (tout or self.pending_late[0][0] <= self.clock):
+            _, _, event = heapq.heappop(self.pending_late)
+            sorties.append(event)
+        return sorties
+
     def next_events(self):
         """Renvoie les evenements du prochain changement d'etat a emettre.
 
-        La liste contient les evenements d'une transaction, ou bien un doublon
-        strict d'un evenement deja emis (meme tx_id, meme status).
+        La liste contient les evenements d'une transaction, les retardataires
+        dont l'heure de publication est atteinte, ou bien un doublon strict
+        d'un evenement deja emis (meme tx_id, meme status).
         """
         rng = self.rng
+
+        # Les retardataires arrives a echeance passent en premier.
+        retardataires = self.liberer_retardataires()
+        if retardataires:
+            return retardataires
 
         # Un doublon en attente est reemis tel quel, plus loin dans le flux.
         if self.pending_duplicates and rng.random() < 0.5:
@@ -250,14 +277,6 @@ class TransactionGenerator:
             # Quelques secondes separent deux etats de la meme transaction.
             event_time = event_time + timedelta(seconds=rng.randint(1, 20))
 
-            # ~5 % d'evenements en retard : l'horodatage metier reste correct,
-            # mais l'evenement est publie bien plus tard (telephone hors reseau).
-            if rng.random() < LATE_RATIO:
-                emitted = event_time + timedelta(
-                    seconds=rng.randint(60, LATE_MAX_SECONDS)
-                )
-                self.clock = max(self.clock, emitted)
-
             event = {
                 "tx_id": tx_id,
                 "type": base["type"],
@@ -270,7 +289,21 @@ class TransactionGenerator:
                 "amount_mad": base["amount"],
                 "event_time": iso(event_time),
             }
-            events.append(event)
+
+            # ~5 % d'evenements en retard : le telephone etait hors reseau.
+            # L'evenement n'est pas publie maintenant mais mis en attente, et
+            # il ressortira dans le flux jusqu'a 15 minutes plus tard, derriere
+            # des evenements plus recents que lui.
+            if rng.random() < LATE_RATIO:
+                publication = event_time + timedelta(
+                    seconds=rng.randint(60, LATE_MAX_SECONDS)
+                )
+                self.late_seq += 1
+                heapq.heappush(
+                    self.pending_late, (publication, self.late_seq, event)
+                )
+            else:
+                events.append(event)
 
             # ~2 % de doublons stricts, reemis un peu plus tard dans le flux.
             if rng.random() < DUPLICATE_RATIO:
@@ -319,13 +352,21 @@ def run_file_mode(args, generator: TransactionGenerator) -> None:
     written = 0
     with out.open("w", encoding="utf-8") as fh:
         while written < args.n:
-            for event in generator.next_events():
+            # En fin de fichier, on vide la file des retardataires : sans cela
+            # les derniers evenements mis en attente ne seraient jamais ecrits.
+            evenements = generator.next_events()
+            for event in evenements:
                 if written >= args.n:
                     break
                 fh.write(json.dumps(event, ensure_ascii=False) + "\n")
                 written += 1
                 if written % 10000 == 0:
                     print(f"  ... {written} evenements", file=sys.stderr)
+        for event in generator.liberer_retardataires(tout=True):
+            if written >= args.n:
+                break
+            fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+            written += 1
 
     print(f"{written} evenements ecrits dans {out}")
     print(
