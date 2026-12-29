@@ -1,0 +1,135 @@
+26/12/29 14:44:07 INFO SparkContext: Running Spark version 3.5.1
+26/12/29 14:44:07 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/29 14:44:07 INFO SparkContext: Java version 11.0.22
+26/12/29 14:44:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:44:07 INFO ResourceUtils: ==============================================================
+26/12/29 14:44:07 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 14:44:07 INFO ResourceUtils: ==============================================================
+26/12/29 14:44:07 INFO SparkContext: Submitted application: sahlpay-partie6-graph-prepare
+26/12/29 14:44:07 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1200, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 14:44:07 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 14:44:07 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 14:44:07 INFO SecurityManager: Changing view acls to: root
+26/12/29 14:44:07 INFO SecurityManager: Changing modify acls to: root
+26/12/29 14:44:07 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 14:44:07 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 14:44:07 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/29 14:44:07 INFO Utils: Successfully started service 'sparkDriver' on port 44837.
+26/12/29 14:44:07 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 14:44:07 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 14:44:07 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 14:44:07 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 14:44:07 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 14:44:07 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0a95adb5-0418-4ed5-bc8b-85fafb25eb31
+26/12/29 14:44:07 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/29 14:44:07 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 14:44:07 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/29 14:44:07 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/29 14:44:07 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/29 14:44:07 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 21 ms (0 ms spent in bootstraps)
+26/12/29 14:44:07 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261229144407-0009
+26/12/29 14:44:07 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229144407-0009/0 on worker-20261229140920-172.19.0.6-42195 (172.19.0.6:42195) with 1 core(s)
+26/12/29 14:44:07 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229144407-0009/0 on hostPort 172.19.0.6:42195 with 1 core(s), 1200.0 MiB RAM
+26/12/29 14:44:07 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229144407-0009/1 on worker-20261229140920-172.19.0.5-37221 (172.19.0.5:37221) with 1 core(s)
+26/12/29 14:44:07 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229144407-0009/1 on hostPort 172.19.0.5:37221 with 1 core(s), 1200.0 MiB RAM
+26/12/29 14:44:07 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33195.
+26/12/29 14:44:07 INFO NettyBlockTransferService: Server created on 7450358d924c:33195
+26/12/29 14:44:07 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 14:44:08 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 7450358d924c, 33195, None)
+26/12/29 14:44:08 INFO BlockManagerMasterEndpoint: Registering block manager 7450358d924c:33195 with 434.4 MiB RAM, BlockManagerId(driver, 7450358d924c, 33195, None)
+26/12/29 14:44:08 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 7450358d924c, 33195, None)
+26/12/29 14:44:08 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 7450358d924c, 33195, None)
+26/12/29 14:44:08 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229144407-0009/1 is now RUNNING
+26/12/29 14:44:08 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229144407-0009/0 is now RUNNING
+26/12/29 14:44:08 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261229144407-0009.inprogress
+26/12/29 14:44:08 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+
+==============================================================================
+  Chargement de la couche Silver
+==============================================================================
+26/12/29 14:44:09 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                Source : s3a://lake/silver/transactions_history
+Filtre : status = COMPLETED (utiliser --tous-statuts pour tout garder)
+[Stage 1:>                                                          (0 + 2) / 4][Stage 1:==============>                                            (1 + 2) / 4][Stage 1:=============================>                             (2 + 2) / 4][Stage 1:============================================>              (3 + 1) / 4]                                                                                Transactions retenues : 15158
+
+==============================================================================
+  Construction des sommets
+==============================================================================
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:16 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:17 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:17 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[Stage 6:============================================>              (3 + 1) / 4]26/12/29 14:44:17 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:17 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:17 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:17 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+                                                                                +-----------+-----+
+|type_sommet|count|
++-----------+-----+
+|device     |1134 |
+|merchant   |300  |
+|wallet     |2000 |
++-----------+-----+
+
+[duree] construction des sommets : 2.77 s
+26/12/29 14:44:18 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:18 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+Total sommets : 3434
+
+==============================================================================
+  Construction des aretes
+==============================================================================
+26/12/29 14:44:19 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:19 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:19 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:19 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
++------------+---------+---------------+-------------+
+|relation    |nb_aretes|nb_transactions|montant_total|
++------------+---------+---------------+-------------+
+|PAYS        |9244     |9527           |1085688.29   |
+|TRANSFERS_TO|5245     |5631           |2666157.81   |
+|USES_DEVICE |2092     |15158          |3751846.1    |
++------------+---------+---------------+-------------+
+
+[duree] construction des aretes : 2.74 s
+26/12/29 14:44:21 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:21 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:21 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:21 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+Total aretes      : 16581
+Aretes orphelines : 0 (retirees)
+
+==============================================================================
+  Controles de coherence
+==============================================================================
+26/12/29 14:44:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:22 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+vid distincts  : 3434 (doit egaler le nombre de sommets)
+Boucles src = dst : 0
+
+==============================================================================
+  Ecriture Parquet -> s3a://lake/gold/graph_analysis
+==============================================================================
+26/12/29 14:44:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/29 14:44:23 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[Stage 120:============================>                            (2 + 1) / 4]                                                                                [Stage 135:============================>                            (2 + 2) / 4]                                                                                [duree] ecriture des sommets et des aretes : 2.67 s
+Sommets : s3a://lake/gold/graph_analysis/vertices
+Aretes  : s3a://lake/gold/graph_analysis/edges (partitionnees par relation)
+
+Ces deux tables alimentent telles quelles :
+  - partie6_graphframes.py  (PySpark, motifs et degres)
+  - scala/partie6_graphx.scala (Scala, degrees / connectedComponents / pageRank)
+
+==============================================================================
+  Durees
+==============================================================================
+  - construction des sommets                   2.77 s
+  - construction des aretes                    2.74 s
+  - ecriture des sommets et des aretes         2.67 s

@@ -114,8 +114,8 @@ def motifs_transferts_circulaires(sous_graphe):
                 F.col("e1.montant_total") + F.col("e2.montant_total")
                 + F.col("e3.montant_total"), 2
             ).alias("montant_total"),
-            F.least("e1.montant_total", "e2.montant_total",
-                    "e3.montant_total").alias("montant_min"),
+            F.least(F.col("e1.montant_total"), F.col("e2.montant_total"),
+                    F.col("e3.montant_total")).alias("montant_min"),
         )
     )
 
@@ -178,9 +178,10 @@ def anomalies(spark, aretes, cycles, collecteurs):
             F.lit("appareil_partage").alias("type_anomalie"),
             F.col("nb_comptes").cast("double").alias("score"),
             F.concat(
-                F.lit("appareil utilise par "), F.col("nb_comptes"),
+                F.lit("appareil utilise par "),
+                F.col("nb_comptes").cast("string"),
                 F.lit(" comptes distincts (seuil "),
-                F.lit(SEUIL_COMPTES_PAR_APPAREIL), F.lit(")"),
+                F.lit(str(SEUIL_COMPTES_PAR_APPAREIL)), F.lit(")"),
             ).alias("motif"),
             "nb_transactions", "montant_total",
         )
@@ -193,9 +194,10 @@ def anomalies(spark, aretes, cycles, collecteurs):
             F.lit("compte_collecteur").alias("type_anomalie"),
             F.col("nb_payeurs").cast("double").alias("score"),
             F.concat(
-                F.lit("compte recevant des virements de "), F.col("nb_payeurs"),
+                F.lit("compte recevant des virements de "),
+                F.col("nb_payeurs").cast("string"),
                 F.lit(" payeurs distincts, montant moyen "),
-                F.col("montant_moyen"), F.lit(" MAD"),
+                F.col("montant_moyen").cast("string"), F.lit(" MAD"),
             ).alias("motif"),
             F.col("nb_virements").alias("nb_transactions"),
             F.col("montant_recu").alias("montant_total"),
@@ -210,7 +212,7 @@ def anomalies(spark, aretes, cycles, collecteurs):
             F.col("montant_total").alias("score"),
             F.concat(
                 F.lit("cycle de 3 comptes, montant cumule "),
-                F.col("montant_total"), F.lit(" MAD"),
+                F.col("montant_total").cast("string"), F.lit(" MAD"),
             ).alias("motif"),
             "nb_transactions", "montant_total",
         )

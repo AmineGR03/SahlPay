@@ -48,8 +48,15 @@ from partie3_sql_dataframes import (  # noqa: E402
 )
 from partie4_streaming_kafka import lire_flux  # noqa: E402
 
-# Duree d'attente des evenements en retard, commune a tout le pipeline.
+# Valeurs demandees par l'enonce. Elles restent les valeurs par defaut ; les
+# options --fenetre, --glissement, --watermark et --session permettent de les
+# raccourcir pour obtenir une couche Gold non vide en quelques minutes de
+# demonstration, une fenetre en mode append n'etant ecrite qu'une fois fermee
+# par le watermark (soit fenetre + watermark apres son debut).
 WATERMARK = "10 minutes"
+FENETRE = "10 minutes"
+GLISSEMENT = "5 minutes"
+SESSION = "5 minutes"
 
 
 def bande_montant():
@@ -61,7 +68,7 @@ def bande_montant():
     )
 
 
-def nettoyer(flux):
+def nettoyer(flux, watermark: str = WATERMARK):
     """1. Watermark puis dedoublonnage sur la cle metier (tx_id, status).
 
     Le watermark est indispensable ici : sans lui, Spark devrait memoriser
@@ -70,7 +77,7 @@ def nettoyer(flux):
     ne retient que les cles des 10 dernieres minutes d'horodatage metier.
     """
     return (
-        flux.withWatermark("event_ts", WATERMARK)
+        flux.withWatermark("event_ts", watermark)
         .dropDuplicates(["tx_id", "status"])
     )
 
@@ -120,14 +127,14 @@ def sink_silver(flux_enrichi, chemin: str, checkpoint: str, trigger_ms: int):
     )
 
 
-def kpi_tumbling(flux_enrichi):
+def kpi_tumbling(flux_enrichi, fenetre: str = FENETRE):
     """4a. Fenetre tumbling de 10 minutes : nombre de transactions et montant.
 
     Les fenetres tumbling ne se recouvrent pas : chaque evenement appartient a
     une seule fenetre, ce qui en fait la bonne base pour un KPI cumulable.
     """
     return (
-        flux_enrichi.groupBy(F.window("event_ts", "10 minutes"), F.col("city"))
+        flux_enrichi.groupBy(F.window("event_ts", fenetre), F.col("city"))
         .agg(
             F.count("*").alias("nb_transactions"),
             F.round(F.sum("amount_mad"), 2).alias("montant_total"),
@@ -144,7 +151,7 @@ def kpi_tumbling(flux_enrichi):
     )
 
 
-def kpi_sliding(flux_enrichi):
+def kpi_sliding(flux_enrichi, fenetre: str = FENETRE, glissement: str = GLISSEMENT):
     """4b. Fenetre glissante 10 min / 5 min : taux de rejet par ville.
 
     Une fenetre glissante se recouvre : chaque evenement tombe dans deux
@@ -153,7 +160,7 @@ def kpi_sliding(flux_enrichi):
     """
     return (
         flux_enrichi.groupBy(
-            F.window("event_ts", "10 minutes", "5 minutes"), F.col("city")
+            F.window("event_ts", fenetre, glissement), F.col("city")
         )
         .agg(
             F.count("*").alias("nb_total"),
@@ -168,7 +175,7 @@ def kpi_sliding(flux_enrichi):
     )
 
 
-def kpi_session(flux_enrichi):
+def kpi_session(flux_enrichi, session: str = SESSION):
     """4c. session_window de 5 minutes d'inactivite, par appareil.
 
     Une session se ferme apres 5 minutes sans evenement sur le meme
@@ -178,11 +185,14 @@ def kpi_session(flux_enrichi):
     """
     return (
         flux_enrichi.groupBy(
-            F.session_window("event_ts", "5 minutes"), F.col("device_id")
+            F.session_window("event_ts", session), F.col("device_id")
         )
         .agg(
             F.count("*").alias("nb_transactions"),
-            F.countDistinct("payer_wallet").alias("nb_comptes"),
+            # countDistinct est interdit sur un flux : il demanderait de
+            # memoriser toutes les valeurs vues. approx_count_distinct
+            # utilise un HyperLogLog, dont l'etat est borne.
+            F.approx_count_distinct("payer_wallet").alias("nb_comptes"),
             F.round(F.sum("amount_mad"), 2).alias("montant_total"),
         )
         .select(
@@ -285,7 +295,7 @@ def mode_historique(spark, args) -> None:
 # --------------------------------------------------------------------------
 def mode_pipeline(spark, args) -> None:
     flux = lire_flux(spark, args.bootstrap, args.topic, args.depuis)
-    propre = nettoyer(flux)
+    propre = nettoyer(flux, args.watermark)
 
     merchants = spark.read.schema(MERCHANT_SCHEMA).json(args.merchants)
     print(f"Referentiel merchants : {merchants.count()} commercants "
@@ -298,10 +308,14 @@ def mode_pipeline(spark, args) -> None:
 
     requetes = [
         sink_silver(enrichi, args.silver, args.checkpoints, args.trigger_ms),
-        sink_gold_delta(kpi_tumbling(enrichi), args.gold, args.checkpoints, args.trigger_ms),
-        sink_console(kpi_tumbling(enrichi), "kpi_tumbling_10min", "update", args.trigger_ms),
-        sink_console(kpi_sliding(enrichi), "taux_rejet_sliding", "update", args.trigger_ms),
-        sink_console(kpi_session(enrichi), "sessions_par_appareil", "append", args.trigger_ms),
+        sink_gold_delta(kpi_tumbling(enrichi, args.fenetre),
+                        args.gold, args.checkpoints, args.trigger_ms),
+        sink_console(kpi_tumbling(enrichi, args.fenetre),
+                     "kpi_tumbling", "update", args.trigger_ms),
+        sink_console(kpi_sliding(enrichi, args.fenetre, args.glissement),
+                     "taux_rejet_sliding", "update", args.trigger_ms),
+        sink_console(kpi_session(enrichi, args.session),
+                     "sessions_par_appareil", "append", args.trigger_ms),
     ]
 
     banner("Requetes demarrees")
@@ -327,7 +341,7 @@ def mode_pipeline(spark, args) -> None:
 
     if args.duration:
         print(f"\nArret automatique dans {args.duration} s.")
-        spark.streams.awaitAnyTermination(args.duration * 1000)
+        spark.streams.awaitAnyTermination(args.duration)
         for requete in requetes:
             requete.stop()
         banner("Derniere progression de chaque requete")
@@ -360,6 +374,14 @@ def main() -> None:
     parser.add_argument("--gold", default=GOLD_KPI)
     parser.add_argument("--checkpoints", default=CHECKPOINTS)
     parser.add_argument("--trigger-ms", type=int, default=15000)
+    parser.add_argument("--fenetre", default=FENETRE,
+                        help="taille de la fenetre tumbling (defaut : 10 minutes)")
+    parser.add_argument("--glissement", default=GLISSEMENT,
+                        help="pas de la fenetre glissante (defaut : 5 minutes)")
+    parser.add_argument("--watermark", default=WATERMARK,
+                        help="tolerance aux evenements en retard (defaut : 10 minutes)")
+    parser.add_argument("--session", default=SESSION,
+                        help="inactivite fermant une session (defaut : 5 minutes)")
     parser.add_argument("--duration", type=int, default=0)
     parser.add_argument("--silver-check", action="store_true",
                         help="mode historique : controler les doublons en Silver")

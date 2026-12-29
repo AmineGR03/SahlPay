@@ -1,0 +1,159 @@
+26/12/29 14:41:03 INFO SparkContext: Running Spark version 3.5.1
+26/12/29 14:41:03 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/29 14:41:03 INFO SparkContext: Java version 11.0.22
+26/12/29 14:41:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:41:04 INFO ResourceUtils: ==============================================================
+26/12/29 14:41:04 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 14:41:04 INFO ResourceUtils: ==============================================================
+26/12/29 14:41:04 INFO SparkContext: Submitted application: sahlpay-partie5-pipeline
+26/12/29 14:41:04 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1200, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 14:41:04 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 14:41:04 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 14:41:04 INFO SecurityManager: Changing view acls to: root
+26/12/29 14:41:04 INFO SecurityManager: Changing modify acls to: root
+26/12/29 14:41:04 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 14:41:04 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 14:41:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/29 14:41:04 INFO Utils: Successfully started service 'sparkDriver' on port 35821.
+26/12/29 14:41:04 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 14:41:04 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 14:41:04 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 14:41:04 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 14:41:04 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 14:41:04 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-fa10859f-866e-499f-b4f2-7cb359cd3231
+26/12/29 14:41:04 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/29 14:41:04 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 14:41:04 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/29 14:41:04 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/29 14:41:04 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+26/12/29 14:41:04 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/29 14:41:04 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 16 ms (0 ms spent in bootstraps)
+26/12/29 14:41:04 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261229144104-0008
+26/12/29 14:41:04 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39675.
+26/12/29 14:41:04 INFO NettyBlockTransferService: Server created on 7450358d924c:39675
+26/12/29 14:41:04 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 14:41:04 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 7450358d924c, 39675, None)
+26/12/29 14:41:04 INFO BlockManagerMasterEndpoint: Registering block manager 7450358d924c:39675 with 434.4 MiB RAM, BlockManagerId(driver, 7450358d924c, 39675, None)
+26/12/29 14:41:04 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 7450358d924c, 39675, None)
+26/12/29 14:41:04 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 7450358d924c, 39675, None)
+26/12/29 14:41:04 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261229144104-0008.inprogress
+26/12/29 14:41:04 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+
+==============================================================================
+  5. Relecture batch de la table Delta Gold
+==============================================================================
+26/12/29 14:41:05 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[Stage 0:>                  (0 + 0) / 1][Stage 1:>                  (0 + 0) / 4]26/12/29 14:41:24 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/29 14:41:39 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/29 14:41:54 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/29 14:42:09 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[Stage 0:>                  (0 + 0) / 1][Stage 1:>                  (0 + 0) / 4]26/12/29 14:42:24 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/29 14:42:39 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/29 14:42:54 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/29 14:43:09 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[Stage 0:>                  (0 + 0) / 1][Stage 1:>                  (0 + 0) / 4]26/12/29 14:43:24 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[Stage 0:>                  (0 + 1) / 1][Stage 1:>                  (0 + 1) / 4]                                                                                26/12/29 14:43:39 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[Stage 4:>                                                          (0 + 2) / 5][Stage 4:===================================>                       (3 + 2) / 5][Stage 6:>                                                         (0 + 2) / 50][Stage 6:==>                                                       (2 + 2) / 50][Stage 6:====>                                                     (4 + 2) / 50][Stage 6:========>                                                 (7 + 2) / 50][Stage 6:============>                                            (11 + 2) / 50][Stage 6:===================>                                     (17 + 2) / 50][Stage 6:=========================>                               (22 + 2) / 50][Stage 6:=================================>                       (29 + 2) / 50][Stage 6:==========================================>              (37 + 2) / 50][Stage 6:==================================================>      (44 + 2) / 50]                                                                                [Stage 11:====================================================>   (47 + 1) / 50]                                                                                +-------------------+-------------------+----------+---------------+-------------+-------------+------------+-----------+
+|fenetre_debut      |fenetre_fin        |city      |nb_transactions|montant_total|montant_moyen|nb_completed|nb_rejected|
++-------------------+-------------------+----------+---------------+-------------+-------------+------------+-----------+
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Casablanca|452            |61104.28     |135.19       |136         |16         |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Rabat     |372            |75806.83     |203.78       |107         |16         |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Tanger    |227            |38634.22     |170.19       |69          |8          |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Fes       |221            |37477.93     |169.58       |62          |15         |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Marrakech |213            |59433.69     |279.03       |63          |6          |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Meknes    |167            |27131.83     |162.47       |51          |9          |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Agadir    |163            |49522.11     |303.82       |52          |4          |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Kenitra   |154            |44087.56     |286.28       |48          |6          |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Oujda     |141            |49626.61     |351.96       |48          |4          |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Tetouan   |109            |14671.87     |134.6        |36          |3          |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Casablanca|449            |51734.49     |115.22       |133         |23         |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Rabat     |339            |46690.0      |137.73       |96          |19         |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Marrakech |258            |43308.42     |167.86       |76          |10         |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Fes       |233            |54551.98     |234.13       |71          |12         |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Oujda     |203            |106665.62    |525.45       |63          |4          |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Tanger    |193            |33180.87     |171.92       |53          |11         |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Agadir    |182            |78029.64     |428.73       |54          |8          |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Kenitra   |143            |37545.35     |262.55       |45          |6          |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Tetouan   |129            |18751.05     |145.36       |35          |4          |
+|2026-12-29 14:38:00|2026-12-29 14:40:00|Meknes    |96             |14790.34     |154.07       |28          |4          |
++-------------------+-------------------+----------+---------------+-------------+-------------+------------+-----------+
+only showing top 20 rows
+
+[Stage 14:===============================================>        (42 + 2) / 50]                                                                                Lignes dans la table Gold : 90
+
+==============================================================================
+  Historique de la table Delta (DESCRIBE HISTORY)
+==============================================================================
++-------+-------------------+----------------+--------------+
+|version|timestamp          |operation       |lignes_ecrites|
++-------+-------------------+----------------+--------------+
+|30     |2026-12-29 14:43:32|STREAMING UPDATE|0             |
+|29     |2026-12-29 14:43:22|STREAMING UPDATE|10            |
+|28     |2026-12-29 14:43:12|STREAMING UPDATE|0             |
+|27     |2026-12-29 14:43:02|STREAMING UPDATE|0             |
+|26     |2026-12-29 14:42:52|STREAMING UPDATE|0             |
+|25     |2026-12-29 14:42:42|STREAMING UPDATE|0             |
+|24     |2026-12-29 14:42:32|STREAMING UPDATE|0             |
+|23     |2026-12-29 14:42:22|STREAMING UPDATE|0             |
+|22     |2026-12-29 14:42:12|STREAMING UPDATE|0             |
+|21     |2026-12-29 14:42:02|STREAMING UPDATE|0             |
+|20     |2026-12-29 14:41:52|STREAMING UPDATE|0             |
+|19     |2026-12-29 14:41:42|STREAMING UPDATE|0             |
+|18     |2026-12-29 14:41:32|STREAMING UPDATE|0             |
+|17     |2026-12-29 14:41:22|STREAMING UPDATE|10            |
+|16     |2026-12-29 14:41:12|STREAMING UPDATE|0             |
+|15     |2026-12-29 14:41:02|STREAMING UPDATE|0             |
+|14     |2026-12-29 14:40:52|STREAMING UPDATE|0             |
+|13     |2026-12-29 14:40:42|STREAMING UPDATE|0             |
+|12     |2026-12-29 14:40:32|STREAMING UPDATE|0             |
+|11     |2026-12-29 14:40:22|STREAMING UPDATE|0             |
++-------+-------------------+----------------+--------------+
+only showing top 20 rows
+
+Chaque micro-batch produit une version : la table Gold est donc
+auditable, et une version anterieure reste lisible avec
+  spark.read.format('delta').option('versionAsOf', 0).load('s3a://lake/gold/kpi_city_10min')
+
+==============================================================================
+  6. Offsets : contenu du checkpoint de la requete Gold
+==============================================================================
+Dossier des offsets : s3a://lake/checkpoints/gold_kpi_city_10min/offsets/
+Chaque fichier y porte le numero du micro-batch et contient, pour
+chaque partition du topic, l'offset de fin du batch. Au redemarrage,
+Spark lit le dernier fichier valide et reprend exactement la ou il
+s'etait arrete : aucun evenement n'est relu ni saute.
+
+A verifier dans un terminal :
+  mc ls --recursive local/lake/checkpoints/gold_kpi_city_10min/offsets/
+  mc cat local/lake/checkpoints/gold_kpi_city_10min/offsets/0
+  ./scripts/kafka-consumer-groups.sh --describe
+
+Important : la source Kafka de Structured Streaming ne valide PAS ses
+offsets dans un consumer group Kafka. Elle cree bien un groupe nomme
+spark-kafka-source-<uuid>, visible avec --list, mais la position de
+lecture qui fait foi est celle du checkpoint. C'est voulu : si Spark
+s'appuyait sur les offsets valides cote Kafka, il ne pourrait plus
+garantir que la position de lecture et le contenu du sink sont
+coherents apres une panne.
+
+==============================================================================
+  Couche Silver : controle de coherence
+==============================================================================
+[Stage 22:===>                                                     (2 + 2) / 38][Stage 22:======>                                                  (4 + 2) / 38][Stage 22:=========>                                               (6 + 2) / 38][Stage 22:============>                                            (8 + 2) / 38][Stage 22:==============>                                         (10 + 2) / 38][Stage 22:=================>                                      (12 + 2) / 38][Stage 22:====================>                                   (14 + 2) / 38][Stage 22:=======================>                                (16 + 2) / 38][Stage 22:==========================>                             (18 + 2) / 38][Stage 22:=============================>                          (20 + 2) / 38][Stage 22:================================>                       (22 + 2) / 38][Stage 22:===================================>                    (24 + 2) / 38][Stage 22:======================================>                 (26 + 2) / 38][Stage 22:=========================================>              (28 + 2) / 38][Stage 22:============================================>           (30 + 2) / 38][Stage 22:===============================================>        (32 + 2) / 38][Stage 22:==================================================>     (34 + 2) / 38][Stage 22:======================================================> (37 + 1) / 38]                                                                                [Stage 25:===>                                                     (2 + 2) / 38][Stage 25:======>                                                  (4 + 2) / 38][Stage 25:=========>                                               (6 + 2) / 38][Stage 25:============>                                            (8 + 2) / 38][Stage 25:==============>                                         (10 + 2) / 38][Stage 25:=================>                                      (12 + 2) / 38][Stage 25:====================>                                   (14 + 2) / 38][Stage 25:=======================>                                (16 + 2) / 38][Stage 25:==========================>                             (18 + 2) / 38][Stage 25:=============================>                          (20 + 2) / 38][Stage 25:================================>                       (22 + 2) / 38][Stage 25:===================================>                    (24 + 2) / 38][Stage 25:======================================>                 (26 + 2) / 38][Stage 25:=========================================>              (28 + 2) / 38][Stage 25:============================================>           (30 + 2) / 38][Stage 25:===============================================>        (32 + 2) / 38][Stage 25:==================================================>     (34 + 2) / 38][Stage 25:=====================================================>  (36 + 2) / 38][Stage 25:======================================================> (37 + 1) / 38]                                                                                Lignes en Silver        : 20298
+Couples (tx_id, status) : 20298
+Doublons restants       : 0 (attendu : 0)
+[Stage 31:======>                                                  (4 + 2) / 38][Stage 31:=========>                                               (6 + 2) / 38][Stage 31:============>                                            (8 + 2) / 38][Stage 31:==============>                                         (10 + 2) / 38][Stage 31:=================>                                      (12 + 2) / 38][Stage 31:====================>                                   (14 + 2) / 38][Stage 31:=======================>                                (16 + 2) / 38][Stage 31:==========================>                             (18 + 2) / 38][Stage 31:=============================>                          (20 + 2) / 38][Stage 31:================================>                       (22 + 2) / 38][Stage 31:===================================>                    (24 + 2) / 38][Stage 31:======================================>                 (26 + 2) / 38][Stage 31:=========================================>              (28 + 2) / 38][Stage 31:============================================>           (30 + 2) / 38][Stage 31:===============================================>        (32 + 2) / 38][Stage 31:==================================================>     (34 + 2) / 38][Stage 31:=====================================================>  (36 + 2) / 38]                                                                                +----------+-----+
+|city      |count|
++----------+-----+
+|Casablanca|4091 |
+|Rabat     |3132 |
+|Fes       |2069 |
+|Marrakech |2062 |
+|Tanger    |1837 |
+|Agadir    |1586 |
+|Kenitra   |1454 |
+|Meknes    |1402 |
+|Oujda     |1353 |
+|Tetouan   |1312 |
++----------+-----+
+

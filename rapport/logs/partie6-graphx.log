@@ -1,0 +1,88 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/29 14:45:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Spark context Web UI available at http://7450358d924c:4040
+Spark context available as 'sc' (master = spark://spark-master:7077, app id = app-20261229144514-0011).
+Spark session available as 'spark'.
+
+==============================================================================
+  Partie 6 / GraphX - chargement des tables Parquet
+==============================================================================
+Racine : s3a://lake/gold/graph_analysis
+Version de Spark : 3.5.1
+Version de Scala : 2.12.18
+26/12/29 14:45:18 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 2:>                                                          (0 + 2) / 4][Stage 2:============================================>              (3 + 1) / 4]                                                                                Sommets : 3434
+Aretes  : 16581
+[Stage 8:>                  (0 + 2) / 4][Stage 9:>                  (0 + 0) / 4][Stage 8:=========>         (2 + 2) / 4][Stage 9:>                  (0 + 0) / 4][Stage 9:=============================>                             (2 + 2) / 4]                                                                                numVertices : 3434
+numEdges    : 16581
+
+==============================================================================
+  GraphX - degres
+==============================================================================
+[duree] inDegrees                                       0.01 s
+[duree] outDegrees                                      0.01 s
+[duree] degrees                                         0.00 s
+Dix sommets de plus fort degre entrant :
+  W-10493        wallet     degre entrant = 72
+  W-10156        wallet     degre entrant = 62
+  W-10419        wallet     degre entrant = 60
+  W-10739        wallet     degre entrant = 54
+  W-11492        wallet     degre entrant = 54
+  M-155          merchant   degre entrant = 47
+  M-228          merchant   degre entrant = 45
+  M-244          merchant   degre entrant = 45
+  M-098          merchant   degre entrant = 43
+  M-018          merchant   degre entrant = 43
+
+==============================================================================
+  GraphX - composantes connexes (graphe des transferts)
+==============================================================================
+Aretes de transfert : 5245
+[duree] connectedComponents                             2.22 s
+Nombre de composantes : 1449
+Cinq plus grandes composantes :
+  composante 1435         1986 sommets
+  composante 893          1 sommets
+  composante 373          1 sommets
+  composante 369          1 sommets
+  composante 1053         1 sommets
+
+==============================================================================
+  GraphX - PageRank (graphe des transferts)
+==============================================================================
+[duree] pageRank(tol = 0.0001)                          7.17 s
+Dix comptes de plus forte centralite :
+  W-10493        wallet     pagerank = 29.35387
+  W-10419        wallet     pagerank = 28.01841
+  W-11492        wallet     pagerank = 26.58629
+  W-10156        wallet     pagerank = 26.37301
+  W-11212        wallet     pagerank = 23.83630
+  W-10739        wallet     pagerank = 23.81531
+  W-10305        wallet     pagerank = 22.85485
+  W-10707        wallet     pagerank = 16.52094
+  W-10614        wallet     pagerank = 10.86910
+  W-11198        wallet     pagerank = 9.30198
+
+Un PageRank eleve signale un compte vers lequel converge beaucoup de
+trafic. C'est une mesure de structure : un commerce populaire et un compte
+collecteur y ressemblent. L'interpretation reste donc une piste d'examen.
+
+==============================================================================
+  GraphX - export Parquet
+==============================================================================
+[Stage 3369:==========================================>             (3 + 1) / 4]                                                                                Ecrits : s3a://lake/gold/graph_analysis/{degres_graphx, composantes_graphx, pagerank_graphx}
+
+==============================================================================
+  GraphX - composantes connexes de taille inhabituelle
+==============================================================================
+Composantes d'au moins 4 sommets : 1
+Une composante de transferts anormalement grande signale un groupe de
+comptes qui s'echangent de l'argent en circuit ferme : c'est le quatrieme
+critere de la liste motivee, celui que GraphFrames ne fournit pas ici.
+
+==============================================================================
+  Partie 6 / GraphX terminee
+==============================================================================
+Comparer maintenant avec GraphFrames :
+  ./scripts/submit.sh partie6_compare.py

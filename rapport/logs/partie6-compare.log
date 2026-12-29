@@ -1,0 +1,114 @@
+26/12/29 14:45:58 INFO SparkContext: Running Spark version 3.5.1
+26/12/29 14:45:58 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/29 14:45:58 INFO SparkContext: Java version 11.0.22
+26/12/29 14:45:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:45:58 INFO ResourceUtils: ==============================================================
+26/12/29 14:45:58 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 14:45:58 INFO ResourceUtils: ==============================================================
+26/12/29 14:45:58 INFO SparkContext: Submitted application: sahlpay-partie6-compare
+26/12/29 14:45:58 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 14:45:58 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 14:45:58 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 14:45:58 INFO SecurityManager: Changing view acls to: root
+26/12/29 14:45:58 INFO SecurityManager: Changing modify acls to: root
+26/12/29 14:45:58 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 14:45:58 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 14:45:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/29 14:45:58 INFO Utils: Successfully started service 'sparkDriver' on port 36923.
+26/12/29 14:45:59 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 14:45:59 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 14:45:59 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 14:45:59 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 14:45:59 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 14:45:59 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-caec17d3-1a90-4188-a2dc-939a1ac93739
+26/12/29 14:45:59 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/29 14:45:59 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 14:45:59 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/29 14:45:59 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/29 14:45:59 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/29 14:45:59 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 17 ms (0 ms spent in bootstraps)
+26/12/29 14:45:59 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261229144559-0012
+26/12/29 14:45:59 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229144559-0012/0 on worker-20261229140920-172.19.0.6-42195 (172.19.0.6:42195) with 2 core(s)
+26/12/29 14:45:59 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229144559-0012/0 on hostPort 172.19.0.6:42195 with 2 core(s), 1500.0 MiB RAM
+26/12/29 14:45:59 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229144559-0012/1 on worker-20261229140920-172.19.0.5-37221 (172.19.0.5:37221) with 2 core(s)
+26/12/29 14:45:59 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229144559-0012/1 on hostPort 172.19.0.5:37221 with 2 core(s), 1500.0 MiB RAM
+26/12/29 14:45:59 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42957.
+26/12/29 14:45:59 INFO NettyBlockTransferService: Server created on 7450358d924c:42957
+26/12/29 14:45:59 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 14:45:59 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 7450358d924c, 42957, None)
+26/12/29 14:45:59 INFO BlockManagerMasterEndpoint: Registering block manager 7450358d924c:42957 with 434.4 MiB RAM, BlockManagerId(driver, 7450358d924c, 42957, None)
+26/12/29 14:45:59 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229144559-0012/0 is now RUNNING
+26/12/29 14:45:59 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 7450358d924c, 42957, None)
+26/12/29 14:45:59 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229144559-0012/1 is now RUNNING
+26/12/29 14:45:59 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 7450358d924c, 42957, None)
+26/12/29 14:45:59 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261229144559-0012.inprogress
+26/12/29 14:45:59 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/29 14:46:00 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                
+==============================================================================
+  5. Degres : GraphFrames face a GraphX
+==============================================================================
+[Stage 2:>                  (0 + 1) / 1][Stage 3:>                  (0 + 3) / 4][Stage 3:=============================>                             (2 + 2) / 4]                                                                                Sommets compares        : 3434
+Sommets avec un ecart   : 0
+Aucun ecart : les deux API decrivent exactement le meme graphe.
+
+Dix sommets de plus fort degre entrant, vus par les deux API :
++-------+-----------+----------+----------+----------+----------+
+|id     |type_sommet|entrant_gf|entrant_gx|sortant_gf|sortant_gx|
++-------+-----------+----------+----------+----------+----------+
+|W-10493|wallet     |72        |72        |10        |10        |
+|W-10156|wallet     |62        |62        |10        |10        |
+|W-10419|wallet     |60        |60        |8         |8         |
+|W-10739|wallet     |54        |54        |3         |3         |
+|W-11492|wallet     |54        |54        |8         |8         |
+|M-155  |merchant   |47        |47        |0         |0         |
+|M-244  |merchant   |45        |45        |0         |0         |
+|M-228  |merchant   |45        |45        |0         |0         |
+|M-277  |merchant   |43        |43        |0         |0         |
+|M-018  |merchant   |43        |43        |0         |0         |
++-------+-----------+----------+----------+----------+----------+
+only showing top 10 rows
+
+
+==============================================================================
+  Croisement : cas inhabituels, PageRank et composantes
+==============================================================================
++----------+-----------------+-----+-------------------+-----------------+--------------------------------------------------------------------------------+
+|entite    |type_anomalie    |score|pagerank           |taille_composante|motif                                                                           |
++----------+-----------------+-----+-------------------+-----------------+--------------------------------------------------------------------------------+
+|W-10493   |compte_collecteur|72.0 |29.353869317421452 |1986             |compte recevant des virements de 72 payeurs distincts, montant moyen 97.71 MAD  |
+|W-10156   |compte_collecteur|62.0 |26.3730079598623   |1986             |compte recevant des virements de 62 payeurs distincts, montant moyen 106.5 MAD  |
+|W-10419   |compte_collecteur|60.0 |28.018413656014662 |1986             |compte recevant des virements de 60 payeurs distincts, montant moyen 111.72 MAD |
+|W-11492   |compte_collecteur|54.0 |26.586286597965223 |1986             |compte recevant des virements de 54 payeurs distincts, montant moyen 1354.15 MAD|
+|W-10739   |compte_collecteur|54.0 |23.815311085616145 |1986             |compte recevant des virements de 54 payeurs distincts, montant moyen 94.82 MAD  |
+|D-SHARED00|appareil_partage |25.0 |0.30709079041971094|1                |appareil utilise par 25 comptes distincts (seuil 8)                             |
+|D-SHARED03|appareil_partage |24.0 |0.30709079041971094|1                |appareil utilise par 24 comptes distincts (seuil 8)                             |
+|D-SHARED01|appareil_partage |23.0 |0.30709079041971094|1                |appareil utilise par 23 comptes distincts (seuil 8)                             |
+|D-SHARED02|appareil_partage |23.0 |0.30709079041971094|1                |appareil utilise par 23 comptes distincts (seuil 8)                             |
++----------+-----------------+-----+-------------------+-----------------+--------------------------------------------------------------------------------+
+
+Lecture : un compte collecteur ressort a la fois par son degre
+entrant (GraphFrames) et par un PageRank eleve (GraphX). Les deux
+mesures se confirment, ce qui renforce la piste sans la prouver.
+
+==============================================================================
+  Ce que la comparaison montre sur les deux API
+==============================================================================
+GraphFrames (DataFrame / PySpark)
+  + les sommets et les aretes sont des DataFrames : schema, SQL,
+    optimisation par Catalyst, lecture Parquet directe ;
+  + find() exprime un motif en une ligne, ce que GraphX n'offre pas ;
+  + disponible en Python, donc utilisable dans tout le reste du projet ;
+  - bibliotheque externe (un JAR a ajouter), et les motifs longs
+    deviennent couteux car chaque element du motif est une jointure.
+
+GraphX (RDD / Scala)
+  + integre a Spark, algorithmes classiques fournis
+    (connectedComponents, pageRank, triangleCount) ;
+  + le modele Pregel donne la main sur les iterations ;
+  - API RDD typee, donc Scala ou Java uniquement : pas de PySpark ;
+  - aucune optimisation Catalyst, et les identifiants de sommets
+    doivent etre des Long, d'ou le vid calcule a la preparation.
+
+Les deux donnent les memes degres sur le meme graphe : le choix se
+fait sur le langage et sur le type d'analyse, pas sur le resultat.

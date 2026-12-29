@@ -163,7 +163,7 @@
         {\Large \textit{Projet Écosystème Big Data 2}}\\[1.2cm]
 
         \begin{flushleft}
-        \textbf{Réalisé par :} \underline{\hspace{6cm}}\\[0.5cm]
+        \textbf{Réalisé par :} Gourari Mohamed Amine -- Jeait Amine\\[0.5cm]
         \textbf{Filière :} Informatique et Réseaux\\
         \textbf{Groupe :} 5IIR\\
         \textbf{Cas d'étude :} SahlPay.ma (entreprise fictive)\\
@@ -205,7 +205,7 @@ Beyond the implementation, this report insists on \emph{what was actually
 measured}. Every figure comes from a real run; the deliberately injected
 anomalies are checked against a ground-truth file the detection never reads;
 and the detection thresholds are derived from the observed distribution rather
-than chosen beforehand. Seven real defects were met and fixed along the way,
+than chosen beforehand. Nine real defects were met and fixed along the way,
 from Docker images withdrawn from public registries to a generator that did not
 actually produce the late events it claimed to.
 
@@ -234,7 +234,7 @@ Au-delà de l'implémentation, ce rapport insiste sur \emph{ce qui a réellement
 été mesuré}. Chaque chiffre provient d'une exécution; les anomalies injectées
 volontairement sont confrontées à un fichier de vérité terrain que la détection
 ne lit jamais; et les seuils de détection sont déduits de la distribution
-observée au lieu d'être fixés à l'avance. Sept défauts réels ont été rencontrés
+observée au lieu d'être fixés à l'avance. Neuf défauts réels ont été rencontrés
 et corrigés en cours de route, depuis des images Docker retirées des registres
 publics jusqu'à un générateur qui ne produisait pas réellement les événements
 en retard qu'il annonçait.
@@ -497,7 +497,7 @@ entre deux exécuteurs, et la perte d'un Worker se constate. Un
 \texttt{local[*]} sur 20 cœurs aurait été plus rapide et aurait tout caché.
 
 La conséquence directe est que \texttt{sc.defaultParallelism} vaut 4, et que
-\texttt{spark.sql.shuffle.partitions} a été ramené de 200 (valeur par défaut) à
+\texttt{spark.\allowbreak sql.\allowbreak shuffle.\allowbreak partitions} a été ramené de 200 (valeur par défaut) à
 4. Laisser la valeur par défaut sur un cluster de quatre cœurs produit 200
 partitions dont la plupart sont vides, et le coût d'ordonnancement dépasse
 alors le coût du calcul.
@@ -518,7 +518,7 @@ maillon indépendamment.
 \hline
 \texttt{docker-compose.yml} & Déclaration des huit services \\
 \texttt{docker/Dockerfile.spark} & Image Spark du projet, JAR inclus \\
-\texttt{docker/spark-defaults.conf} & Accès S3A, Delta, parallélisme \\
+\texttt{docker/spark-defaults.\allowbreak conf} & Accès S3A, Delta, parallélisme \\
 \hline
 \texttt{producer/gen\_merchants.py} & Référentiel des 300 commerçants \\
 \texttt{producer/producer.py} & Générateur d'événements (fichier ou Kafka) \\
@@ -637,10 +637,10 @@ dans ce cas, avec un retard allant jusqu'à 15 minutes.
 
 \textbf{Les doublons.} Une tentative de réémission après un délai réseau
 produit deux fois le même événement. Le jeu de référence contient
-\textbf{1\,051 doublons stricts}, soit 2,10~\% des lignes.
+\textbf{1\,005 doublons stricts}, soit 2,01~\% des lignes.
 
 \textbf{Les structures suspectes.} Trois scénarios sont fabriqués : quatre
-appareils utilisés chacun par 24 ou 25 comptes différents, six anneaux de trois
+appareils utilisés chacun par 23 à 25 comptes différents, six anneaux de trois
 comptes se transférant de l'argent en cercle, et cinq comptes recevant de
 nombreux petits virements. Ces scénarios sont consignés dans un fichier de
 \textbf{vérité terrain} (\texttt{scenarios\_injectes.json}) que l'analyse de
@@ -649,7 +649,7 @@ retrouvé (section~\ref{sec:verite}).
 
 \section{Statistiques du jeu de référence}
 
-Le jeu de référence compte 50\,000 événements, couvrant 16\,848 transactions
+Le jeu de référence compte 50\,000 événements, couvrant 16\,846 transactions
 distinctes sur sept jours. La figure~\ref{fig:volumetrie} présente la
 répartition par état et par canal.
 
@@ -657,13 +657,13 @@ répartition par état et par canal.
 \centering
 \includegraphics[width=\textwidth]{figures/volumetrie.pdf}
 \caption{Cycle de vie des transactions et canal d'initiation. L'écart entre
-\texttt{INITIATED} (17\,081) et \texttt{COMPLETED} (15\,115) correspond aux
+\texttt{INITIATED} (17\,085) et \texttt{COMPLETED} (15\,158) correspond aux
 transactions rejetées et à celles encore en cours en fin de période.}
 \label{fig:volumetrie}
 \end{figure}
 
-Sur ces 50\,000 événements, 31\,914 concernent des paiements chez un commerçant
-et 18\,086 des transferts entre particuliers. Les 15\,115 événements
+Sur ces 50\,000 événements, 31\,418 concernent des paiements chez un commerçant
+et 18\,582 des transferts entre particuliers. Les 15\,158 événements
 \texttt{COMPLETED} sont ceux qui portent un encaissement réel : ce sont les
 seuls retenus par les agrégations financières et par la construction du graphe.
 
@@ -678,10 +678,10 @@ le point intéressant.}
 
 La figure~\ref{fig:villes} appelle un commentaire, car elle contient un
 résultat contre-intuitif. Casablanca concentre le plus grand nombre de
-transactions (2\,999) mais n'arrive qu'en quatrième position pour le montant
-encaissé, avec un montant moyen de 158,71~MAD. Marrakech, avec presque deux
+transactions (2\,954) mais n'arrive qu'en troisième position pour le montant
+encaissé, avec un montant moyen de 151,32~MAD. Marrakech, avec presque deux
 fois moins de transactions, encaisse davantage, et Oujda affiche le montant
-moyen le plus élevé (575,92~MAD).
+moyen le plus élevé (508,87~MAD).
 
 L'explication tient à la construction du jeu : le référentiel des commerçants
 est volontairement concentré sur Casablanca et Rabat, qui reçoivent donc
@@ -719,17 +719,17 @@ cycles de vie; la queue au-delà de 10 minutes correspond aux retards injectés.
 \end{figure}
 
 La lecture de cette figure demande de distinguer deux phénomènes qui se
-superposent. D'abord, 98,5~\% des événements arrivent après un événement plus
+superposent. D'abord, 92,9~\% des événements arrivent après un événement plus
 récent qu'eux. Ce chiffre, spectaculaire en apparence, n'a rien d'anormal :
 une transaction dure plusieurs dizaines de secondes alors qu'une nouvelle
 transaction commence toutes les quelques centaines de millisecondes, si bien
 que des centaines de cycles de vie se chevauchent en permanence. Le désordre
 correspondant se compte en secondes.
 
-Ensuite, et c'est le phénomène qui intéresse le watermark, \textbf{840
+Ensuite, et c'est le phénomène qui intéresse le watermark, \textbf{688
 événements} présentent un retard supérieur à 10 minutes, pour un maximum
-mesuré de 16,0 minutes. Ce sont ceux qu'un watermark de 10 minutes écartera des
-agrégations fenêtrées : 1,7~\% des lignes, pour une économie d'état
+mesuré de 15,0 minutes. Ce sont ceux qu'un watermark de 10 minutes écartera des
+agrégations fenêtrées : 1,4~\% des lignes, pour une économie d'état
 substantielle. Le chapitre~\ref{chap:streaming} revient sur ce compromis.
 
 \needspace{8\baselineskip}
@@ -739,6 +739,949 @@ vie à plusieurs états, des doublons, un désordre temporel à deux échelles e
 des structures suspectes consignées séparément. Le fichier de vérité terrain
 est l'élément qui rend la suite vérifiable : sans lui, l'analyse de graphes du
 chapitre~\ref{chap:graphes} ne pourrait produire qu'une liste invérifiable.
+
+% =========================
+% Chapitre 3
+% =========================
+\chapter{Traitement batch : de l'API RDD à l'API structurée}
+\label{chap:batch}
+
+\section*{Introduction du chapitre}
+Spark propose deux façons d'écrire le même calcul : l'API RDD, qui manipule
+des collections distribuées d'objets, et l'API structurée (DataFrame et SQL),
+qui manipule des tables dotées d'un schéma. Les deux produisent le même
+résultat, mais pas le même plan d'exécution ni les mêmes performances.
+
+Ce chapitre traite le même besoin métier --- le montant encaissé par ville et
+le classement des commerçants --- successivement avec les deux API, et compare
+ce qui est mesuré. Tous les chiffres proviennent d'exécutions sur le cluster
+décrit au chapitre~\ref{chap:env}.
+
+\section{Le calcul demandé}
+
+L'analyse porte sur l'historique de 50\,000 événements déposé dans la couche
+Bronze. Seuls les événements \texttt{COMPLETED} sont retenus : un paiement
+rejeté ne produit aucun encaissement. Quatre résultats sont demandés : le
+montant total par ville, le montant moyen par transaction et par ville, le
+classement des cinq commerçants ayant encaissé le plus grand nombre de
+paiements, et la mise en évidence du graphe d'exécution.
+
+\section{Version RDD (partie 2)}
+
+\subsection{Chargement et filtrage}
+
+Le fichier est lu avec \texttt{sc.textFile()}, qui produit un RDD de chaînes de
+caractères, puis chaque ligne est transformée en dictionnaire Python par
+\texttt{json.loads}. Les fonctions appliquées aux partitions sont définies au
+niveau du module et non dans le corps du programme : elles doivent être
+sérialisables pour être expédiées aux exécuteurs.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+raw       = sc.textFile(args.input)
+events    = raw.map(parse_line).filter(lambda e: e is not None)
+completed = events.filter(is_completed)
+completed.cache()
+\end{lstlisting}
+
+Le \texttt{cache()} n'est pas un ornement : le RDD filtré alimente trois
+agrégations distinctes. Sans lui, chaque action relirait les 11~Mo depuis
+MinIO et referait tout le parsing JSON. Le lineage affiché par le programme
+confirme que la mise en cache a eu lieu :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+PythonRDD[2] at RDD at PythonRDD.scala:53 []
+    CachedPartitions: 2; MemorySize: 682.4 KiB; DiskSize: 0.0 B
+\end{lstlisting}
+
+\subsection{Agrégations}
+
+Le montant total par ville s'écrit \texttt{map} puis \texttt{reduceByKey}. Le
+montant moyen demande à la fois une somme et un comptage; les obtenir en deux
+passes reviendrait à lire deux fois les données, aussi le programme
+utilise-t-il \texttt{aggregateByKey}, qui transporte un couple
+(somme, effectif) :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+stats = completed.map(to_city_sum_count).aggregateByKey(
+    (0.0, 0),
+    lambda acc, v: (acc[0] + v[0], acc[1] + v[1]),   # seqOp  : local
+    lambda a, b:  (a[0] + b[0],  a[1] + b[1]))       # combOp : apres shuffle
+\end{lstlisting}
+
+Le tableau~\ref{tab:villes} donne le résultat obtenu. Il est commenté au
+chapitre~\ref{chap:donnees} : la ville la plus active n'est pas celle qui
+encaisse le plus.
+
+\begin{table}[htbp]
+\centering
+\caption{Montant encaissé et montant moyen par ville (transactions
+\texttt{COMPLETED}), sortie du job \texttt{partie2\_rdd\_batch.py}}
+\label{tab:villes}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Ville} & \textbf{Transactions} & \textbf{Montant total (MAD)} & \textbf{Moyenne (MAD)} \\
+\hline
+Marrakech  & 1\,691 & 642\,690,32 & 380,07 \\
+Oujda      &    976 & 496\,652,86 & 508,87 \\
+Casablanca & 2\,954 & 447\,011,90 & 151,32 \\
+Kenitra    & 1\,015 & 434\,979,44 & 428,55 \\
+Rabat      & 2\,460 & 397\,931,46 & 161,76 \\
+Fès        & 1\,515 & 389\,272,29 & 256,95 \\
+Agadir     & 1\,144 & 370\,403,14 & 323,78 \\
+Tanger     & 1\,416 & 217\,731,64 & 153,77 \\
+Meknès     & 1\,055 & 191\,339,67 & 181,36 \\
+Tétouan    &    932 & 163\,833,38 & 175,79 \\
+\hline
+\end{tabular}
+\end{table}
+
+Le classement des commerçants emploie \texttt{takeOrdered(5)} plutôt qu'un
+\texttt{collect()} suivi d'un tri en Python. La différence est structurelle :
+\texttt{takeOrdered} fait remonter au Driver cinq éléments par partition, soit
+vingt lignes au total, alors que \texttt{collect()} y ferait transiter les
+trois cents commerçants --- et, sur un volume réel, saturerait le Driver.
+
+\subsection{Transformations, actions et lineage}
+
+Rien de ce qui précède ne s'exécute au moment où il est écrit.
+\texttt{textFile}, \texttt{map}, \texttt{filter}, \texttt{reduceByKey},
+\texttt{aggregateByKey} et \texttt{cache} sont des \textbf{transformations} :
+elles allongent un graphe de dépendances. Seules les \textbf{actions} ---
+\texttt{count}, \texttt{collect}, \texttt{takeOrdered} --- déclenchent un
+calcul. Le fichier n'est réellement lu qu'au premier \texttt{count()}.
+
+Le lineage obtenu par \texttt{toDebugString()} se lit de bas en haut :
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+(4) PythonRDD[14] at collect []
+ |  MapPartitionsRDD[13] at mapPartitions []
+ |  ShuffledRDD[12] at partitionBy []
+ +-(2) PairwiseRDD[11] at reduceByKey []
+    |  PythonRDD[10] at reduceByKey []
+    |  PythonRDD[2] at RDD []
+    |      CachedPartitions: 2; MemorySize: 682.4 KiB
+    |  transactions_history.jsonl MapPartitionsRDD[1] at textFile []
+    |  transactions_history.jsonl HadoopRDD[0] at textFile []
+\end{lstlisting}
+
+Le décrochement \texttt{+-(2)} marque la frontière de \emph{stage} : ce qui est
+en dessous s'exécute avant le shuffle sur 2 partitions, ce qui est au-dessus
+après, sur 4. Le \texttt{ShuffledRDD} est la trace du \texttt{reduceByKey}.
+
+\subsection{Pourquoi il y a un shuffle, et ce qu'il coûte}
+
+Pour additionner tous les montants de Casablanca, il faut que ces couples se
+trouvent sur le même exécuteur. Spark applique donc une fonction de hachage sur
+la clé --- la ville ---, écrit des fichiers de shuffle sur chaque exécuteur,
+puis chaque tâche du stage suivant va chercher les blocs qui lui reviennent.
+C'est l'opération la plus coûteuse du job : elle écrit sur disque et traverse
+le réseau.
+
+Le point important est que \texttt{reduceByKey} agrège \textbf{localement avant}
+le shuffle. Chaque partition n'émet qu'une paire partielle par ville, soit au
+plus dix paires, au lieu des 15\,158 enregistrements qu'un
+\texttt{groupByKey().\allowbreak mapValues(sum)} transporterait. Le même calcul écrit avec
+\texttt{groupByKey} serait fonctionnellement correct et pourtant trois ordres de
+grandeur plus coûteux en réseau.
+
+\subsection{Lineage et tolérance aux pannes}
+
+Un RDD ne conserve pas ses données mais la recette pour les reconstruire. Si un
+exécuteur disparaît, Spark ne redémarre pas le job : il rejoue la chaîne des
+seules partitions perdues, depuis le fichier d'origine. Le coût dépend du type
+de dépendance : pour une dépendance \emph{narrow} (\texttt{map},
+\texttt{filter}), une seule partition parente est à relire; pour une dépendance
+\emph{wide} (\texttt{reduceByKey}), il faut potentiellement toutes les relire.
+C'est ce qui justifie \texttt{checkpoint()} sur un lineage long. Ce mécanisme
+ne protège pas contre la perte du Driver, qui détient le lineage lui-même.
+
+\section{Version DataFrame et SQL (partie 3)}
+
+\subsection{Schéma explicite}
+
+Les deux sources sont lues avec un \texttt{StructType} déclaré, sans
+\texttt{inferSchema}. Trois raisons le justifient : l'inférence impose une
+passe de lecture complète avant le traitement; les types deviennent
+déterministes, \texttt{amount\_mad} restant un \texttt{double} même si les
+premières lignes portent des entiers; et un flux Kafka n'ayant ni début ni fin,
+l'inférence y est impossible --- le même schéma sera réutilisé par
+\texttt{from\_json} au chapitre~\ref{chap:streaming}.
+
+L'horodatage est lu en \texttt{string} puis converti une seule fois, ce qui
+rend la conversion visible et supprime toute dépendance au fuseau horaire par
+défaut de la machine virtuelle Java. Le contrôle exécuté par le job ne relève
+\textbf{aucune valeur nulle} sur \texttt{event\_ts} ni sur
+\texttt{amount\_mad}, et \textbf{aucun paiement orphelin} après la jointure.
+
+\subsection{API DataFrame et SQL donnent le même plan}
+
+Le montant par ville est recalculé deux fois, avec \texttt{groupBy().agg()}
+puis avec \texttt{spark.sql()} après \texttt{createOrReplaceTempView}. Les
+résultats sont identiques au centime près, ce qui était attendu : les deux
+écritures sont deux façades sur le même arbre logique, optimisé par le même
+Catalyst. Le choix relève de la lisibilité, pas de la performance.
+
+Les durées mesurées, 1,26~s puis 0,22~s, ne contredisent pas cette affirmation :
+le premier appel supporte la lecture du fichier et la mise en cache, le second
+bénéficie des données déjà chargées. C'est un exemple de mesure qu'il serait
+facile d'interpréter à tort comme « SQL est cinq fois plus rapide ».
+
+\subsection{UDF contre expression native}
+\label{sec:udf}
+
+La classification d'un montant en \texttt{micro} (sous 50~MAD),
+\texttt{standard} (jusqu'à 2\,000~MAD) ou \texttt{eleve} est écrite deux fois :
+en UDF Python, puis en expression \texttt{when/otherwise}. Les deux donnent la
+même répartition --- 4\,161, 10\,718 et 279 transactions --- mais pas le même
+temps.
+
+\begin{table}[htbp]
+\centering
+\caption{Durées mesurées sur le cluster, job \texttt{partie3\_sql\_dataframes.py}}
+\label{tab:durees3}
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Opération} & \textbf{Durée} \\
+\hline
+Montant par ville, API DataFrame (inclut la lecture) & 1,26 s \\
+Montant par ville, SQL (données déjà en cache) & 0,22 s \\
+Montant par catégorie et par ville (jointure) & 0,67 s \\
+Bandes de montant, \textbf{UDF Python} & \textbf{0,73 s} \\
+Bandes de montant, \textbf{\texttt{when/otherwise}} & \textbf{0,30 s} \\
+Écriture Parquet de la couche Silver & 2,92 s \\
+\hline
+\end{tabular}
+\end{table}
+
+L'écart --- un facteur 2,4 sur 15\,158 lignes --- tient à trois causes
+cumulées. Catalyst ne voit pas à l'intérieur d'une UDF Python : c'est une boîte
+noire, aucune optimisation ni \emph{pushdown} n'est possible autour d'elle.
+Chaque ligne doit quitter la machine virtuelle Java, être sérialisée vers un
+processus Python, évaluée, puis renvoyée et désérialisée; ce coût domine le
+calcul lui-même. Enfin \texttt{when/otherwise} reste une expression Catalyst,
+intégrée à la génération de code de Tungsten et évaluée directement sur le
+format binaire en mémoire.
+
+Sur 15\,000 lignes l'écart se compte en dixièmes de seconde. Sur un flux de
+production il devient le goulot d'étranglement, ce qui explique que le pipeline
+du chapitre~\ref{chap:streaming} n'emploie aucune UDF.
+
+\subsection{Jointure : la stratégie choisie par Catalyst}
+\label{sec:jointure}
+
+Les paiements \texttt{P2M} sont joints au référentiel des commerçants sur
+\texttt{payee\_id = merchant\_id}. Le plan physique produit par
+\texttt{explain(True)} montre la stratégie retenue :
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
++- Exchange hashpartitioning(merchant_city, category, 4), ENSURE_REQUIREMENTS
+   +- BroadcastHashJoin [payee_id], [merchant_id], Inner, BuildRight, false
+\end{lstlisting}
+
+Le référentiel ne pèse que 300 lignes, très en dessous du seuil
+\texttt{spark.\allowbreak sql.\allowbreak auto\allowbreak Broadcast\allowbreak Join\allowbreak Threshold} (10~Mo par défaut). Spark le
+diffuse donc intégralement à chaque exécuteur, qui en construit une table de
+hachage locale : le gros côté --- les transactions --- n'est pas déplacé,
+\textbf{il n'y a aucun shuffle pour la jointure}. Le seul \texttt{Exchange} du
+plan provient du \texttt{groupBy} qui suit.
+
+Pour rendre ce choix visible plutôt que de l'affirmer, le job rejoue la même
+jointure avec le seuil forcé à $-1$ :
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
++- Exchange hashpartitioning(category, 4), ENSURE_REQUIREMENTS
+   +- SortMergeJoin [payee_id], [merchant_id], Inner
+      :  +- Exchange hashpartitioning(payee_id, 4), ENSURE_REQUIREMENTS
+\end{lstlisting}
+
+Le plan bascule en \texttt{SortMergeJoin}, avec un \texttt{Exchange} de chaque
+côté et deux tris. La comparaison des deux plans montre concrètement ce que la
+diffusion économise.
+
+\subsection{La couche Silver}
+
+Le résultat enrichi est écrit en Parquet, partitionné par ville :
+15\,158 lignes et 12 colonnes, relues pour vérification. Le partitionnement
+crée un répertoire par ville, si bien qu'une requête filtrant sur une ville ne
+lit que son répertoire --- c'est l'élagage de partitions. Parquet, orienté
+colonnes et compressé, permet en outre de ne lire que les colonnes utiles.
+
+\section{Que retenir de la comparaison}
+
+\begin{table}[htbp]
+\centering
+\caption{RDD, DataFrame et Dataset}
+\label{tab:apis}
+\begin{tabularx}{\textwidth}{|l|X|X|X|}
+\hline
+\textbf{Critère} & \textbf{RDD} & \textbf{DataFrame} & \textbf{Dataset} \\
+\hline
+Typage & objets opaques pour Spark & schéma vérifié à l'exécution & typage vérifié à la compilation \\
+Optimisation & aucune & Catalyst et Tungsten & Catalyst et Tungsten \\
+Mémoire & objets sérialisés (pickle) & binaire Tungsten, hors tas & binaire Tungsten \\
+Langages & tous & tous & Scala et Java \\
+Usage & contrôle fin, données non structurées & cas général & sûreté de typage \\
+\hline
+\end{tabularx}
+\end{table}
+
+En PySpark, \texttt{Dataset[T]} n'existe pas : un DataFrame y est un
+\texttt{Dataset[Row]}. Cette absence n'est pas un détail d'implémentation :
+c'est la raison pour laquelle l'analyse GraphX du chapitre~\ref{chap:graphes}
+doit être écrite en Scala.
+
+L'API structurée l'emporte sur presque tous les plans, et c'est elle qui porte
+le reste du projet. L'API RDD garde pourtant un domaine propre : lorsque la
+logique ne s'exprime pas en colonnes. La construction du graphe de la
+partie~6 en est l'exemple exact.
+
+\needspace{8\baselineskip}
+\section*{Conclusion du chapitre}
+Le même calcul a été écrit deux fois. La version RDD rend visibles le lineage,
+les stages et le shuffle --- ce que l'API structurée masque derrière son
+optimiseur. La version DataFrame est plus courte, plus rapide et produit un
+plan que l'on peut inspecter. Les deux mesures les plus parlantes de ce
+chapitre, le facteur 2,4 entre UDF et expression native et la bascule
+\texttt{BroadcastHashJoin} / \texttt{SortMergeJoin}, ne sont pas des
+affirmations de cours : elles sont lisibles dans les journaux d'exécution
+joints au projet.
+
+% =========================
+% Chapitre 4
+% =========================
+\chapter{Traitement en flux : Structured Streaming}
+\label{chap:streaming}
+
+\section*{Introduction du chapitre}
+Le traitement batch répond à la question « qu'a-t-il été encaissé hier ? ». Le
+suivi demandé par SahlPay en pose une autre : « que se passe-t-il maintenant ? ».
+Structured Streaming y répond, et l'intérêt principal de sa réponse est qu'elle
+ne change presque rien au code déjà écrit.
+
+Ce chapitre couvre la lecture du flux Kafka, le modèle d'exécution et le
+watermark, puis la construction du pipeline de production qui alimente les
+couches Silver et Gold. Toutes les valeurs citées proviennent des journaux
+d'exécution joints au projet, dans \texttt{rapport/logs/}.
+
+\section{La table infinie}
+
+Une source de streaming est vue comme une \textbf{table à laquelle des lignes
+s'ajoutent sans fin}. Les transformations s'écrivent exactement comme en batch
+--- \texttt{from\_json}, \texttt{filter}, \texttt{groupBy} --- et Catalyst les
+optimise de la même façon. Seules les extrémités changent : une source qui ne
+se termine pas, et un sink doté d'un mode de sortie et d'un checkpoint.
+
+Kafka livre toujours \texttt{key}, \texttt{value}, \texttt{topic},
+\texttt{partition}, \texttt{offset} et \texttt{timestamp}, la valeur étant un
+tableau d'octets. Le job la décode puis la type avec le schéma explicite déjà
+écrit pour la partie~3 :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+brut = (spark.readStream.format("kafka")
+        .option("kafka.bootstrap.servers", bootstrap)
+        .option("subscribe", topic)
+        .option("startingOffsets", "earliest")
+        .option("maxOffsetsPerTrigger", 2000)
+        .load())
+flux = brut.withColumn("evt", F.from_json(F.col("value").cast("string"), SCHEMA))
+\end{lstlisting}
+
+\texttt{maxOffsetsPerTrigger} est un garde-fou : sans lui, le premier
+micro-batch tente d'absorber tout le topic d'un coup. Le job conserve aussi
+\texttt{kafka\_timestamp}, l'heure d'ingestion, à côté d'\texttt{event\_time},
+l'heure métier. Leur différence est le retard réel de chaque événement, et
+c'est elle qui donne un sens au watermark.
+
+\section{Micro-batch et modes de sortie}
+
+\texttt{trigger(processingTime=.\allowbreak .\allowbreak .\allowbreak )} déclenche un petit job batch à intervalle
+régulier : la latence est de l'ordre du \emph{trigger}, le débit est élevé, et
+toutes les opérations restent disponibles. \texttt{trigger(continuous=...)}
+vise une latence de l'ordre de la milliseconde mais interdit les agrégations et
+ne garantit que l'\emph{at-least-once}; il reste expérimental. Le projet
+travaille donc en micro-batch, réglé à 8 secondes pour la partie~4.
+
+Les trois modes de sortie ne sont pas interchangeables. \textbf{append} n'écrit
+que les lignes définitives, et c'est le seul mode qu'un sink fichier accepte.
+\textbf{update} n'écrit que les lignes dont le résultat a changé depuis le
+batch précédent. \textbf{complete} réécrit tout le résultat à chaque batch :
+il n'a de sens que sur une agrégation et impose de conserver l'état complet
+depuis le démarrage. Le comptage par ville et par statut l'utilise
+volontairement, pour rendre visible qu'un tel mode ne tient pas à l'échelle sur
+un flux sans fin.
+
+\section{Ce que l'exécution a donné}
+
+Le producteur publie 20 événements par seconde dans un topic à trois
+partitions, avec le \texttt{tx\_id} pour clé : tous les états d'une même
+transaction tombent ainsi dans la même partition et arrivent dans l'ordre.
+
+\begin{table}[htbp]
+\centering
+\caption{Partie 4 --- cinq requêtes simultanées, 120 secondes d'exécution}
+\label{tab:partie4}
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{Requête} & \textbf{Entrée} & \textbf{Traitement} \\
+\hline
+Sink console du flux brut & 20,0 l/s & 262,3 l/s \\
+Sink JSON vers la couche Bronze & 20,0 l/s & 102,2 l/s \\
+Comptage par ville et statut (\texttt{complete}) & 20,0 l/s & 128,8 l/s \\
+Fenêtre de 10 min avec watermark & 20,0 l/s & 153,7 l/s \\
+Détection des retardataires & 20,0 l/s & 168,8 l/s \\
+\hline
+\end{tabular}
+\end{table}
+
+Soixante-quatre micro-batchs ont été traités et 48 fichiers JSON écrits dans la
+couche Bronze. Le débit d'entrée mesuré, 20,0 lignes par seconde, correspond
+exactement à la cadence du producteur : le cluster n'accumule aucun retard. Le
+débit de traitement, de 102 à 262 lignes par seconde selon le sink, donne la
+marge disponible --- un facteur cinq à treize sur ce banc d'essai.
+
+\section{Le watermark, et ce qu'il écarte}
+
+Le watermark fixe la limite au-delà de laquelle Spark cesse d'attendre les
+retardataires : une fenêtre dont la fin est antérieure à
+$(\text{plus grand } \texttt{event\_time} \text{ vu} - 10\ \text{min})$ est
+fermée et son état libéré.
+
+Pour rendre le compromis visible plutôt que de l'affirmer, le job lance deux
+requêtes opposées sur le même flux : une agrégation fenêtrée \textbf{avec}
+watermark, et un filtre sur le retard \textbf{sans} agrégation. L'exécution a
+capturé deux retardataires :
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+|tx_id      |status   |city     |event_time          |arrive_a               |retard_min|
+|TX-00000024|INITIATED|Agadir   |2026-12-29T14:25:29Z|2026-12-29 14:27:56.653|2.5       |
+|TX-00000068|INITIATED|Marrakech|2026-12-29T14:25:20Z|2026-12-29 14:27:59.071|2.7       |
+\end{lstlisting}
+
+Ces deux lignes \emph{sont} écrites par le sink \texttt{append}, qui n'a aucune
+condition à leur opposer. Si leur retard avait dépassé dix minutes, elles
+auraient tout de même été écrites là, mais leur fenêtre aurait déjà été close
+dans l'agrégation : elles n'y auraient pas été comptées. C'est le compromis
+assumé du watermark --- borner la mémoire de l'état au prix d'une perte sur les
+très grands retards. Sur le jeu batch, 688 événements sur 50\,000 dépassent dix
+minutes (section~\ref{sec:retards}) : allonger le watermark à vingt minutes les
+rattraperait et doublerait l'état conservé.
+
+\section{Le pipeline de production}
+
+\subsection{Dédoublonnage sous watermark}
+\label{sec:dedup}
+
+\texttt{dropDuplicates(["tx\_id", "status"])} est appliqué \textbf{après}
+\texttt{withWatermark}. L'ordre n'est pas indifférent : sans watermark, Spark
+devrait mémoriser toutes les clés vues depuis le démarrage pour reconnaître un
+doublon, et l'état grossirait sans fin. Avec lui, l'état ne retient que les
+clés de la fenêtre de tolérance.
+
+Le contrôle exécuté sur la couche Silver produite est sans ambiguïté :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+Lignes en Silver        : 20298
+Couples (tx_id, status) : 20298
+Doublons restants       : 0 (attendu : 0)
+\end{lstlisting}
+
+\subsection{Jointure stream--static}
+
+Le référentiel des commerçants est un DataFrame \textbf{statique} : à chaque
+micro-batch Spark le rediffuse aux exécuteurs et le joint au batch courant,
+sans conserver d'état d'un batch à l'autre --- contrairement à une jointure
+stream--stream. La jointure est un \texttt{left} délibérément : un paiement
+dont le commerçant est inconnu du référentiel ne doit pas disparaître du
+pipeline. La colonne \texttt{amount\_band} est ajoutée en expression native,
+jamais en UDF, pour la raison mesurée en section~\ref{sec:udf}.
+
+\subsection{Trois fenêtrages}
+
+\begin{table}[htbp]
+\centering
+\caption{Les trois fenêtrages et ce que chacun apporte}
+\label{tab:fenetres}
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\textbf{Fenêtre} & \textbf{Définition} & \textbf{Apport} \\
+\hline
+Tumbling 10 min & fenêtres jointives, chaque événement dans une seule & base cumulable des KPI par ville \\
+Glissante 10 min / 5 min & fenêtres recouvrantes, rafraîchies deux fois plus souvent & taux de rejet lissé et réactif \\
+Session, 5 min d'inactivité & durée variable, par \texttt{device\_id} & usage réel d'un téléphone \\
+\hline
+\end{tabularx}
+\end{table}
+
+La fenêtre de session est la plus intéressante des trois : elle n'a pas de
+durée fixe et se ferme après cinq minutes sans événement sur le même appareil.
+L'exécution produit des lignes comme celle-ci --- appareil \texttt{D-0003e8},
+cinq transactions, deux comptes distincts, session de 1,3 minute --- qui
+alimentent directement la détection d'appareils partagés du
+chapitre~\ref{chap:graphes}.
+
+\subsection{La couche Gold en Delta Lake}
+
+Les KPI de la fenêtre tumbling sont écrits en Delta, en mode \texttt{append} :
+une fenêtre n'est posée qu'une fois close, la ligne est donc définitive. La
+relecture en batch donne 90 lignes et un historique de trente versions :
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+|version|timestamp          |operation       |lignes_ecrites|
+|30     |2026-12-29 14:43:32|STREAMING UPDATE|0             |
+|29     |2026-12-29 14:43:22|STREAMING UPDATE|10            |
+|28     |2026-12-29 14:43:12|STREAMING UPDATE|0             |
+\end{lstlisting}
+
+Chaque micro-batch produit une version, même lorsqu'il n'écrit aucune ligne.
+Ce détail est instructif : la plupart des versions sont vides, et seule celle
+où une fenêtre s'est fermée porte dix lignes. Un extrait du contenu :
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+|fenetre_debut      |fenetre_fin        |city      |nb |montant  |moyen |compl.|rejet|
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Casablanca|452|61104.28 |135.19|136   |16   |
+|2026-12-29 14:40:00|2026-12-29 14:42:00|Rabat     |372|75806.83 |203.78|107   |16   |
+\end{lstlisting}
+
+\textbf{Une mesure qui a demandé une correction.} Au premier essai, la table
+Gold est restée \emph{vide} malgré trente commits. Ce n'était pas une panne :
+avec une fenêtre de dix minutes et un watermark de dix minutes en mode
+\texttt{append}, une fenêtre n'est écrite qu'une vingtaine de minutes après son
+début, alors que la démonstration durait quatre minutes. Les paramètres de
+fenêtrage ont donc été rendus configurables, les valeurs de l'énoncé restant
+celles par défaut, et la démonstration relancée avec des fenêtres de deux
+minutes. Le comportement initial était correct; c'est la durée de la
+démonstration qui ne l'était pas.
+
+\subsection{Offsets, reprise et exactly-once}
+
+Les offsets de chaque micro-batch sont écrits dans
+\texttt{checkpoints/<requête>/offsets/} \textbf{avant} l'exécution du batch,
+l'état des agrégations étant commité après. Au redémarrage, Spark lit le
+dernier fichier valide et reprend exactement où il s'était arrêté. Le contenu
+de ce fichier est lisible directement :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+{"transactions":{"2":6126,"1":5777,"0":6103}}
+\end{lstlisting}
+
+Un point mérite d'être souligné car il contredit une intuition répandue : la
+source Kafka de Structured Streaming \textbf{ne valide pas} ses offsets dans un
+consumer group. La commande \texttt{kafka-consumer-groups.sh -{}-list} ne
+renvoie rien, et ce n'est pas une anomalie : la position qui fait foi est celle
+du checkpoint. C'est volontaire --- si Spark s'appuyait sur les offsets côté
+Kafka, il ne pourrait plus garantir la cohérence entre la position de lecture
+et le contenu du sink après une panne.
+
+L'\emph{exactly-once} repose sur trois conditions conjointes. Une \textbf{source
+rejouable} : Kafka conserve les événements et permet de relire une plage
+d'offsets à l'identique. Un \textbf{checkpoint} qui note les offsets avant
+l'exécution. Un \textbf{sink idempotent ou transactionnel} : le sink fichier
+tient un journal \texttt{\_spark\_metadata} des fichiers valides, et Delta Lake
+commite chaque batch avec son numéro, si bien que rejouer un batch déjà commité
+ne l'écrit pas deux fois. Un sink console n'offre rien de tel : sans journal ni
+transaction, un batch rejoué est simplement réaffiché, soit de
+l'\emph{at-least-once}.
+
+\needspace{8\baselineskip}
+\section*{Conclusion du chapitre}
+Le passage du batch au flux a demandé peu de code nouveau --- c'est l'intérêt
+du modèle de la table infinie --- mais il a introduit trois notions sans
+équivalent en batch : le mode de sortie, le watermark et le checkpoint. Les
+mesures montrent un cluster largement en avance sur la cadence d'entrée, et une
+couche Silver sans aucun doublon. La leçon la moins attendue est venue d'une
+table Gold vide, qui ne traduisait aucune erreur mais une démonstration trop
+courte pour le fenêtrage demandé.
+
+% =========================
+% Chapitre 5
+% =========================
+\chapter{Analyse de graphes : GraphFrames et GraphX}
+\label{chap:graphes}
+
+\section*{Introduction du chapitre}
+Les chapitres précédents agrègent : ils répondent à « combien » et « où ». Un
+graphe répond à une autre question : « qui est relié à qui, et comment ».
+C'est la seule structure qui fasse apparaître un appareil partagé par
+vingt-cinq comptes ou un cycle de transferts, deux motifs invisibles dans
+n'importe quelle somme par ville.
+
+Ce chapitre construit le graphe \emph{comptes--appareils--bénéficiaires}, puis
+l'analyse deux fois : avec GraphFrames depuis PySpark, et avec GraphX en Scala.
+Mener deux fois la même analyse n'est pas une redondance : c'est le seul moyen
+de comparer honnêtement les deux API.
+
+\section{Construction du graphe}
+
+À partir de la couche Silver, le job de préparation produit deux tables
+Parquet. Les sommets sont de trois types et les arêtes de trois relations,
+agrégées par couple avec le nombre de transactions et le montant total.
+
+\begin{table}[htbp]
+\centering
+\caption{Le graphe construit sur 15\,158 transactions abouties}
+\label{tab:graphe}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Relation} & \textbf{Arêtes} & \textbf{Transactions} & \textbf{Montant (MAD)} \\
+\hline
+\texttt{PAYS} (compte $\rightarrow$ commerçant) & 9\,244 & 9\,527 & 1\,085\,688 \\
+\texttt{TRANSFERS\_TO} (compte $\rightarrow$ compte) & 5\,245 & 5\,631 & 2\,666\,158 \\
+\texttt{USES\_DEVICE} (compte $\rightarrow$ appareil) & 2\,092 & 15\,158 & 3\,751\,846 \\
+\hline
+\textbf{Total} & \textbf{16\,581} & & \\
+\hline
+\end{tabular}
+\end{table}
+
+Les sommets se répartissent en 2\,000 comptes, 1\,134 appareils et 300
+commerçants, soit 3\,434 au total. Trois contrôles sont exécutés et affichés :
+\textbf{0 arête orpheline}, \textbf{0 boucle} et autant d'identifiants
+numériques distincts que de sommets.
+
+Ce dernier point est une contrainte de GraphX, qui n'accepte que des
+identifiants de type \texttt{Long}. La préparation calcule donc un \texttt{vid}
+déterministe, par rang alphabétique de l'identifiant métier, et les deux
+analyses le partagent. Sans ce détail, elles ne parleraient pas des mêmes
+sommets et la comparaison de la section~\ref{sec:comparaison} n'aurait aucun
+sens.
+
+\section{Motifs avec GraphFrames}
+
+\texttt{find()} exprime un motif de graphe en une ligne, ce que GraphX ne sait
+pas faire. Trois motifs sont recherchés.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+# appareil partage par deux comptes distincts
+g.find("(a)-[e1]->(d); (b)-[e2]->(d)")
+ .filter("e1.relation = 'USES_DEVICE' AND e2.relation = 'USES_DEVICE'")
+ .filter("a.id < b.id")
+
+# transferts circulaires A -> B -> C -> A
+transferts.find("(a)-[e1]->(b); (b)-[e2]->(c); (c)-[e3]->(a)")
+          .filter("a.id < b.id AND a.id < c.id")
+\end{lstlisting}
+
+Les deux filtres sur l'ordre des identifiants ne sont pas cosmétiques. Sans
+\texttt{a.id < b.id}, chaque paire d'appareil partagé serait trouvée deux fois;
+sans la seconde condition, chaque cycle le serait trois fois, une par point de
+départ. Les cycles ne sont cherchés que sur le sous-graphe des
+\texttt{TRANSFERS\_TO}, car les appareils et les commerçants relieraient
+artificiellement des comptes sans lien d'argent.
+
+\begin{table}[htbp]
+\centering
+\caption{Motifs trouvés et durées mesurées (GraphFrames)}
+\label{tab:motifs}
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{Motif} & \textbf{Occurrences} & \textbf{Durée} \\
+\hline
+Paires de comptes partageant un appareil & 2\,336 & 1,06 s \\
+Cycles de transferts de longueur 3 & 12 & 0,83 s \\
+Chaînes compte $\rightarrow$ compte $\rightarrow$ commerçant & 23\,944 & 0,67 s \\
+Degrés entrants et sortants & --- & 0,70 s \\
+Liste des cas inhabituels & 15 & 2,44 s \\
+\hline
+\end{tabular}
+\end{table}
+
+Le contraste entre 2\,336 paires et 15 cas retenus résume toute la
+section~\ref{sec:seuils} : un motif n'est pas une anomalie, c'est un candidat.
+
+\section{GraphX en Scala}
+
+GraphX n'a pas d'API Python : c'est la raison pour laquelle cette partie est
+écrite en Scala et lancée via \texttt{spark-shell -i}. Elle relit les mêmes
+tables Parquet, construit un \texttt{Graph(verticesRDD, edgesRDD)} et applique
+trois algorithmes. Les deux derniers portent sur le sous-graphe des transferts.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+val graphe = Graph(verticesRDD, edgesRDD).cache()
+val grapheTransferts = graphe.subgraph(
+  epred = arete => arete.attr._1 == "TRANSFERS_TO").cache()
+val composantes = grapheTransferts.connectedComponents().vertices
+val pageRank    = grapheTransferts.pageRank(0.0001).vertices
+\end{lstlisting}
+
+\begin{table}[htbp]
+\centering
+\caption{Durées mesurées (GraphX, Scala 2.12, même cluster)}
+\label{tab:graphx}
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Algorithme} & \textbf{Durée} \\
+\hline
+\texttt{inDegrees} / \texttt{outDegrees} / \texttt{degrees} & $<$ 0,01 s \\
+\texttt{connectedComponents} (5\,245 arêtes) & 2,22 s \\
+\texttt{pageRank} (tolérance 0,0001) & 7,17 s \\
+\hline
+\end{tabular}
+\end{table}
+
+L'écart entre les degrés, quasi instantanés, et le PageRank, sept secondes, est
+la différence entre une agrégation en une passe et un algorithme itératif qui
+fait circuler des messages jusqu'à convergence. Le graphe des transferts compte
+1\,449 composantes connexes, dont une de \textbf{1\,986 sommets} : la
+quasi-totalité des comptes actifs forment un seul bloc relié, le reste étant
+des comptes isolés.
+
+\section{Les deux analyses face à face}
+\label{sec:comparaison}
+
+Le job de comparaison rapproche les degrés calculés par les deux API sur le
+même graphe. Le résultat est net :
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+Sommets compares        : 3434
+Sommets avec un ecart   : 0
+Aucun ecart : les deux API decrivent exactement le meme graphe.
+\end{lstlisting}
+
+Plus intéressante que l'égalité, la convergence des deux mesures les plus
+différentes. Le compte \texttt{W-10493} ressort premier par son degré entrant
+calculé avec GraphFrames (72 payeurs distincts) \emph{et} premier par son
+PageRank calculé avec GraphX (29,35). Deux chemins indépendants, deux API, deux
+langages, le même compte en tête. Mieux : quatre des cinq premiers PageRank
+sont des comptes collecteurs injectés, alors que l'algorithme ne sait rien
+d'eux.
+
+\begin{table}[htbp]
+\centering
+\caption{GraphFrames et GraphX : ce qui les sépare}
+\label{tab:gfgx}
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+ & \textbf{GraphFrames} & \textbf{GraphX} \\
+\hline
+Modèle & DataFrames (schéma, SQL, Catalyst) & RDD typés \\
+Langages & Python, Scala, Java & Scala, Java \\
+Point fort & \texttt{find()}, motifs en une ligne & algorithmes classiques, modèle Pregel \\
+Point faible & bibliothèque externe; un motif long coûte une jointure par élément & aucune optimisation Catalyst; identifiants \texttt{Long} obligatoires \\
+\hline
+\end{tabularx}
+\end{table}
+
+Le choix ne se fait donc pas sur le résultat --- il est identique --- mais sur
+la nature de l'analyse : les motifs d'un côté, les algorithmes de l'autre.
+
+\section{Seuils, cas retenus et faux positifs}
+\label{sec:seuils}
+
+Les seuils ne sont pas choisis a priori mais déduits de la distribution
+observée. La figure~\ref{fig:seuils} montre, à gauche, le nombre de comptes par
+appareil et, à droite, l'effet du seuil sur la détection.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/graphe_seuils.pdf}
+\caption{À gauche, la distribution du partage d'appareil, en échelle
+logarithmique. À droite, le nombre d'appareils signalés selon le seuil.}
+\label{fig:seuils}
+\end{figure}
+
+La population ordinaire plafonne à six comptes par appareil --- un partage
+familial plausible --- puis il y a un vide jusqu'à vingt-trois. Le seuil retenu
+est \textbf{huit comptes}, au milieu de ce vide : il ne doit rien à un réglage
+fin sur ce jeu précis. Un seuil à cinq ferait remonter dix-huit cas de plus, un
+seuil à quatre en ferait remonter soixante-cinq.
+
+Les trois seuils retenus sont : appareil utilisé par au moins huit comptes;
+compte recevant des virements d'au moins quinze payeurs distincts; cycle dont
+chaque transfert dépasse 1\,000~MAD.
+
+\subsection{Confrontation à la vérité terrain}
+\label{sec:verite}
+
+Le fichier \texttt{scenarios\_injectes.json}, écrit par le générateur, liste ce
+qui a réellement été fabriqué. \textbf{La détection ne le lit jamais} : la
+comparaison a lieu après coup.
+
+\begin{table}[htbp]
+\centering
+\caption{Détection confrontée aux scénarios réellement injectés}
+\label{tab:detection}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\textbf{Type} & \textbf{Injectés} & \textbf{Détectés} & \textbf{Retrouvés} & \textbf{Faux positifs} \\
+\hline
+Appareil partagé & 4 & 4 & 4 & 0 \\
+Compte collecteur & 5 & 5 & 5 & 0 \\
+Transfert circulaire & 6 & 6 & 6 & 0 \\
+\hline
+\textbf{Total} & \textbf{15} & \textbf{15} & \textbf{15} & \textbf{0} \\
+\hline
+\end{tabular}
+\end{table}
+
+Les quatre appareils retrouvés sont exactement \texttt{D-SHARED00} à
+\texttt{D-SHARED03}, avec 23 à 25 comptes chacun. Les cinq comptes collecteurs
+sont ceux de la vérité terrain, de 54 à 72 payeurs distincts. Le filtre de
+montant sur les cycles fait tout le travail : douze cycles existent dans le
+graphe, six sont des coïncidences entre particuliers échangeant quelques
+dizaines de dirhams, et les six scénarios injectés font circuler des montants
+d'un tout autre ordre --- jusqu'à 281\,964~MAD cumulés.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/detection.pdf}
+\caption{Détection confrontée aux scénarios injectés. L'absence de faux
+positifs tient aux seuils et au jeu de données, pas à la méthode.}
+\label{fig:detection}
+\end{figure}
+
+Ce résultat ne doit surtout pas être lu comme une détection parfaite. Les
+seuils ont été calibrés sur un jeu dont nous connaissons la fabrication, et la
+séparation nette entre six et vingt-trois comptes par appareil est une
+propriété du générateur. Le chapitre~\ref{chap:limites} revient sur ce point.
+
+\section{Restitution}
+
+Les résultats sont exportés en Parquet sous \texttt{lake/gold/graph\_analysis/}
+--- \texttt{anomalies/} partitionné par type, les trois tables de motifs, les
+degrés des deux analyses, les composantes et le PageRank. Chaque ligne
+d'anomalie porte un champ \texttt{motif} qui explicite le critère déclenché,
+par exemple « appareil utilisé par 25 comptes distincts (seuil 8) ».
+
+Le job produit enfin une représentation visuelle du sous-graphe le plus
+suspect : \texttt{D-SHARED00} au centre, les 25 comptes autour, l'épaisseur du
+trait proportionnelle au nombre de transactions.
+
+\needspace{8\baselineskip}
+\section*{Conclusion du chapitre}
+Le graphe a fait apparaître ce qu'aucune agrégation par ville ne pouvait
+montrer. Les deux API donnent le même résultat et se confirment l'une l'autre
+sur le cas le plus net. Mais le chiffre à retenir n'est pas « 15 sur 15 » : ce
+sont les 2\,336 paires d'appareils partagés réduites à quatre cas, par des
+seuils que seule la distribution observée justifie.
+
+% =========================
+% Chapitre 6
+% =========================
+\chapter{Démarche de validation et défauts rencontrés}
+\label{chap:validation}
+
+\section*{Introduction du chapitre}
+Un projet distribué se prête aux affirmations invérifiables. « Le cluster
+tourne », « le pipeline reprend au bon offset », « la détection fonctionne » :
+ces phrases ne coûtent rien tant que personne ne les exécute. Ce chapitre
+rassemble la démarche suivie pour les vérifier, et surtout les neuf défauts
+réels rencontrés en le faisant.
+
+Aucun de ces défauts n'est intellectuellement profond. Tous étaient bloquants,
+et aucun n'apparaît dans les tutoriels.
+
+\section{Principe : vérifier avant d'exécuter, mesurer après}
+
+Deux règles ont été appliquées. La première : tout job long est précédé d'un
+test court. Avant de lancer l'analyse GraphFrames sur 16\,581 arêtes, un
+\emph{préflight} de trois sommets et trois arêtes vérifie que l'import
+fonctionne, qu'un motif se résout et que les degrés se calculent. Il tourne en
+local, sans toucher au cluster, et coûte trente secondes contre plusieurs
+minutes pour un échec découvert à la fin.
+
+La seconde : chaque affirmation de ce rapport renvoie à une sortie de
+programme. Les journaux des exécutions réelles sont versionnés dans
+\texttt{rapport/logs/}, partie par partie.
+
+\section{Les neuf défauts rencontrés}
+
+\subsection{Les images Docker du projet ont disparu}
+\label{sec:diff:images}
+
+Les images \texttt{bitnami/spark} et \texttt{bitnami/kafka}, sur lesquelles le
+projet avait été écrit, ont été retirées de Docker Hub par leur éditeur. MinIO
+ne publie plus d'image publique non plus. Le socle a donc été migré vers les
+images officielles Apache, ce qui a imposé de réécrire les commandes de
+démarrage --- l'image officielle n'a pas de point d'entrée lisant
+\texttt{SPARK\_MODE} --- et tous les chemins, de \texttt{/opt/bitnami/spark} à
+\texttt{/opt/spark}. C'est le défaut le plus coûteux du projet, et le seul qui
+ne vienne pas de notre code.
+
+\subsection{PySpark 3.5 et Python 3.13}
+\label{sec:diff:python}
+
+Sur la machine hôte, équipée de Python 3.13, les workers Python plantent sans
+message exploitable : \texttt{Python worker exited unexpectedly (crashed)}.
+PySpark 3.5 ne supporte que Python 3.8 à 3.11. Le travail s'est donc fait
+entièrement dans les conteneurs, où Python 3.8 est installé.
+
+\subsection{Le paquet Python graphframes est inutilisable en l'état}
+
+La dernière version publiée sur PyPI date de 2018 et importe \texttt{nose}, un
+paquet de test qui n'existe plus. De plus, sur une image Debian, pip installe
+dans \texttt{dist-packages} et non \texttt{site-packages}, ce qui a fait échouer
+une première tentative de correction. Un script exécuté à la construction de
+l'image retire ces imports, sans jamais importer le paquet --- il dépend de
+\texttt{pyspark}, qui n'est pas un paquet pip dans l'image officielle.
+
+\subsection{Le générateur n'engendrait pas le défaut qu'il annonçait}
+
+Le générateur prétendait produire 5~\% d'événements en retard. En réalité il
+décalait son horloge interne, si bien que l'événement « en retard » gardait son
+horodatage mais était publié \emph{immédiatement} : aucun retardataire
+n'apparaissait dans le flux. La correction introduit une véritable file
+d'attente, et le nombre d'événements dépassant dix minutes de retard est passé
+de 55 à 688 sur le même volume.
+
+\subsection{L'horloge du générateur dérivait dans le futur}
+
+En mode Kafka, l'horloge logique avançait plus vite que l'horloge réelle, si
+bien que les horodatages métier précédaient leur propre publication : le retard
+mesuré était \textbf{négatif}, ce qu'un journal d'exécution a révélé
+(\texttt{retard\_max\_s = -45}). Le générateur cale désormais chaque cycle de
+transaction de façon que son dernier état tombe sur l'heure courante. Le retard
+mesuré est redevenu positif, de l'ordre de 2,5 secondes en régime normal.
+
+\subsection{Un timeout exprimé dans la mauvaise unité}
+
+\texttt{awaitAnyTermination} prend un délai \textbf{en secondes} en PySpark. Le
+code lui passait des millisecondes : le job censé s'arrêter au bout de
+160~secondes attendait en réalité 44~heures. Le symptôme --- un job qui
+fonctionne parfaitement mais ne se termine jamais --- est typique d'une erreur
+d'unité, qu'aucun contrôle de syntaxe ne détecte.
+
+\subsection{\texttt{countDistinct} est interdit sur un flux}
+
+Le comptage des comptes distincts par session levait
+\texttt{AnalysisException: Distinct aggregations are not supported on streaming
+DataFrames}. La raison est structurelle : compter des valeurs distinctes exige
+de toutes les mémoriser. \texttt{approx\_count\_distinct}, fondé sur un
+HyperLogLog, donne une estimation avec un état borné; c'est le compromis
+qu'impose le streaming.
+
+\subsection{Une table Gold vide, pour une bonne raison}
+
+Décrit au chapitre~\ref{chap:streaming} : une fenêtre de dix minutes avec un
+watermark de dix minutes n'écrit rien avant une vingtaine de minutes. Le défaut
+n'était pas dans le code mais dans le protocole de démonstration.
+
+\subsection{Des executors interrogés trop tôt}
+
+Le job de vérification du cluster affichait « 0 executor » alors que les deux
+Workers étaient actifs : l'allocation est asynchrone et la liste était lue
+juste après \texttt{getOrCreate()}. Le job attend désormais explicitement leur
+enregistrement, et rapporte le délai --- 2,0 secondes à l'exécution.
+
+\section{Ce que ces défauts ont en commun}
+
+Trois d'entre eux --- unité de temps, agrégation interdite sur un flux, lecture
+trop précoce --- ne produisent aucune erreur de syntaxe et passent toute
+relecture rapide. Deux autres, dans le générateur, produisaient des données
+plausibles mais fausses : le pipeline tournait, les tableaux se remplissaient,
+et la propriété censée être démontrée était absente. C'est le cas le plus
+dangereux, car rien ne signale l'anomalie.
+
+C'est précisément ce qui justifie la vérité terrain de la partie~6 : sans un
+fichier disant ce qui a été injecté, une détection trouvant « quinze cas » est
+invérifiable.
+
+\needspace{8\baselineskip}
+\section*{Conclusion du chapitre}
+Neuf défauts, dont deux dans les données elles-mêmes et un extérieur au projet.
+Tous ont été trouvés en exécutant, aucun en relisant. La démarche qui les a
+révélés --- un test court avant tout job long, un journal conservé pour chaque
+exécution, une vérité terrain séparée --- vaut davantage, pour un travail
+d'ingénieur, que le code qu'elle a permis de corriger.
 
 % =========================
 % Chapitre 7

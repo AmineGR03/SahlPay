@@ -5,108 +5,49 @@ Projet **Écosystème Big Data 2** — 5ème année EMSI — Année universitair
 Suivi des paiements en temps réel et détection de structures inhabituelles avec
 **Apache Spark, Kafka, GraphX et GraphFrames**.
 
-> **État : projet complet — Parties 1 à 6.**
-> Jalon 1 : Parties 1, 2 et 3 (cluster, batch RDD, Spark SQL).
-> Jalon 2 : Parties 4, 5 et 6 (Structured Streaming, pipeline de production,
-> analyse de graphes).
+```
+SahlPay (API / PostgreSQL) → Kafka → Spark Streaming → GraphX / GraphFrames → Parquet / Tableau de bord
+```
+
+Ce README explique **comment exécuter chaque partie**, **ce que l'énoncé demande
+pour chacune**, et **les règles à respecter** — y compris celles apprises en
+faisant tourner le projet pour de vrai.
 
 ---
 
-## 1. Architecture
+## Sommaire
 
-```
-producer.py  ──►  Kafka (topic transactions, 3 partitions)  ──►  Spark Structured Streaming
-                                                                        │
-                                              ┌─────────────────────────┘
-                                              ▼
-                              MinIO : Bronze ─► Silver ─► Gold
-                                                            │
-                                      GraphFrames (PySpark) ┤ GraphX (Scala)
-```
-
-| Composant | Rôle | Version |
-|---|---|---|
-| `producer.py` | générateur d'événements (fichier ou Kafka) | Python 3.11 |
-| Apache Kafka | bus de messages, mode KRaft, 3 partitions | 3.7 |
-| Apache Spark | 1 Master + 2 Workers, standalone | 3.5 |
-| Delta Lake | couche Gold transactionnelle | 3.2.0 |
-| GraphFrames | motifs et degrés, en PySpark | 0.8.3-spark3.5-s_2.12 |
-| MinIO | stockage objet S3 (Bronze / Silver / Gold) | RELEASE.2024-09-22 |
-| Jupyter | notebooks PySpark | spark-3.5.0 |
-
-Organisation du bucket `lake` :
-
-```
-lake/
-  bronze/transactions_raw/      JSON bruts lus dans Kafka             (Partie 4)
-  bronze/history/               historique batch + référentiel        (Parties 2-3)
-  silver/transactions_history/  Parquet enrichi, partitionné par city (Partie 3)
-  silver/transactions_clean/    Parquet du flux, par city et date     (Partie 5)
-  gold/kpi_city_10min/          Delta Lake, KPI par fenêtre de 10 min (Partie 5)
-  gold/graph_analysis/          sommets, arêtes, motifs, anomalies    (Partie 6)
-  checkpoints/                  checkpoints Structured Streaming      (Parties 4-5)
-```
+1. [Prérequis](#1-prérequis)
+2. [Démarrage de la plateforme](#2-démarrage-de-la-plateforme)
+3. [Génération des données](#3-génération-des-données)
+4. [Partie 1 — Cluster et positionnement](#partie-1--cluster-et-positionnement)
+5. [Partie 2 — Batch avec SparkCore (RDD)](#partie-2--batch-avec-sparkcore-rdd)
+6. [Partie 3 — Spark SQL et DataFrames](#partie-3--spark-sql-et-dataframes)
+7. [Partie 4 — Structured Streaming depuis Kafka](#partie-4--structured-streaming-depuis-kafka)
+8. [Partie 5 — Pipeline de production](#partie-5--pipeline-de-production)
+9. [Partie 6 — Analyse de graphes](#partie-6--analyse-de-graphes)
+10. [Règles générales et pièges rencontrés](#10-règles-générales-et-pièges-rencontrés)
+11. [Arborescence et rapport](#11-arborescence-et-rapport)
 
 ---
 
-## 2. Arborescence du dépôt
+## 1. Prérequis
 
-```
-.
-├── docker-compose.yml              # Kafka + Spark (1 master, 2 workers) + MinIO + Jupyter
-├── docker/
-│   ├── Dockerfile.spark            # image Spark 3.5 + JAR S3A / Kafka / Delta / GraphFrames
-│   ├── Dockerfile.jupyter          # notebook PySpark aligné sur la même version
-│   ├── requirements-spark.txt
-│   └── spark-defaults.conf         # configuration S3A vers MinIO, Delta, event log
-├── producer/
-│   ├── producer.py                 # générateur d'événements (--mode file | kafka)
-│   └── gen_merchants.py            # génère le référentiel des 300 commerçants
-├── jobs/
-│   ├── common.py                   # SparkSession, chemins du lac, chronomètre
-│   ├── partie1_cluster_check.py    # Partie 1 — vérification du cluster
-│   ├── partie2_rdd_batch.py        # Partie 2 — batch SparkCore (RDD)
-│   ├── partie3_sql_dataframes.py   # Partie 3 — Spark SQL et DataFrames
-│   ├── partie4_streaming_kafka.py  # Partie 4 — Structured Streaming depuis Kafka
-│   ├── partie5_pipeline_production.py  # Partie 5 — dédoublonnage, fenêtres, Delta
-│   ├── partie6_graph_prepare.py    # Partie 6 — sommets et arêtes du graphe
-│   ├── partie6_graphframes.py      # Partie 6 — motifs, degrés, anomalies
-│   └── partie6_compare.py          # Partie 6 — GraphFrames face à GraphX
-├── scala/
-│   └── partie6_graphx.scala        # Partie 6 — degrees, connectedComponents, pageRank
-├── scripts/
-│   ├── init-kafka.sh               # crée le topic transactions (3 partitions)
-│   ├── init-minio.sh               # crée le bucket lake et ses préfixes
-│   ├── seed-lake.sh                # dépose l'historique dans la couche Bronze
-│   ├── submit.sh                   # raccourci spark-submit vers le Master
-│   ├── run-graphx.sh               # lance le code Scala via spark-shell
-│   └── kafka-consumer-groups.sh    # preuve offsets / consumer groups (Partie 5)
-├── data/
-│   ├── merchants.json              # 300 commerçants (JSON Lines)
-│   ├── scenarios_injectes.json     # vérité terrain des scénarios suspects (Partie 6)
-│   └── transactions_history.jsonl  # historique généré (50 000 événements)
-├── notebooks/                      # exploration Jupyter
-└── rapport/
-    ├── rapport-final.md            # compte rendu des six parties
-    ├── rapport-final.pdf           # version mise en page, à rendre
-    ├── rapport-jalon1.md / .pdf    # compte rendu du jalon 1 (archivé)
-    ├── build_pdf.py                # Markdown → PDF (Edge headless)
-    └── captures/                   # copies d'écran à joindre
-```
+| Élément | Détail |
+|---|---|
+| Docker Desktop | ≥ 24, **démarré** (le moteur, pas seulement le CLI) |
+| Mémoire | 8 Go libres minimum (2 Workers × 2 Go + Kafka + MinIO) |
+| Ports | 7077, 8080, 8081, 8082, 8888, 9000, 9001, 9092, 4040 |
+| Python (hôte) | 3.8 à 3.11 **uniquement si** vous lancez `producer.py` hors conteneur |
+
+> **Règle** — PySpark 3.5 ne fonctionne pas avec Python 3.12 ou 3.13 : les
+> workers Python plantent sans message clair. Dans les conteneurs, Python 3.8
+> est utilisé, donc le problème ne se pose pas. Lancez le producteur depuis le
+> conteneur si votre Python local est trop récent (voir §3).
 
 ---
 
-## 3. Prérequis
-
-* Docker Engine ≥ 24 et Docker Compose v2 (`docker compose version`)
-* 8 Go de RAM libres (Spark Master + 2 Workers à 2 Go chacun)
-* Ports libres : 7077, 8080, 8081, 8082, 8888, 9000, 9001, 9092, 4040
-* Python 3.11 sur le poste **uniquement** si vous lancez `producer.py` hors conteneur
-  (`pip install kafka-python==2.0.2`)
-
----
-
-## 4. Démarrage
+## 2. Démarrage de la plateforme
 
 ```bash
 docker compose build
@@ -117,26 +58,34 @@ docker compose up -d
 ```
 
 ```bash
-docker compose ps
+docker compose run --rm kafka-init
 ```
 
-Les jobs `kafka-init` et `minio-init` s'exécutent une fois puis s'arrêtent
-(statut `exited (0)`) : ils créent le topic `transactions` à 3 partitions et le
-bucket `lake`.
+```bash
+docker compose run --rm minio-init
+```
+
+Les deux derniers jobs créent le topic `transactions` (3 partitions) et
+l'arborescence du bucket `lake`. Ils s'exécutent une fois puis s'arrêtent.
 
 | Interface | URL | Identifiants |
 |---|---|---|
 | Spark Master UI | <http://localhost:8080> | — |
-| Spark Worker 1 / 2 | <http://localhost:8081> / <http://localhost:8082> | — |
-| Spark UI du driver | <http://localhost:4040> | pendant l'exécution d'un job |
+| Spark Workers | <http://localhost:8081> / <http://localhost:8082> | — |
+| Spark UI du driver | <http://localhost:4040> | pendant un job |
 | Console MinIO | <http://localhost:9001> | `minioadmin` / `minioadmin` |
 | Jupyter | <http://localhost:8888/?token=sahlpay> | token `sahlpay` |
 
-Arrêt : `docker compose down` (ajouter `-v` pour supprimer aussi les volumes).
+**Vérification avant d'aller plus loin** — la page <http://localhost:8080> doit
+afficher `Alive Workers: 2` et `Cores in use: 4 Total`. Si elle affiche 0
+Worker, les conteneurs workers n'ont pas réussi à joindre le Master.
+
+Arrêt : `docker compose down` (ajouter `-v` pour supprimer aussi les volumes,
+donc le contenu du lac).
 
 ---
 
-## 5. Génération des données
+## 3. Génération des données
 
 ```bash
 python producer/gen_merchants.py --n 300 --out data/merchants.json
@@ -146,66 +95,263 @@ python producer/gen_merchants.py --n 300 --out data/merchants.json
 python producer/producer.py --mode file --n 50000 --out data/transactions_history.jsonl --verite data/scenarios_injectes.json
 ```
 
-`--verite` note les scénarios réellement injectés (appareils partagés, anneaux
-de transferts, comptes collecteurs). La Partie 6 s'y compare **après** la
-détection, pour mesurer ce qui est retrouvé et ce qui est un faux positif.
-
-Dépôt dans la couche Bronze de MinIO :
-
 ```bash
 ./scripts/seed-lake.sh
 ```
 
-Flux temps réel (Parties 4 et 5), à laisser tourner dans un terminal à part :
+`seed-lake.sh` dépose l'historique et le référentiel dans
+`lake/bronze/history/`. Sans cette étape, les Parties 2, 3 et 6 n'ont rien à
+lire.
+
+Si votre Python local est trop récent, générez depuis le conteneur :
 
 ```bash
-python producer/producer.py --mode kafka --rate 20 --bootstrap localhost:9092
+docker exec -it sahlpay-spark-master python3 /opt/sahlpay/producer/producer.py --mode file --n 50000 --out /opt/sahlpay/data/transactions_history.jsonl --verite /opt/sahlpay/data/scenarios_injectes.json
 ```
 
-Le générateur injecte volontairement ~5 % d'événements en retard (jusqu'à
-15 minutes), ~2 % de doublons stricts `(tx_id, status)`, et trois scénarios
-suspects (appareils utilisés par 25 comptes, cycles de transferts A→B→C→A,
-comptes collecteurs).
+> **Règle** — `--verite` écrit la liste des scénarios suspects réellement
+> injectés. Ce fichier est la **vérité terrain** de la Partie 6 : la détection
+> ne le lit jamais, elle s'y compare après coup. Ne le supprimez pas.
+
+> **Règle** — les générateurs sont déterministes à graine fixée
+> (`--seed 2026` et `--seed 42`). Si vous régénérez les données, **relancez les
+> Parties 2, 3 et 6**, sinon les chiffres du rapport ne correspondront plus.
 
 ---
 
-## 6. Exécution des jobs
+## Partie 1 — Cluster et positionnement
 
-### Jalon 1 — batch
+### Ce que demande l'énoncé
+Déployer l'environnement (Kafka, Spark Master + 2 Workers, MinIO, Jupyter),
+créer le bucket `lake` et le topic `transactions` à 3 partitions, puis lancer
+une `SparkSession` connectée au Master et afficher la version de Spark, le
+master, l'`appName` et `sc.defaultParallelism`. Expliquer dans le rapport le
+rôle du Driver, des Executors, du Cluster Manager et du SparkContext, puis
+citer deux limites de MapReduce que Spark corrige.
+
+### Exécution
 
 ```bash
 ./scripts/submit.sh partie1_cluster_check.py --hold 120
 ```
 
+### Ce qu'on doit observer
+
+```
+Version de Spark        : 3.5.1
+Master                  : spark://spark-master:7077
+appName                 : sahlpay-partie1-cluster-check
+defaultParallelism      : 4  (coeurs disponibles)
+Executors enregistres   : 2 (hors driver), apres 2.0 s d'attente
+```
+
+Le job teste aussi un calcul distribué et liste le bucket via S3A, ce qui
+vérifie d'un coup le cluster **et** l'accès au stockage objet.
+
+> **Règle** — l'allocation des executors est **asynchrone**. Les interroger
+> juste après `getOrCreate()` renvoie une liste vide et donne l'impression
+> fausse d'un cluster sans Workers. Le job attend donc explicitement leur
+> enregistrement.
+
+### Preuves à capturer
+- Spark Master UI avec les 2 Workers en état `ALIVE`
+- Console MinIO montrant le bucket `lake`
+- La sortie ci-dessus
+
+---
+
+## Partie 2 — Batch avec SparkCore (RDD)
+
+### Ce que demande l'énoncé
+Charger l'historique en RDD avec `sc.textFile()`, parser chaque ligne avec
+`json.loads`, filtrer les transactions `COMPLETED`, calculer le montant total
+encaissé par ville avec `map` + `reduceByKey`, le montant moyen en un seul
+passage, afficher le top 5 des commerçants avec `takeOrdered`, montrer le
+lineage avec `toDebugString()` et distinguer transformations et actions.
+Dans le rapport : capture du DAG, nombre de stages, explication du shuffle.
+
+### Exécution
+
 ```bash
 ./scripts/submit.sh partie2_rdd_batch.py --hold 180
 ```
+
+| Option | Effet |
+|---|---|
+| `--hold N` | garde la Spark UI ouverte N secondes, le temps de capturer le DAG |
+| `--dedup` | supprime les doublons stricts `(tx_id, status)` avant agrégation |
+| `--top N` | taille du classement des commerçants |
+| `--input` | source alternative (`s3a://…`, `file:///…`) |
+
+### Ce qu'on doit observer
+50 000 événements lus, dont ~15 100 `COMPLETED`, le montant par ville, le top 5,
+et le lineage avec `CachedPartitions` qui prouve que le cache a servi.
+
+> **Règle** — cette partie s'écrit **uniquement en API RDD**. Utiliser un
+> DataFrame ici ferait perdre tout l'intérêt : c'est le seul endroit où le
+> lineage, les stages et le shuffle sont visibles à nu.
+
+> **Règle** — `--hold` est nécessaire parce que la Spark UI du driver
+> (port 4040) **disparaît à la fin du job**. Sans `--hold`, il n'y a plus rien
+> à capturer.
+
+---
+
+## Partie 3 — Spark SQL et DataFrames
+
+### Ce que demande l'énoncé
+Relire les deux fichiers avec un schéma explicite (`StructType`, sans
+inférence), refaire le calcul par ville en API DataFrame puis en SQL, joindre
+les paiements `P2M` au référentiel, écrire une UDF `amount_band` et la comparer
+à une version `when/otherwise`, écrire le résultat en Parquet partitionné par
+ville, et commenter `explain(True)`.
+
+### Exécution
 
 ```bash
 ./scripts/submit.sh partie3_sql_dataframes.py --hold 180
 ```
 
-### Jalon 2 — streaming
+| Option | Effet |
+|---|---|
+| `--no-write` | analyse seule, sans écrire la couche Silver |
+| `--output` | destination Parquet de la couche Silver |
 
-Le producteur Kafka doit tourner en parallèle.
+### Ce qu'on doit observer
+Les mêmes chiffres qu'en Partie 2 (c'est le contrôle), les durées des deux
+variantes de `amount_band`, et le plan physique de la jointure.
+
+> **Règle** — la Partie 3 **écrit la couche Silver**, dont la Partie 6 se sert.
+> Lancez-la avant la Partie 6, ou utilisez `--source clean` si vous préférez
+> partir de la Silver produite par la Partie 5.
+
+> **Règle** — pas d'`inferSchema`. Outre le coût d'une passe de lecture, le
+> même schéma est réutilisé par `from_json` en Partie 4, où l'inférence est
+> impossible (un flux n'a pas de fin).
+
+---
+
+## Partie 4 — Structured Streaming depuis Kafka
+
+### Ce que demande l'énoncé
+Lire le topic avec `spark.readStream.format("kafka")`, convertir `value` avec
+`from_json` et le schéma de la Partie 3, afficher le flux brut dans un sink
+console, écrire en parallèle le flux brut en JSON dans la couche Bronze avec un
+checkpoint, compter les transactions par ville et par statut en
+`outputMode("complete")`, ajouter un watermark de 10 minutes et montrer ce que
+devient un événement en retard.
+
+### Exécution
+
+**Le producteur doit tourner en parallèle.** Dans un terminal séparé :
 
 ```bash
-./scripts/submit.sh partie4_streaming_kafka.py --duration 300
+docker exec -d sahlpay-spark-master python3 /opt/sahlpay/producer/producer.py --mode kafka --rate 20 --bootstrap kafka:29092 --merchants /opt/sahlpay/data/merchants.json
 ```
+
+Puis :
 
 ```bash
-./scripts/submit.sh partie5_pipeline_production.py --duration 600
+./scripts/submit.sh partie4_streaming_kafka.py --duration 120 --trigger-ms 8000
 ```
 
-Preuve de reprise après arrêt (Partie 5, point 6) : laisser le producteur
-tourner deux minutes de plus, relancer le job avec les mêmes checkpoints, puis
-comparer le comptage avant et après :
+| Option | Effet |
+|---|---|
+| `--duration N` | arrêt automatique après N **secondes** (0 = sans limite) |
+| `--trigger-ms` | intervalle des micro-batchs |
+| `--depuis latest` | ne lire que les nouveaux messages |
+| `--retard-seuil` | seuil, en secondes, au-delà duquel un événement est dit en retard |
+
+### Ce qu'on doit observer
+Plusieurs micro-batchs successifs dans la console, des fichiers JSON qui
+apparaissent dans `lake/bronze/transactions_raw/`, et une table d'événements en
+retard montrant des retards de plusieurs minutes.
+
+> **Règle** — si vous **recréez le topic** `transactions`, les offsets repartent
+> à zéro alors que les checkpoints pointent encore sur les anciens. Spark
+> échoue alors au démarrage. Purgez les checkpoints :
+> ```bash
+> docker run --rm --network sahlpay --entrypoint sh bitnamilegacy/minio-client -c "mc alias set local http://minio:9000 minioadmin minioadmin && mc rm -r --force local/lake/checkpoints/"
+> ```
+
+> **Règle** — le producteur en mode Kafka cale ses horodatages sur l'horloge
+> réelle. S'il ne le faisait pas, les horodatages métier dériveraient dans le
+> futur et le retard mesuré deviendrait **négatif**, ce qui rendrait la
+> démonstration du watermark absurde.
+
+> **Règle** — un sink fichier n'accepte que `outputMode("append")`. Le mode
+> `complete` est réservé aux agrégations et conserve tout l'état : il ne tient
+> pas à l'échelle sur un flux sans fin, c'est volontairement illustré ici.
+
+---
+
+## Partie 5 — Pipeline de production
+
+### Ce que demande l'énoncé
+Dédoublonner avec `dropDuplicates(["tx_id","status"])` combiné au watermark,
+enrichir par une jointure stream-static avec le référentiel, écrire la couche
+Silver en Parquet partitionné par ville et date, calculer trois fenêtrages
+(tumbling 10 min, sliding 10 min/5 min pour le taux de rejet, session de
+5 minutes d'inactivité par appareil), écrire les KPI en Delta Lake, les relire
+en batch avec `DESCRIBE HISTORY`, et prouver la reprise au bon offset après un
+arrêt.
+
+### Exécution
+
+Producteur toujours en marche, puis :
+
+```bash
+./scripts/submit.sh partie5_pipeline_production.py --duration 240 --trigger-ms 10000
+```
+
+Preuve de reprise — laisser le producteur tourner deux minutes de plus,
+relancer le même job avec les **mêmes checkpoints**, puis comparer :
 
 ```bash
 ./scripts/submit.sh partie5_pipeline_production.py --mode historique --silver-check
 ```
 
-### Jalon 2 — analyse de graphes
+| Option | Effet |
+|---|---|
+| `--mode historique` | relit la table Delta, affiche `DESCRIBE HISTORY` et les offsets |
+| `--silver-check` | compte les doublons restants en Silver (attendu : 0) |
+
+> **Règle** — ce job lance **cinq requêtes de streaming simultanées** pour
+> quatre cœurs. Soumettez-le avec l'ordonnanceur équitable, sinon les premières
+> requêtes peuvent affamer les suivantes :
+> ```bash
+> --conf spark.scheduler.mode=FAIR
+> ```
+
+> **Règle** — `countDistinct` est **interdit** sur un flux : il faudrait
+> mémoriser toutes les valeurs vues. Utilisez `approx_count_distinct`, dont
+> l'état est borné (HyperLogLog).
+
+> **Règle** — le watermark est indispensable **avant** `dropDuplicates` :
+> sans lui, Spark garderait en mémoire toutes les clés depuis le démarrage.
+
+> **Règle** — la source Kafka de Structured Streaming **ne valide pas** ses
+> offsets dans un consumer group. `kafka-consumer-groups.sh --list` montre bien
+> un groupe `spark-kafka-source-…`, mais la position qui fait foi est celle du
+> checkpoint. C'est voulu : sinon Spark ne pourrait plus garantir la cohérence
+> entre la lecture et le contenu du sink après une panne.
+
+---
+
+## Partie 6 — Analyse de graphes
+
+### Ce que demande l'énoncé
+Construire, à partir de la couche Silver, un graphe *comptes–appareils–
+bénéficiaires* avec les relations `USES_DEVICE`, `PAYS` et `TRANSFERS_TO`,
+agrégées par nombre et montant. Charger ce graphe dans GraphFrames (PySpark) et
+chercher des motifs avec `find()` : appareils partagés, transferts circulaires,
+chaînes compte → compte → commerçant. Calculer les degrés. Refaire l'analyse
+avec GraphX en Scala (`degrees`, `connectedComponents`, `pageRank`), comparer
+les deux API, définir des seuils explicites, produire une liste motivée de cas
+inhabituels, vérifier que les scénarios injectés sont retrouvés et estimer les
+faux positifs.
+
+### Exécution — dans cet ordre
 
 ```bash
 ./scripts/submit.sh partie6_graph_prepare.py
@@ -223,83 +369,91 @@ comparer le comptage avant et après :
 ./scripts/submit.sh partie6_compare.py
 ```
 
-Options utiles :
-
 | Option | Job | Effet |
 |---|---|---|
-| `--hold N` | Parties 1 à 3 | garde la Spark UI ouverte N secondes (capture du DAG) |
-| `--duration N` | Parties 4 et 5 | arrêt automatique après N secondes |
-| `--depuis latest` | Parties 4 et 5 | ne lire que les nouveaux messages Kafka |
-| `--dedup` | Partie 2 | supprime les doublons stricts avant agrégation |
-| `--no-write` | Partie 3 | analyse seule, sans écriture Silver |
-| `--source history` | Partie 6 | construire le graphe depuis la Silver du batch |
-| `--tous-statuts` | Partie 6 | inclure les transactions non abouties |
-| `--master local[4]` | tous | exécution locale, sans cluster |
+| `--source history\|clean\|auto` | prepare | quelle couche Silver utiliser |
+| `--tous-statuts` | prepare | inclure les transactions non abouties |
+| `--verite` | graphframes | fichier de vérité terrain |
+| `--viz` | graphframes | sortie HTML du sous-graphe suspect |
+
+### Ce qu'on doit observer
+Le nombre de sommets par type et d'arêtes par relation, zéro arête orpheline,
+les motifs trouvés, la liste des cas inhabituels avec leur motif, et le tableau
+de confrontation à la vérité terrain.
+
+> **Règle d'ordre** — `partie6_graph_prepare.py` doit tourner en premier : les
+> deux analyses lisent les **mêmes** tables Parquet qu'il produit. C'est ce qui
+> rend la comparaison honnête.
+
+> **Règle** — GraphX n'existe qu'en Scala/Java, il n'a pas d'API Python. C'est
+> la raison pour laquelle cette partie est écrite en Scala et lancée via
+> `spark-shell -i`, alors que GraphFrames s'utilise depuis PySpark.
+
+> **Règle** — GraphX exige des identifiants de sommets **numériques (`Long`)**.
+> La préparation calcule donc un `vid` déterministe par rang alphabétique, que
+> les deux analyses partagent : sans lui, elles ne parleraient pas des mêmes
+> sommets.
+
+> **Règle d'interprétation** — la centralité et les motifs sont des indicateurs
+> de **structure**, pas des preuves de fraude. Un compte collecteur et un
+> commerce populaire produisent le même signal. Les sorties sont des files
+> d'examen, pas des décisions.
 
 ---
 
-## 7. Captures et preuves attendues
+## 10. Règles générales et pièges rencontrés
 
-| Preuve | Où l'obtenir |
-|---|---|
-| Spark Master UI avec 2 Workers `ALIVE` | <http://localhost:8080> |
-| Bucket `lake` dans MinIO | `mc ls --recursive local/lake/` |
-| Version, master, appName, `defaultParallelism` | sortie de `partie1_cluster_check.py` |
-| DAG et nombre de stages (Parties 2 et 3) | Spark UI → *Stages* → *DAG Visualization* |
-| `toDebugString()` (lineage) | sortie de `partie2_rdd_batch.py` |
-| Sortie de `explain(True)` | sortie de `partie3_sql_dataframes.py` |
-| Sink console avec plusieurs micro-batchs | sortie de `partie4_streaming_kafka.py` |
-| JSON dans la couche Bronze | `mc ls --recursive local/lake/bronze/transactions_raw/` |
-| `DESCRIBE HISTORY` sur la table Delta Gold | `partie5_pipeline_production.py --mode historique` |
-| Offsets et consumer groups | `./scripts/kafka-consumer-groups.sh --describe` |
-| Modèle du graphe, motifs, degrés | sortie de `partie6_graphframes.py` |
-| Algorithme GraphX (`connectedComponents`, `pageRank`) | sortie de `./scripts/run-graphx.sh` |
-| Comparaison des deux analyses | sortie de `partie6_compare.py` |
-| Sous-graphe suspect | `data/graph/sous_graphe_suspect.html` |
+Ces points ont tous été découverts **en exécutant** le projet.
 
----
-
-## 8. Rapport
-
-Le compte rendu des six parties est rédigé en Markdown
-([rapport/rapport-final.md](rapport/rapport-final.md)) et mis en page en PDF :
-
-```bash
-pip install markdown
-```
-
-```bash
-python rapport/build_pdf.py --source rapport/rapport-final.md --sortie rapport/rapport-final.pdf --binome "Nom Prénom, Nom Prénom" --encadrant "Nom"
-```
-
-La conversion passe par Microsoft Edge en mode *headless* (présent par défaut
-sous Windows ; `--navigateur` accepte aussi Chrome). Les marqueurs `CAPTURE` et
-`MESURE` surlignés dans le PDF signalent les copies d'écran et les valeurs à
-relever lors de votre propre exécution.
-
----
-
-## 9. Versions et dépendances
-
-| Dépendance | Version | Usage |
+| Piège | Symptôme | Règle |
 |---|---|---|
-| Spark | 3.5 (Scala 2.12) | socle de calcul |
-| Hadoop AWS | 3.3.4 | connecteur S3A vers MinIO |
-| AWS SDK bundle | 1.12.262 | dépendance de hadoop-aws 3.3.4 |
-| spark-sql-kafka-0-10 | 3.5.1 | source Kafka (Parties 4 et 5) |
-| Delta Lake | 3.2.0 | couche Gold (Partie 5) |
-| GraphFrames | 0.8.3-spark3.5-s_2.12 | motifs et degrés (Partie 6) |
-| kafka-python | 2.0.2 | producteur Python |
-
-Les JAR sont téléchargés **à la construction de l'image**, pas via
-`--packages` : aucune résolution Ivy n'est nécessaire à chaque soumission, et
-le cluster fonctionne sans accès réseau une fois construit. GraphX fait partie
-de Spark, aucun ajout n'est nécessaire — mais il n'existe qu'en Scala/Java,
-d'où le fichier `scala/partie6_graphx.scala`.
+| Images Bitnami retirées | `bitnami/spark:3.5: not found` | Utiliser `apache/spark` et `apache/kafka`; MinIO n'a plus d'image publique, d'où `bitnamilegacy` |
+| `awaitAnyTermination` | le job ne s'arrête jamais | L'argument est en **secondes** en PySpark, pas en millisecondes |
+| `countDistinct` sur un flux | `AnalysisException` au démarrage | Utiliser `approx_count_distinct` |
+| Topic recréé | Spark échoue sur des offsets absents | Purger les checkpoints |
+| Executors lus trop tôt | « 0 executor » alors que le cluster tourne | Attendre leur enregistrement |
+| Fins de ligne CRLF | `$'\r': command not found` dans un conteneur | `.gitattributes` force LF pour `*.sh`, `*.conf`, `*.py` |
+| Python 3.12+ | les workers Python plantent | PySpark 3.5 demande Python 3.8 à 3.11 |
+| `spark.sql.shuffle.partitions` | 200 partitions quasi vides | Ramené à 4, soit le nombre de cœurs |
 
 ---
 
-## 10. Échéances
+## 11. Arborescence et rapport
+
+```
+.
+├── docker-compose.yml              # 8 services : Kafka, MinIO, Spark (1+2), Jupyter, 2 jobs d'init
+├── docker/                         # images du projet (JAR S3A, Kafka, Delta, GraphFrames inclus)
+├── producer/                       # générateur d'événements et référentiel commerçants
+├── jobs/                           # un fichier par partie, plus common.py
+├── scala/partie6_graphx.scala      # analyse GraphX (Scala)
+├── scripts/                        # init, soumission, GraphX, dépôt en Bronze
+│                                   (.sh pour Git Bash, .cmd pour Windows)
+├── data/                           # données générées + vérité terrain
+└── rapport/
+    ├── rapport_emsi.tex / .pdf     # rapport complet au format EMSI (45 pages)
+    ├── fiche-soutenance.md / .pdf  # déroulé de la démonstration, 10 minutes
+    ├── make_figures.py             # figures générées depuis les données réelles
+    ├── figures/                    # sorties PDF des figures
+    └── logs/                       # journaux des exécutions réelles, partie par partie
+```
+
+Le rapport se compile avec :
+
+```bash
+python rapport/make_figures.py
+```
+
+```bash
+cd rapport && latexmk -pdf rapport_emsi.tex
+```
+
+Sous Windows, les jobs se lancent avec les équivalents `.cmd`, qui fonctionnent
+aussi bien dans PowerShell que dans l'invite de commandes :
+
+```powershell
+.\scripts\submit.cmd partie2_rdd_batch.py
+```
 
 | Jalon | Contenu | Date |
 |---|---|---|

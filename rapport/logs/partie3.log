@@ -1,53 +1,53 @@
-26/12/20 23:38:59 INFO SparkContext: Running Spark version 3.5.1
-26/12/20 23:38:59 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
-26/12/20 23:38:59 INFO SparkContext: Java version 11.0.22
-26/12/20 23:38:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-26/12/20 23:38:59 INFO ResourceUtils: ==============================================================
-26/12/20 23:38:59 INFO ResourceUtils: No custom resources configured for spark.driver.
-26/12/20 23:38:59 INFO ResourceUtils: ==============================================================
-26/12/20 23:38:59 INFO SparkContext: Submitted application: sahlpay-partie3-sql-dataframes
-26/12/20 23:38:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-26/12/20 23:38:59 INFO ResourceProfile: Limiting resource is cpu
-26/12/20 23:38:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
-26/12/20 23:38:59 INFO SecurityManager: Changing view acls to: root
-26/12/20 23:38:59 INFO SecurityManager: Changing modify acls to: root
-26/12/20 23:38:59 INFO SecurityManager: Changing view acls groups to: 
-26/12/20 23:38:59 INFO SecurityManager: Changing modify acls groups to: 
-26/12/20 23:38:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
-26/12/20 23:39:00 INFO Utils: Successfully started service 'sparkDriver' on port 36623.
-26/12/20 23:39:00 INFO SparkEnv: Registering MapOutputTracker
-26/12/20 23:39:00 INFO SparkEnv: Registering BlockManagerMaster
-26/12/20 23:39:00 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
-26/12/20 23:39:00 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-26/12/20 23:39:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-26/12/20 23:39:00 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-eaacb17a-acce-4de2-be1e-943073afea6d
-26/12/20 23:39:00 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
-26/12/20 23:39:00 INFO SparkEnv: Registering OutputCommitCoordinator
-26/12/20 23:39:00 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-26/12/20 23:39:00 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
-26/12/20 23:39:00 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 19 ms (0 ms spent in bootstraps)
-26/12/20 23:39:00 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261220233900-0003
-26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220233900-0003/0 on worker-20261220233701-172.19.0.4-46841 (172.19.0.4:46841) with 2 core(s)
-26/12/20 23:39:00 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220233900-0003/0 on hostPort 172.19.0.4:46841 with 2 core(s), 1500.0 MiB RAM
-26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220233900-0003/1 on worker-20261220233701-172.19.0.6-41979 (172.19.0.6:41979) with 2 core(s)
-26/12/20 23:39:00 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220233900-0003/1 on hostPort 172.19.0.6:41979 with 2 core(s), 1500.0 MiB RAM
-26/12/20 23:39:00 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44245.
-26/12/20 23:39:00 INFO NettyBlockTransferService: Server created on aa744afe0644:44245
-26/12/20 23:39:00 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
-26/12/20 23:39:00 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, aa744afe0644, 44245, None)
-26/12/20 23:39:00 INFO BlockManagerMasterEndpoint: Registering block manager aa744afe0644:44245 with 434.4 MiB RAM, BlockManagerId(driver, aa744afe0644, 44245, None)
-26/12/20 23:39:00 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, aa744afe0644, 44245, None)
-26/12/20 23:39:00 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, aa744afe0644, 44245, None)
-26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261220233900-0003/1 is now RUNNING
-26/12/20 23:39:00 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261220233900-0003/0 is now RUNNING
-26/12/20 23:39:00 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261220233900-0003.inprogress
-26/12/20 23:39:00 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/29 14:24:58 INFO SparkContext: Running Spark version 3.5.1
+26/12/29 14:24:58 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/29 14:24:58 INFO SparkContext: Java version 11.0.22
+26/12/29 14:24:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:24:58 INFO ResourceUtils: ==============================================================
+26/12/29 14:24:58 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 14:24:58 INFO ResourceUtils: ==============================================================
+26/12/29 14:24:58 INFO SparkContext: Submitted application: sahlpay-partie3-sql-dataframes
+26/12/29 14:24:58 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1500, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 14:24:58 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 14:24:58 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 14:24:58 INFO SecurityManager: Changing view acls to: root
+26/12/29 14:24:58 INFO SecurityManager: Changing modify acls to: root
+26/12/29 14:24:58 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 14:24:58 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 14:24:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/29 14:24:58 INFO Utils: Successfully started service 'sparkDriver' on port 36669.
+26/12/29 14:24:58 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 14:24:58 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 14:24:58 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 14:24:58 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 14:24:58 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 14:24:58 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d7cccf91-2136-4018-b9db-34db10c04c90
+26/12/29 14:24:58 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/29 14:24:58 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 14:24:58 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/29 14:24:58 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/29 14:24:58 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/29 14:24:58 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 17 ms (0 ms spent in bootstraps)
+26/12/29 14:24:58 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261229142458-0002
+26/12/29 14:24:58 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229142458-0002/0 on worker-20261229140920-172.19.0.6-42195 (172.19.0.6:42195) with 2 core(s)
+26/12/29 14:24:58 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229142458-0002/0 on hostPort 172.19.0.6:42195 with 2 core(s), 1500.0 MiB RAM
+26/12/29 14:24:58 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229142458-0002/1 on worker-20261229140920-172.19.0.5-37221 (172.19.0.5:37221) with 2 core(s)
+26/12/29 14:24:58 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229142458-0002/1 on hostPort 172.19.0.5:37221 with 2 core(s), 1500.0 MiB RAM
+26/12/29 14:24:58 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44623.
+26/12/29 14:24:58 INFO NettyBlockTransferService: Server created on 7450358d924c:44623
+26/12/29 14:24:58 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 14:24:58 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 7450358d924c, 44623, None)
+26/12/29 14:24:58 INFO BlockManagerMasterEndpoint: Registering block manager 7450358d924c:44623 with 434.4 MiB RAM, BlockManagerId(driver, 7450358d924c, 44623, None)
+26/12/29 14:24:58 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 7450358d924c, 44623, None)
+26/12/29 14:24:58 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229142458-0002/0 is now RUNNING
+26/12/29 14:24:58 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229142458-0002/1 is now RUNNING
+26/12/29 14:24:58 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 7450358d924c, 44623, None)
+26/12/29 14:24:59 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261229142458-0002.inprogress
+26/12/29 14:24:59 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
 
 ==============================================================================
   1. Lecture avec schema explicite (sans inference)
 ==============================================================================
-26/12/20 23:39:02 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/29 14:25:00 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
 root
  |-- tx_id: string (nullable = true)
  |-- type: string (nullable = true)
@@ -72,7 +72,7 @@ root
 
 [Stage 0:>                                                          (0 + 3) / 3][Stage 0:===================>                                       (1 + 2) / 3]                                                                                Transactions : 50000 evenements
 Merchants    : 300 commercants
-[Stage 6:>                                                          (0 + 3) / 3][Stage 6:===================>                                       (1 + 2) / 3]                                                                                COMPLETED    : 15115 evenements
+[Stage 6:===================>                                       (1 + 2) / 3]                                                                                COMPLETED    : 15158 evenements
 
 ==============================================================================
   2a. Montant par ville - API DataFrame
@@ -80,19 +80,19 @@ Merchants    : 300 commercants
 +----------+---------------+-------------+-------------+
 |city      |nb_transactions|montant_total|montant_moyen|
 +----------+---------------+-------------+-------------+
-|Marrakech |1575           |599090.91    |380.38       |
-|Oujda     |991            |570737.93    |575.92       |
-|Kenitra   |1031           |495510.14    |480.61       |
-|Casablanca|2999           |475984.43    |158.71       |
-|Rabat     |2502           |462840.88    |184.99       |
-|Agadir    |1102           |416983.73    |378.39       |
-|Fes       |1563           |382361.62    |244.63       |
-|Tanger    |1393           |218278.2     |156.7        |
-|Meknes    |1007           |180024.47    |178.77       |
-|Tetouan   |952            |160293.52    |168.38       |
+|Marrakech |1691           |642690.32    |380.07       |
+|Oujda     |976            |496652.86    |508.87       |
+|Casablanca|2954           |447011.9     |151.32       |
+|Kenitra   |1015           |434979.44    |428.55       |
+|Rabat     |2460           |397931.46    |161.76       |
+|Fes       |1515           |389272.29    |256.95       |
+|Agadir    |1144           |370403.14    |323.78       |
+|Tanger    |1416           |217731.64    |153.77       |
+|Meknes    |1055           |191339.67    |181.36       |
+|Tetouan   |932            |163833.38    |175.79       |
 +----------+---------------+-------------+-------------+
 
-[duree] montant par ville (API DataFrame) : 1.49 s
+[duree] montant par ville (API DataFrame) : 1.26 s
 
 ==============================================================================
   2b. Montant par ville - SQL
@@ -100,19 +100,19 @@ Merchants    : 300 commercants
 +----------+---------------+-------------+-------------+
 |city      |nb_transactions|montant_total|montant_moyen|
 +----------+---------------+-------------+-------------+
-|Marrakech |1575           |599090.91    |380.38       |
-|Oujda     |991            |570737.93    |575.92       |
-|Kenitra   |1031           |495510.14    |480.61       |
-|Casablanca|2999           |475984.43    |158.71       |
-|Rabat     |2502           |462840.88    |184.99       |
-|Agadir    |1102           |416983.73    |378.39       |
-|Fes       |1563           |382361.62    |244.63       |
-|Tanger    |1393           |218278.2     |156.7        |
-|Meknes    |1007           |180024.47    |178.77       |
-|Tetouan   |952            |160293.52    |168.38       |
+|Marrakech |1691           |642690.32    |380.07       |
+|Oujda     |976            |496652.86    |508.87       |
+|Casablanca|2954           |447011.9     |151.32       |
+|Kenitra   |1015           |434979.44    |428.55       |
+|Rabat     |2460           |397931.46    |161.76       |
+|Fes       |1515           |389272.29    |256.95       |
+|Agadir    |1144           |370403.14    |323.78       |
+|Tanger    |1416           |217731.64    |153.77       |
+|Meknes    |1055           |191339.67    |181.36       |
+|Tetouan   |932            |163833.38    |175.79       |
 +----------+---------------+-------------+-------------+
 
-[duree] montant par ville (SQL) : 0.29 s
+[duree] montant par ville (SQL) : 0.22 s
 Les deux ecritures produisent le meme plan physique : l'API DataFrame et SQL passent par le meme optimiseur Catalyst.
 
 ==============================================================================
@@ -121,52 +121,52 @@ Les deux ecritures produisent le meme plan physique : l'API DataFrame et SQL pas
 +-------------+------------+------------+-------------+
 |merchant_city|category    |nb_paiements|montant_total|
 +-------------+------------+------------+-------------+
-|Casablanca   |epicerie    |371         |45942.71     |
-|Casablanca   |mode        |410         |45784.87     |
-|Rabat        |telecom     |344         |42812.64     |
-|Casablanca   |restauration|347         |39562.36     |
-|Casablanca   |carburant   |304         |38249.69     |
-|Casablanca   |e-commerce  |331         |38072.82     |
-|Rabat        |transport   |311         |37329.16     |
-|Marrakech    |mode        |294         |34793.95     |
-|Rabat        |mode        |276         |32909.97     |
-|Casablanca   |pharmacie   |246         |31947.68     |
-|Rabat        |restauration|266         |27194.63     |
-|Casablanca   |transport   |245         |26326.89     |
-|Rabat        |pharmacie   |233         |25110.66     |
-|Tanger       |mode        |198         |24332.57     |
-|Tetouan      |carburant   |163         |22528.29     |
-|Rabat        |carburant   |225         |22412.56     |
-|Tanger       |e-commerce  |180         |21722.87     |
-|Marrakech    |pharmacie   |177         |21597.67     |
-|Casablanca   |telecom     |185         |19628.72     |
-|Rabat        |e-commerce  |138         |19031.8      |
+|Casablanca   |mode        |391         |43038.78     |
+|Casablanca   |epicerie    |356         |41899.48     |
+|Casablanca   |restauration|345         |40896.17     |
+|Casablanca   |carburant   |296         |37978.94     |
+|Rabat        |telecom     |334         |36619.16     |
+|Marrakech    |mode        |305         |36218.68     |
+|Casablanca   |e-commerce  |317         |36128.88     |
+|Rabat        |mode        |269         |34168.14     |
+|Rabat        |transport   |316         |32091.62     |
+|Casablanca   |transport   |248         |29112.08     |
+|Rabat        |pharmacie   |231         |26984.5      |
+|Rabat        |carburant   |227         |25102.27     |
+|Rabat        |restauration|233         |24989.42     |
+|Marrakech    |pharmacie   |214         |22766.5      |
+|Casablanca   |pharmacie   |226         |22739.68     |
+|Casablanca   |telecom     |198         |22456.69     |
+|Tanger       |mode        |198         |21151.55     |
+|Fes          |restauration|156         |20855.49     |
+|Fes          |pharmacie   |187         |19858.28     |
+|Tanger       |telecom     |162         |17762.9      |
 +-------------+------------+------------+-------------+
 only showing top 20 rows
 
-[duree] montant par categorie et par ville : 0.65 s
+[duree] montant par categorie et par ville : 0.67 s
 
 ==============================================================================
   4. UDF amount_band comparee a when/otherwise
 ==============================================================================
-[Stage 20:>                                                         (0 + 3) / 3]                                                                                +-----------+-----+
-|amount_band|count|
-+-----------+-----+
-|      eleve|  313|
-|      micro| 4206|
-|   standard|10596|
-+-----------+-----+
-
-[duree] repartition des bandes - version UDF Python : 0.77 s
 +-----------+-----+
 |amount_band|count|
 +-----------+-----+
-|      eleve|  313|
-|      micro| 4206|
-|   standard|10596|
+|      eleve|  279|
+|      micro| 4161|
+|   standard|10718|
 +-----------+-----+
 
-[duree] repartition des bandes - version when/otherwise : 0.32 s
+[duree] repartition des bandes - version UDF Python : 0.73 s
++-----------+-----+
+|amount_band|count|
++-----------+-----+
+|      eleve|  279|
+|      micro| 4161|
+|   standard|10718|
++-----------+-----+
+
+[duree] repartition des bandes - version when/otherwise : 0.30 s
 Pourquoi when/otherwise est plus rapide :
   - l'UDF Python est une boite noire pour Catalyst : aucune optimisation,
     ni pushdown ni generation de code (Tungsten / whole-stage codegen) ;
@@ -178,8 +178,8 @@ Pourquoi when/otherwise est plus rapide :
 ==============================================================================
   5. Ecriture Parquet partitionnee par city -> s3a://lake/silver/transactions_history
 ==============================================================================
-[Stage 26:>                                                         (0 + 3) / 3]                                                                                [duree] ecriture Parquet (Silver) : 3.62 s
-Relecture : 15115 lignes, 12 colonnes, partitionnement par city.
+[Stage 26:>                                                         (0 + 3) / 3]                                                                                [duree] ecriture Parquet (Silver) : 2.92 s
+Relecture : 15158 lignes, 12 colonnes, partitionnement par city.
 Verification : mc ls --recursive local/lake/silver/transactions_history/
 
 ==============================================================================
@@ -291,12 +291,12 @@ AdaptiveSparkPlan isFinalPlan=false
 ==============================================================================
   7. Durees mesurees (a comparer avec la Partie 2)
 ==============================================================================
-  - montant par ville (API DataFrame)                    1.49 s
-  - montant par ville (SQL)                              0.29 s
-  - montant par categorie et par ville                   0.65 s
-  - repartition des bandes - version UDF Python          0.77 s
-  - repartition des bandes - version when/otherwise      0.32 s
-  - ecriture Parquet (Silver)                            3.62 s
+  - montant par ville (API DataFrame)                    1.26 s
+  - montant par ville (SQL)                              0.22 s
+  - montant par categorie et par ville                   0.67 s
+  - repartition des bandes - version UDF Python          0.73 s
+  - repartition des bandes - version when/otherwise      0.30 s
+  - ecriture Parquet (Silver)                            2.92 s
 
 RDD / DataFrame / Dataset :
   - RDD : collection distribuee d'objets Python, typage non connu de

@@ -1,0 +1,270 @@
+26/12/29 14:44:44 INFO SparkContext: Running Spark version 3.5.1
+26/12/29 14:44:44 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/29 14:44:44 INFO SparkContext: Java version 11.0.22
+26/12/29 14:44:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:44:44 INFO ResourceUtils: ==============================================================
+26/12/29 14:44:44 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 14:44:44 INFO ResourceUtils: ==============================================================
+26/12/29 14:44:44 INFO SparkContext: Submitted application: sahlpay-partie6-graphframes
+26/12/29 14:44:44 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1200, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 14:44:44 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 14:44:44 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 14:44:44 INFO SecurityManager: Changing view acls to: root
+26/12/29 14:44:44 INFO SecurityManager: Changing modify acls to: root
+26/12/29 14:44:44 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 14:44:44 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 14:44:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/29 14:44:44 INFO Utils: Successfully started service 'sparkDriver' on port 35929.
+26/12/29 14:44:44 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 14:44:45 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 14:44:45 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 14:44:45 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 14:44:45 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 14:44:45 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6453ea8f-c02b-4098-8462-3f2129d96ac0
+26/12/29 14:44:45 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/29 14:44:45 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 14:44:45 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/29 14:44:45 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/29 14:44:45 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/29 14:44:45 INFO TransportClientFactory: Successfully created connection to spark-master/172.19.0.3:7077 after 18 ms (0 ms spent in bootstraps)
+26/12/29 14:44:45 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261229144445-0010
+26/12/29 14:44:45 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229144445-0010/0 on worker-20261229140920-172.19.0.6-42195 (172.19.0.6:42195) with 1 core(s)
+26/12/29 14:44:45 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229144445-0010/0 on hostPort 172.19.0.6:42195 with 1 core(s), 1200.0 MiB RAM
+26/12/29 14:44:45 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261229144445-0010/1 on worker-20261229140920-172.19.0.5-37221 (172.19.0.5:37221) with 1 core(s)
+26/12/29 14:44:45 INFO StandaloneSchedulerBackend: Granted executor ID app-20261229144445-0010/1 on hostPort 172.19.0.5:37221 with 1 core(s), 1200.0 MiB RAM
+26/12/29 14:44:45 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38189.
+26/12/29 14:44:45 INFO NettyBlockTransferService: Server created on 7450358d924c:38189
+26/12/29 14:44:45 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 14:44:45 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 7450358d924c, 38189, None)
+26/12/29 14:44:45 INFO BlockManagerMasterEndpoint: Registering block manager 7450358d924c:38189 with 434.4 MiB RAM, BlockManagerId(driver, 7450358d924c, 38189, None)
+26/12/29 14:44:45 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 7450358d924c, 38189, None)
+26/12/29 14:44:45 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 7450358d924c, 38189, None)
+26/12/29 14:44:45 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229144445-0010/0 is now RUNNING
+26/12/29 14:44:45 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261229144445-0010/1 is now RUNNING
+26/12/29 14:44:45 INFO SingleEventLogFileWriter: Logging events to file:/opt/sahlpay/spark-events/app-20261229144445-0010.inprogress
+26/12/29 14:44:45 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/29 14:44:45 WARN SparkContext: Spark is not running in local mode, therefore the checkpoint directory must not be on the local filesystem. Directory '/tmp/sahlpay-graphframes-checkpoints' appears to be on the local filesystem.
+26/12/29 14:44:46 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                /opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py:168: UserWarning: DataFrame.sql_ctx is an internal property, and will be removed in future releases. Use DataFrame.sparkSession instead.
+
+==============================================================================
+  2. Controle du graphe
+==============================================================================
+[Stage 2:>                                                          (0 + 2) / 4][Stage 2:==============>                                            (1 + 2) / 4][Stage 2:============================================>              (3 + 1) / 4]                                                                                +-----------+-----+
+|type_sommet|count|
++-----------+-----+
+|device     |1134 |
+|merchant   |300  |
+|wallet     |2000 |
++-----------+-----+
+
++------------+-----+
+|relation    |count|
++------------+-----+
+|PAYS        |9244 |
+|TRANSFERS_TO|5245 |
+|USES_DEVICE |2092 |
++------------+-----+
+
+Sommets : 3434
+Aretes  : 16581
+Aretes orphelines : 0 (attendu : 0)
+
+==============================================================================
+  3a. Motif : appareils partages par plusieurs comptes
+==============================================================================
+/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py:147: UserWarning: DataFrame constructor is internal. Do not directly use it.
+[duree] motif appareils partages : 1.06 s
+Paires de comptes partageant un appareil : 2336
++---------+--------+--------+---------------+
+|device_id|compte_a|compte_b|nb_transactions|
++---------+--------+--------+---------------+
+|D-00016f |W-11261 |W-11973 |46             |
+|D-00016f |W-10472 |W-11973 |42             |
+|D-00016f |W-10583 |W-11973 |38             |
+|D-000294 |W-10644 |W-11227 |37             |
+|D-000224 |W-10667 |W-11904 |37             |
+|D-000224 |W-10683 |W-11904 |36             |
+|D-00016f |W-11875 |W-11973 |36             |
+|D-00059b |W-10095 |W-11172 |35             |
+|D-0005b3 |W-11139 |W-11492 |34             |
+|D-000438 |W-11029 |W-11864 |33             |
++---------+--------+--------+---------------+
+only showing top 10 rows
+
+
+==============================================================================
+  3b. Motif : transferts circulaires A -> B -> C -> A
+==============================================================================
+[duree] motif transferts circulaires : 0.83 s
+Cycles de longueur 3 : 12
++--------+--------+--------+---------------+-------------+-----------+
+|compte_a|compte_b|compte_c|nb_transactions|montant_total|montant_min|
++--------+--------+--------+---------------+-------------+-----------+
+|W-10022 |W-11904 |W-10934 |52             |281964.28    |83726.82   |
+|W-10614 |W-11492 |W-11212 |49             |269614.54    |72394.44   |
+|W-10644 |W-11572 |W-11469 |46             |265176.76    |58135.43   |
+|W-11568 |W-11864 |W-11973 |52             |264850.17    |63585.78   |
+|W-10781 |W-11877 |W-11483 |41             |203726.94    |45708.05   |
+|W-10778 |W-11072 |W-11172 |39             |172345.97    |46262.9    |
+|W-10467 |W-10744 |W-11181 |3              |1596.0       |131.95     |
+|W-10076 |W-11333 |W-11819 |3              |873.54       |88.14      |
+|W-10073 |W-10301 |W-10971 |3              |560.17       |16.88      |
+|W-10595 |W-11239 |W-11981 |3              |478.83       |67.01      |
++--------+--------+--------+---------------+-------------+-----------+
+only showing top 10 rows
+
+
+==============================================================================
+  3c. Motif : chaine compte -> compte -> commercant
+==============================================================================
+[duree] motif chaines vers commercant : 0.67 s
+Chaines trouvees : 23944
++-------------+-------------+-----------+----------------------+------------+------------+---------------+
+|compte_source|compte_relais|merchant_id|merchant              |category    |montant_recu|montant_depense|
++-------------+-------------+-----------+----------------------+------------+------------+---------------+
+|W-11973      |W-11568      |M-157      |Pret a Porter 157     |mode        |137076.58   |123.81         |
+|W-11973      |W-11568      |M-069      |Pharmacie Al Shifa 069|pharmacie   |137076.58   |176.46         |
+|W-11973      |W-11568      |M-298      |Epicerie El Baraka 298|epicerie    |137076.58   |18.61          |
+|W-10644      |W-11572      |M-163      |Pret a Porter 163     |mode        |127838.68   |129.64         |
+|W-10644      |W-11572      |M-260      |Pret a Porter 260     |mode        |127838.68   |502.06         |
+|W-10644      |W-11572      |M-225      |Station Atlas 225     |carburant   |127838.68   |59.21          |
+|W-10644      |W-11572      |M-219      |Station Atlas 219     |carburant   |127838.68   |53.68          |
+|W-10644      |W-11572      |M-264      |Boutique Mobile 264   |telecom     |127838.68   |241.38         |
+|W-10644      |W-11572      |M-127      |Restaurant Zitoune 127|restauration|127838.68   |191.22         |
+|W-10644      |W-11572      |M-291      |Taxi Plus 291         |transport   |127838.68   |35.35          |
++-------------+-------------+-----------+----------------------+------------+------------+---------------+
+only showing top 10 rows
+
+
+==============================================================================
+  3d. Degres et comptes collecteurs
+==============================================================================
+[duree] degres : 0.70 s
+Degres entrants les plus eleves (toutes relations) :
++-------+-----------+--------+
+|id     |type_sommet|inDegree|
++-------+-----------+--------+
+|W-10493|wallet     |72      |
+|W-10156|wallet     |62      |
+|W-10419|wallet     |60      |
+|W-11492|wallet     |54      |
+|W-10739|wallet     |54      |
+|M-155  |merchant   |47      |
+|M-228  |merchant   |45      |
+|M-244  |merchant   |45      |
+|M-098  |merchant   |43      |
+|M-277  |merchant   |43      |
++-------+-----------+--------+
+only showing top 10 rows
+
+Degres sortants les plus eleves :
++-------+-----------+---------+
+|id     |type_sommet|outDegree|
++-------+-----------+---------+
+|W-11259|wallet     |21       |
+|W-10447|wallet     |19       |
+|W-10564|wallet     |19       |
+|W-10858|wallet     |18       |
+|W-11853|wallet     |18       |
+|W-11177|wallet     |18       |
+|W-11595|wallet     |17       |
+|W-11754|wallet     |17       |
+|W-11333|wallet     |17       |
+|W-11550|wallet     |16       |
++-------+-----------+---------+
+only showing top 10 rows
+
+Comptes recevant le plus de virements distincts :
++-------+----------+------------+------------+-------------+
+|id     |nb_payeurs|nb_virements|montant_recu|montant_moyen|
++-------+----------+------------+------------+-------------+
+|W-10493|72        |78          |7621.6      |97.71        |
+|W-10156|62        |62          |6603.18     |106.5        |
+|W-10419|60        |62          |6926.63     |111.72       |
+|W-10739|54        |54          |5120.44     |94.82        |
+|W-11492|54        |71          |96144.62    |1354.15      |
+|W-10353|8         |8           |1354.88     |169.36       |
+|W-11276|8         |8           |2545.5      |318.19       |
+|W-11087|8         |8           |1401.95     |175.24       |
+|W-11649|8         |9           |1383.07     |153.67       |
+|W-10665|7         |8           |3179.56     |397.45       |
++-------+----------+------------+------------+-------------+
+only showing top 10 rows
+
+
+==============================================================================
+  6. Liste motivee des cas inhabituels
+==============================================================================
+Seuils : appareil partage >= 8 comptes ; collecteur >= 15 payeurs distincts ; cycle avec transferts >= 1000.0 MAD
+[Stage 78:===================================================>      (8 + 0) / 9]                                                                                [Stage 83:===================================================>      (8 + 0) / 9]                                                                                [duree] liste des anomalies : 2.44 s
+Cas retenus : 15
++--------------------+-----+
+|type_anomalie       |count|
++--------------------+-----+
+|appareil_partage    |4    |
+|compte_collecteur   |5    |
+|transfert_circulaire|6    |
++--------------------+-----+
+
++-----------------------------+--------------------+---------+--------------------------------------------------------------------------------+---------------+-------------+
+|entite                       |type_anomalie       |score    |motif                                                                           |nb_transactions|montant_total|
++-----------------------------+--------------------+---------+--------------------------------------------------------------------------------+---------------+-------------+
+|D-SHARED00                   |appareil_partage    |25.0     |appareil utilise par 25 comptes distincts (seuil 8)                             |80             |37853.69     |
+|D-SHARED03                   |appareil_partage    |24.0     |appareil utilise par 24 comptes distincts (seuil 8)                             |75             |37285.34     |
+|D-SHARED01                   |appareil_partage    |23.0     |appareil utilise par 23 comptes distincts (seuil 8)                             |73             |39090.03     |
+|D-SHARED02                   |appareil_partage    |23.0     |appareil utilise par 23 comptes distincts (seuil 8)                             |82             |41667.55     |
+|W-10493                      |compte_collecteur   |72.0     |compte recevant des virements de 72 payeurs distincts, montant moyen 97.71 MAD  |78             |7621.6       |
+|W-10156                      |compte_collecteur   |62.0     |compte recevant des virements de 62 payeurs distincts, montant moyen 106.5 MAD  |62             |6603.18      |
+|W-10419                      |compte_collecteur   |60.0     |compte recevant des virements de 60 payeurs distincts, montant moyen 111.72 MAD |62             |6926.63      |
+|W-11492                      |compte_collecteur   |54.0     |compte recevant des virements de 54 payeurs distincts, montant moyen 1354.15 MAD|71             |96144.62     |
+|W-10739                      |compte_collecteur   |54.0     |compte recevant des virements de 54 payeurs distincts, montant moyen 94.82 MAD  |54             |5120.44      |
+|W-10022 -> W-11904 -> W-10934|transfert_circulaire|281964.28|cycle de 3 comptes, montant cumule 281964.28 MAD                                |52             |281964.28    |
+|W-10614 -> W-11492 -> W-11212|transfert_circulaire|269614.54|cycle de 3 comptes, montant cumule 269614.54 MAD                                |49             |269614.54    |
+|W-10644 -> W-11572 -> W-11469|transfert_circulaire|265176.76|cycle de 3 comptes, montant cumule 265176.76 MAD                                |46             |265176.76    |
+|W-11568 -> W-11864 -> W-11973|transfert_circulaire|264850.17|cycle de 3 comptes, montant cumule 264850.17 MAD                                |52             |264850.17    |
+|W-10781 -> W-11877 -> W-11483|transfert_circulaire|203726.94|cycle de 3 comptes, montant cumule 203726.94 MAD                                |41             |203726.94    |
+|W-10778 -> W-11072 -> W-11172|transfert_circulaire|172345.97|cycle de 3 comptes, montant cumule 172345.97 MAD                                |39             |172345.97    |
++-----------------------------+--------------------+---------+--------------------------------------------------------------------------------+---------------+-------------+
+
+
+==============================================================================
+  6b. Confrontation aux scenarios injectes par producer.py
+==============================================================================
+Type                    Injectes  Detectes  Retrouves  Faux positifs
+--------------------------------------------------------------------
+appareil_partage               4         4          4              0
+compte_collecteur              5         5          5              0
+transfert_circulaire           6         6          6              0
+
+Lecture : un faux positif n'est pas une erreur du calcul, c'est une
+structure reelle du graphe que les seuils retiennent sans qu'elle vienne
+d'un scenario injecte - par exemple trois comptes qui s'echangent de
+l'argent de proche en proche. C'est exactement pourquoi la liste doit
+etre examinee et non appliquee automatiquement.
+
+==============================================================================
+  7. Exports Parquet -> s3a://lake/gold/graph_analysis
+==============================================================================
+[Stage 133:==========================================>              (3 + 1) / 4]                                                                                [duree] exports : 3.85 s
+anomalies/ (partitionnees par type_anomalie), motif_*/ et degres_graphframes/
+Visualisation ecrite : /opt/sahlpay/data/graph/sous_graphe_suspect.html (25 comptes autour de D-SHARED00)
+
+==============================================================================
+  Metriques pour le tableau de bord conformite
+==============================================================================
+  sommets                : 3434
+  aretes                 : 16581
+  appareils partages     : 4
+  comptes collecteurs    : 5
+  transferts circulaires : 6
+
+==============================================================================
+  Durees (a comparer avec GraphX)
+==============================================================================
+  - motif appareils partages                   1.06 s
+  - motif transferts circulaires               0.83 s
+  - motif chaines vers commercant              0.67 s
+  - degres                                     0.70 s
+  - liste des anomalies                        2.44 s
+  - exports                                    3.85 s

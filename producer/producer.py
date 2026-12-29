@@ -127,9 +127,12 @@ class Catalog:
 class TransactionGenerator:
     """Produit des evenements de transaction, un par changement d'etat."""
 
-    def __init__(self, catalog: Catalog, rng: random.Random, start: datetime):
+    def __init__(self, catalog: Catalog, rng: random.Random, start: datetime,
+                 realtime: bool = False):
         self.catalog = catalog
         self.rng = rng
+        # realtime : l'horloge du generateur suit l'horloge du mur (mode kafka).
+        self.realtime = realtime
         self.clock = start
         self.counter = 0
         self.pending_duplicates = []
@@ -269,13 +272,26 @@ class TransactionGenerator:
         tx_id = self._next_tx_id()
         channel = rng.choices(CHANNELS, weights=CHANNEL_WEIGHTS, k=1)[0]
 
-        # L'horloge logique avance d'un pas aleatoire a chaque transaction.
-        self.clock += timedelta(milliseconds=rng.randint(20, 400))
+        # En mode temps reel, l'horloge du generateur est l'horloge du mur :
+        # sans cela les horodatages metier derivent dans le futur et le retard
+        # mesure a l'arrivee (kafka_timestamp - event_time) devient negatif.
+        # En mode fichier, l'horloge avance d'un pas logique, ce qui permet de
+        # fabriquer un historique de plusieurs jours en quelques secondes.
+        if self.realtime:
+            self.clock = datetime.now(timezone.utc)
+        else:
+            self.clock += timedelta(milliseconds=rng.randint(20, 400))
+
+        # Les etats d'une transaction sont espaces de quelques secondes. On les
+        # tire d'abord, pour caler le cycle de facon que son dernier etat tombe
+        # sur l'horloge courante : tous les evenements sont alors dans le passe.
+        statuts = self._statuses()
+        ecarts = [timedelta(seconds=rng.randint(1, 20)) for _ in statuts]
+        event_time = self.clock - sum(ecarts, timedelta())
+
         events = []
-        event_time = self.clock
-        for status in self._statuses():
-            # Quelques secondes separent deux etats de la meme transaction.
-            event_time = event_time + timedelta(seconds=rng.randint(1, 20))
+        for status, ecart in zip(statuts, ecarts):
+            event_time = event_time + ecart
 
             event = {
                 "tx_id": tx_id,
@@ -468,7 +484,8 @@ def main() -> None:
         start = datetime.now(timezone.utc)
 
     catalog = Catalog(Path(args.merchants), rng)
-    generator = TransactionGenerator(catalog, rng, start)
+    generator = TransactionGenerator(catalog, rng, start,
+                                     realtime=(args.mode == "kafka"))
 
     if args.verite:
         ecrire_verite_terrain(catalog, args.verite)

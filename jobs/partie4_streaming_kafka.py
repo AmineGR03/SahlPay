@@ -263,7 +263,7 @@ def main() -> None:
 
     if args.duration:
         print(f"\nArret automatique dans {args.duration} s.")
-        termine = spark.streams.awaitAnyTermination(args.duration * 1000)
+        termine = spark.streams.awaitAnyTermination(args.duration)
         for requete in requetes:
             requete.stop()
         banner("Progression du dernier micro-batch de chaque requete")

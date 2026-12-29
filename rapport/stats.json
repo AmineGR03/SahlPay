@@ -1,92 +1,93 @@
 {
   "evenements": 50000,
-  "completed": 15115,
+  "completed": 15158,
   "statuts": {
-    "INITIATED": 17081,
-    "AUTHORIZED": 15076,
-    "COMPLETED": 15115,
-    "REVERSED": 719,
-    "REJECTED": 2009
+    "INITIATED": 17085,
+    "AUTHORIZED": 15120,
+    "COMPLETED": 15158,
+    "REJECTED": 1951,
+    "REVERSED": 686
   },
   "canaux": {
-    "APP": 22378,
-    "QR": 20273,
-    "USSD": 7349
+    "APP": 22387,
+    "QR": 20061,
+    "USSD": 7552
   },
   "types": {
-    "P2P": 18086,
-    "P2M": 31914
+    "P2P": 18582,
+    "P2M": 31418
   },
   "par_ville": {
     "Marrakech": {
-      "nb": 1575,
-      "total": 599090.91,
-      "moyen": 380.38
+      "nb": 1691,
+      "total": 642690.32,
+      "moyen": 380.07
     },
     "Oujda": {
-      "nb": 991,
-      "total": 570737.93,
-      "moyen": 575.92
-    },
-    "Kenitra": {
-      "nb": 1031,
-      "total": 495510.14,
-      "moyen": 480.61
+      "nb": 976,
+      "total": 496652.86,
+      "moyen": 508.87
     },
     "Casablanca": {
-      "nb": 2999,
-      "total": 475984.43,
-      "moyen": 158.71
+      "nb": 2954,
+      "total": 447011.9,
+      "moyen": 151.32
+    },
+    "Kenitra": {
+      "nb": 1015,
+      "total": 434979.44,
+      "moyen": 428.55
     },
     "Rabat": {
-      "nb": 2502,
-      "total": 462840.88,
-      "moyen": 184.99
-    },
-    "Agadir": {
-      "nb": 1102,
-      "total": 416983.73,
-      "moyen": 378.39
+      "nb": 2460,
+      "total": 397931.46,
+      "moyen": 161.76
     },
     "Fes": {
-      "nb": 1563,
-      "total": 382361.62,
-      "moyen": 244.63
+      "nb": 1515,
+      "total": 389272.29,
+      "moyen": 256.95
+    },
+    "Agadir": {
+      "nb": 1144,
+      "total": 370403.14,
+      "moyen": 323.78
     },
     "Tanger": {
-      "nb": 1393,
-      "total": 218278.2,
-      "moyen": 156.7
+      "nb": 1416,
+      "total": 217731.64,
+      "moyen": 153.77
     },
     "Meknes": {
-      "nb": 1007,
-      "total": 180024.47,
-      "moyen": 178.77
+      "nb": 1055,
+      "total": 191339.67,
+      "moyen": 181.36
     },
     "Tetouan": {
-      "nb": 952,
-      "total": 160293.52,
-      "moyen": 168.38
+      "nb": 932,
+      "total": 163833.38,
+      "moyen": 175.79
     }
   },
-  "evenements_hors_ordre": 49272,
-  "part_hors_ordre": 98.54,
-  "retard_max_min": 16.0,
-  "au_dela_du_watermark": 840,
+  "evenements_hors_ordre": 46477,
+  "part_hors_ordre": 92.95,
+  "retard_max_min": 15.0,
+  "au_dela_du_watermark": 688,
   "bandes": {
-    "standard": 10596,
-    "micro": 4206,
-    "eleve": 313
+    "standard": 10718,
+    "micro": 4161,
+    "eleve": 279
   },
   "comptes_par_appareil": {
-    "1": 549,
+    "1": 547,
     "2": 382,
-    "3": 136,
-    "4": 47,
+    "3": 137,
+    "4": 46,
     "5": 17,
     "6": 1,
-    "24": 2,
-    "25": 2
+    "23": 2,
+    "24": 1,
+    "25": 1
   },
   "courbe_seuil_appareil": {
     "seuils": [
@@ -104,7 +105,7 @@
     ],
     "faux_positifs": [
       201,
-      65,
+      64,
       18,
       1,
       0,

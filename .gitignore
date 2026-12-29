@@ -23,3 +23,15 @@ rapport/captures/*
 # Journaux d execution produits par les conteneurs
 data/producer-kafka.log
 data/graph/
+
+# Fichiers auxiliaires LaTeX
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+rapport/*.lof
+rapport/*.lot
+rapport/*.fls
+rapport/*.fdb_latexmk
+rapport/*.synctex.gz
+rapport/_*.log
