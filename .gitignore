@@ -16,9 +16,11 @@ derby.log
 # Environnement local
 .env
 
-# Captures du rapport
+# Captures du rapport : les images d'execution sont versionnees, elles
+# servent de preuve dans le rapport et dans la fiche de presentation.
 rapport/captures/*
 !rapport/captures/.gitkeep
+!rapport/captures/*.png
 
 # Journaux d execution produits par les conteneurs
 data/producer-kafka.log
