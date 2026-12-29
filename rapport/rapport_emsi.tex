@@ -360,6 +360,14 @@ de rejouer un traitement après correction d'un bogue. La couche Silver porte
 les données nettoyées et enrichies. La couche Gold ne contient que des
 résultats agrégés, destinés au tableau de bord conformité.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{captures/01-spark-master-ui.png}
+\caption{Interface du Spark Master pendant une exécution. Les deux Workers sont en état \texttt{ALIVE}, les quatre cœurs sont alloués, et l'application en cours apparaît dans \emph{Running Applications}. C'est la preuve que le calcul est distribué sur deux processus distincts et non exécuté localement.}
+\label{fig:master-ui}
+\end{figure}
+
 \section{Technologies utilisées}
 \label{sec:technos}
 
@@ -399,6 +407,14 @@ Windows & 11 Pro & Système hôte \\
 \hline
 \end{tabularx}
 \end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{captures/02-minio-lake.png}
+\caption{Le bucket \texttt{lake} dans la console MinIO. Les quatre préfixes correspondent aux trois couches du lac et aux checkpoints de Structured Streaming. Le stockage objet est séparé du calcul : les conteneurs Spark peuvent être détruits sans perdre les données.}
+\label{fig:minio-lake}
+\end{figure}
 
 \section{Le socle Docker et le retrait des images Bitnami}
 \label{sec:images}
@@ -501,6 +517,14 @@ La conséquence directe est que \texttt{sc.defaultParallelism} vaut 4, et que
 4. Laisser la valeur par défaut sur un cluster de quatre cœurs produit 200
 partitions dont la plupart sont vides, et le coût d'ordonnancement dépasse
 alors le coût du calcul.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{captures/03-partie1-cluster.png}
+\caption{Sortie du job de vérification du cluster. On y lit la version de Spark, l'URL du Master, le parallélisme par défaut (4, soit deux Workers à deux cœurs), les deux executors enregistrés avec leur adresse, un calcul distribué de contrôle, puis le contenu du bucket lu à travers le connecteur S3A. Une seule exécution valide à la fois le cluster et l'accès au stockage.}
+\label{fig:partie1}
+\end{figure}
 
 \section{Organisation du code}
 
@@ -868,6 +892,14 @@ Le décrochement \texttt{+-(2)} marque la frontière de \emph{stage} : ce qui es
 en dessous s'exécute avant le shuffle sur 2 partitions, ce qui est au-dessus
 après, sur 4. Le \texttt{ShuffledRDD} est la trace du \texttt{reduceByKey}.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{captures/05-partie2-lineage.png}
+\caption{Résultats de la partie 2 et lineage du RDD. Le \texttt{ShuffledRDD} matérialise la redistribution provoquée par \texttt{reduceByKey}, et la ligne \texttt{CachedPartitions: 2; MemorySize: 661.0 KiB} confirme que le cache a bien servi : les trois agrégations qui suivent ne relisent pas le fichier.}
+\label{fig:lineage}
+\end{figure}
+
 \subsection{Pourquoi il y a un shuffle, et ce qu'il coûte}
 
 Pour additionner tous les montants de Casablanca, il faut que ces couples se
@@ -884,6 +916,14 @@ plus dix paires, au lieu des 15\,158 enregistrements qu'un
 \texttt{groupByKey} serait fonctionnellement correct et pourtant trois ordres de
 grandeur plus coûteux en réseau.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{captures/06-partie2-dag.png}
+\caption{Graphe d'exécution du calcul « montant par ville », vu dans la Spark UI. Les deux rectangles sont les deux \emph{stages} : \texttt{Stage 6} lit le fichier et agrège localement, \texttt{Stage 7} termine après la redistribution. La flèche entre les deux \emph{est} le shuffle. Le point vert marque le RDD mis en cache.}
+\label{fig:dag}
+\end{figure}
+
 \subsection{Lineage et tolérance aux pannes}
 
 Un RDD ne conserve pas ses données mais la recette pour les reconstruire. Si un
@@ -894,6 +934,14 @@ de dépendance : pour une dépendance \emph{narrow} (\texttt{map},
 \emph{wide} (\texttt{reduceByKey}), il faut potentiellement toutes les relire.
 C'est ce qui justifie \texttt{checkpoint()} sur un lineage long. Ce mécanisme
 ne protège pas contre la perte du Driver, qui détient le lineage lui-même.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{captures/07-partie2-stages.png}
+\caption{Les mêmes deux stages, vus sous forme de tableau. Les colonnes \emph{Shuffle Write} et \emph{Shuffle Read} portent la même valeur, 891 octets : c'est le volume réellement transféré entre les deux executors. L'agrégation locale de \texttt{reduceByKey} a réduit 15\,158 enregistrements à une poignée de paires partielles.}
+\label{fig:stages}
+\end{figure}
 
 \section{Version DataFrame et SQL (partie 3)}
 
@@ -925,6 +973,14 @@ Les durées mesurées, 1,26~s puis 0,22~s, ne contredisent pas cette affirmation
 le premier appel supporte la lecture du fichier et la mise en cache, le second
 bénéficie des données déjà chargées. C'est un exemple de mesure qu'il serait
 facile d'interpréter à tort comme « SQL est cinq fois plus rapide ».
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{captures/09-partie3-plans-logiques.png}
+\caption{Les trois plans logiques produits par \texttt{explain(True)} : la requête telle qu'écrite, la version résolue contre le catalogue, puis la version optimisée. Dans cette dernière, les filtres \texttt{type = P2M} et \texttt{status = COMPLETED} sont descendus jusqu'au \texttt{FileScan} — c'est le \emph{predicate pushdown} de Catalyst, qui réduit le volume avant même la jointure.}
+\label{fig:plans-logiques}
+\end{figure}
 
 \subsection{UDF contre expression native}
 \label{sec:udf}
@@ -966,6 +1022,14 @@ Sur 15\,000 lignes l'écart se compte en dixièmes de seconde. Sur un flux de
 production il devient le goulot d'étranglement, ce qui explique que le pipeline
 du chapitre~\ref{chap:streaming} n'emploie aucune UDF.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{captures/08-partie3-udf.png}
+\caption{Comparaison de l'UDF Python et de l'expression native. Les deux versions produisent exactement la même répartition (279 / 4\,161 / 10\,718), ce qui écarte toute différence de résultat : seul le temps change, 0,76 s contre 0,28 s, soit un facteur 2,7 sur 15\,158 lignes.}
+\label{fig:udf}
+\end{figure}
+
 \subsection{Jointure : la stratégie choisie par Catalyst}
 \label{sec:jointure}
 
@@ -998,6 +1062,14 @@ Le plan bascule en \texttt{SortMergeJoin}, avec un \texttt{Exchange} de chaque
 côté et deux tris. La comparaison des deux plans montre concrètement ce que la
 diffusion économise.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.46\textheight,keepaspectratio]{captures/10-partie3-broadcast.png}
+\caption{Plan physique de la jointure. Spark a choisi un \texttt{BroadcastHashJoin} : le référentiel de 300 commerçants est diffusé à chaque executor par un \texttt{BroadcastExchange}, et le gros côté n'est jamais déplacé. Le seul \texttt{Exchange hashpartitioning} du plan vient du \texttt{groupBy} qui suit, pas de la jointure.}
+\label{fig:broadcast}
+\end{figure}
+
 \subsection{La couche Silver}
 
 Le résultat enrichi est écrit en Parquet, partitionné par ville :
@@ -1005,6 +1077,14 @@ Le résultat enrichi est écrit en Parquet, partitionné par ville :
 crée un répertoire par ville, si bien qu'une requête filtrant sur une ville ne
 lit que son répertoire --- c'est l'élagage de partitions. Parquet, orienté
 colonnes et compressé, permet en outre de ne lire que les colonnes utiles.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{captures/11-partie3-sortmerge.png}
+\caption{Contre-épreuve : la même jointure avec le seuil de diffusion forcé à $-1$. Le plan bascule en \texttt{SortMergeJoin}, avec un \texttt{Exchange hashpartitioning} \emph{et} un \texttt{Sort} de chaque côté. Comparée à la figure~\ref{fig:broadcast}, elle montre concrètement ce que la diffusion de la petite table économise.}
+\label{fig:sortmerge}
+\end{figure}
 
 \section{Que retenir de la comparaison}
 
@@ -1139,6 +1219,14 @@ exactement à la cadence du producteur : le cluster n'accumule aucun retard. Le
 débit de traitement, de 102 à 262 lignes par seconde selon le sink, donne la
 marge disponible --- un facteur cinq à treize sur ce banc d'essai.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{captures/14-partie4-requetes.png}
+\caption{Les cinq requêtes de streaming démarrées sur le même flux, chacune avec son identifiant. Une source Kafka peut alimenter plusieurs sinks indépendants : console, fichiers JSON, comptage en mode \texttt{complete} et agrégation fenêtrée tournent en parallèle sur les quatre cœurs du cluster.}
+\label{fig:requetes}
+\end{figure}
+
 \section{Le watermark, et ce qu'il écarte}
 
 Le watermark fixe la limite au-delà de laquelle Spark cesse d'attendre les
@@ -1166,7 +1254,23 @@ très grands retards. Sur le jeu batch, 688 événements sur 50\,000 dépassent 
 minutes (section~\ref{sec:retards}) : allonger le watermark à vingt minutes les
 rattraperait et doublerait l'état conservé.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{captures/13-partie4-flux-retards.png}
+\caption{Trois preuves en une image. En haut, le flux brut : on suit le cycle de vie complet de \texttt{TX-00002174}, de \texttt{INITIATED} à \texttt{COMPLETED}, dans la même partition Kafka — conséquence du partitionnement par \texttt{tx\_id}. Au milieu, les retardataires, avec des retards de 2,2 à 5,4 minutes entre l'horodatage métier et l'arrivée. En bas, l'agrégation fenêtrée, dont la colonne \texttt{retard\_max\_s} reste positive.}
+\label{fig:flux-retards}
+\end{figure}
+
 \section{Le pipeline de production}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{captures/12-partie4-fenetres.png}
+\caption{Deux agrégations du même micro-batch. En haut, la fenêtre de dix minutes par ville, avec le retard maximal observé dans chacune. En bas, le comptage par ville et par statut en mode \texttt{complete} : tout le résultat est réécrit à chaque batch, ce qui impose de conserver l'état depuis le démarrage et ne tiendrait pas à l'échelle sur un flux sans fin.}
+\label{fig:fenetres}
+\end{figure}
 
 \subsection{Dédoublonnage sous watermark}
 \label{sec:dedup}
@@ -1185,6 +1289,14 @@ Couples (tx_id, status) : 20298
 Doublons restants       : 0 (attendu : 0)
 \end{lstlisting}
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{captures/15-partie4-bronze.png}
+\caption{La couche Bronze pendant l'exécution du flux. Le répertoire \texttt{event\_date=2026-12-29} est la partition créée par le sink, et \texttt{\_spark\_metadata} est le journal des fichiers validés — c'est lui qui rend le sink fichier idempotent et donc compatible avec l'\emph{exactly-once}.}
+\label{fig:bronze}
+\end{figure}
+
 \subsection{Jointure stream--static}
 
 Le référentiel des commerçants est un DataFrame \textbf{statique} : à chaque
@@ -1194,6 +1306,14 @@ stream--stream. La jointure est un \texttt{left} délibérément : un paiement
 dont le commerçant est inconnu du référentiel ne doit pas disparaître du
 pipeline. La colonne \texttt{amount\_band} est ajoutée en expression native,
 jamais en UDF, pour la raison mesurée en section~\ref{sec:udf}.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{captures/17-partie5-dedoublonnage.png}
+\caption{Contrôle de cohérence de la couche Silver. Le nombre de lignes et le nombre de couples \texttt{(tx\_id, status)} distincts sont égaux : il ne reste aucun doublon, alors que le générateur en injecte environ 2 \% dans le flux. C'est le résultat de \texttt{dropDuplicates} appliqué sous watermark.}
+\label{fig:dedup}
+\end{figure}
 
 \subsection{Trois fenêtrages}
 
@@ -1251,6 +1371,14 @@ fenêtrage ont donc été rendus configurables, les valeurs de l'énoncé restan
 celles par défaut, et la démonstration relancée avec des fenêtres de deux
 minutes. Le comportement initial était correct; c'est la durée de la
 démonstration qui ne l'était pas.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{captures/16-partie5-delta-history.png}
+\caption{Historique complet de la table Delta Gold. Dix-huit versions, une par micro-batch, mais seules deux écrivent des lignes (5 et 10). Toutes les autres sont à zéro : en mode \texttt{append}, une fenêtre n'est posée qu'une fois fermée par le watermark. Ce n'est pas un dysfonctionnement, c'est la garantie que la ligne écrite est définitive.}
+\label{fig:delta-history}
+\end{figure}
 
 \subsection{Offsets, reprise et exactly-once}
 
@@ -1345,6 +1473,14 @@ analyses le partagent. Sans ce détail, elles ne parleraient pas des mêmes
 sommets et la comparaison de la section~\ref{sec:comparaison} n'aurait aucun
 sens.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.44\textheight,keepaspectratio]{captures/18-partie6-modele-graphe.png}
+\caption{Construction du graphe. Les trois types de sommets (2\,000 comptes, 1\,134 appareils, 300 commerçants) et les trois relations avec leurs volumes agrégés. L'avertissement \texttt{WindowExec: No Partition Defined} est attendu : le calcul du \texttt{vid} attribue un rang global aux sommets, ce qui impose une partition unique. Sur 3\,434 sommets le coût est nul; à grande échelle, il faudrait une autre méthode d'identification.}
+\label{fig:modele-graphe}
+\end{figure}
+
 \section{Motifs avec GraphFrames}
 
 \texttt{find()} exprime un motif de graphe en une ligne, ce que GraphX ne sait
@@ -1388,6 +1524,14 @@ Liste des cas inhabituels & 15 & 2,44 s \\
 Le contraste entre 2\,336 paires et 15 cas retenus résume toute la
 section~\ref{sec:seuils} : un motif n'est pas une anomalie, c'est un candidat.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{captures/19-partie6-anomalies.png}
+\caption{La liste motivée des quinze cas retenus. Les trois seuils sont rappelés en tête, et chaque ligne porte un champ \texttt{motif} qui explicite le critère déclenché. C'est ce qui distingue une file d'examen d'une boîte noire : un analyste peut contester chaque cas sans relire le code.}
+\label{fig:anomalies}
+\end{figure}
+
 \section{GraphX en Scala}
 
 GraphX n'a pas d'API Python : c'est la raison pour laquelle cette partie est
@@ -1424,6 +1568,14 @@ fait circuler des messages jusqu'à convergence. Le graphe des transferts compte
 1\,449 composantes connexes, dont une de \textbf{1\,986 sommets} : la
 quasi-totalité des comptes actifs forment un seul bloc relié, le reste étant
 des comptes isolés.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{captures/21-partie6-graphx.png}
+\caption{Sortie de l'analyse GraphX en Scala. Le graphe chargé est bien le même (3\,434 sommets, 16\,581 arêtes). Les degrés sont instantanés, \texttt{connectedComponents} prend 1,8 s et \texttt{pageRank} 5,7 s — l'écart entre une agrégation en une passe et un algorithme itératif. Les cinq plus forts degrés entrants sont exactement les cinq comptes collecteurs injectés.}
+\label{fig:graphx}
+\end{figure}
 
 \section{Les deux analyses face à face}
 \label{sec:comparaison}
@@ -1463,6 +1615,14 @@ Point faible & bibliothèque externe; un motif long coûte une jointure par él�
 
 Le choix ne se fait donc pas sur le résultat --- il est identique --- mais sur
 la nature de l'analyse : les motifs d'un côté, les algorithmes de l'autre.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{captures/22-partie6-comparaison.png}
+\caption{Les deux API face à face. En haut, aucun écart sur 3\,434 sommets : les colonnes \texttt{entrant\_gf} et \texttt{entrant\_gx} sont identiques ligne par ligne. En bas, le croisement des cas inhabituels avec le PageRank et la taille de leur composante connexe : un compte collecteur ressort par les deux mesures à la fois.}
+\label{fig:comparaison}
+\end{figure}
 
 \section{Seuils, cas retenus et faux positifs}
 \label{sec:seuils}
@@ -1534,6 +1694,14 @@ seuils ont été calibrés sur un jeu dont nous connaissons la fabrication, et l
 séparation nette entre six et vingt-trois comptes par appareil est une
 propriété du générateur. Le chapitre~\ref{chap:limites} revient sur ce point.
 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{captures/20-partie6-verite-terrain.png}
+\caption{Confrontation à la vérité terrain. Les quinze scénarios injectés par le générateur sont retrouvés, sans aucun faux positif. Le commentaire sous le tableau rappelle qu'un faux positif n'est pas une erreur de calcul mais une structure réelle du graphe que le seuil retient — raison pour laquelle la liste s'examine et ne s'applique pas.}
+\label{fig:verite}
+\end{figure}
+
 \section{Restitution}
 
 Les résultats sont exportés en Parquet sous \texttt{lake/gold/graph\_analysis/}
@@ -1545,6 +1713,14 @@ par exemple « appareil utilisé par 25 comptes distincts (seuil 8) ».
 Le job produit enfin une représentation visuelle du sous-graphe le plus
 suspect : \texttt{D-SHARED00} au centre, les 25 comptes autour, l'épaisseur du
 trait proportionnelle au nombre de transactions.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{captures/23-partie6-sous-graphe.png}
+\caption{Le sous-graphe le plus suspect, exporté par le job. L'appareil \texttt{D-SHARED00} au centre, les vingt-cinq comptes qui l'utilisent autour, l'épaisseur du trait proportionnelle au nombre de transactions. La phrase sous le titre fait partie de la figure : « structure à examiner, pas une fraude établie ».}
+\label{fig:sous-graphe}
+\end{figure}
 
 \needspace{8\baselineskip}
 \section*{Conclusion du chapitre}

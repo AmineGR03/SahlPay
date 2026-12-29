@@ -196,9 +196,14 @@ def main() -> None:
         # 7. Elements pour le rapport
         # ------------------------------------------------------------------
         banner("7. Elements pour le rapport")
-        nb_stages = total_par_ville.toDebugString().decode("utf-8").count("\n|")
+        lineage = total_par_ville.toDebugString().decode("utf-8")
+        # Chaque "+-(" marque une frontiere de stage dans le lineage, et chaque
+        # ShuffledRDD une redistribution des donnees entre executors.
+        nb_stages = lineage.count("+-(") + 1
+        nb_shuffles = lineage.count("ShuffledRDD")
         print(f"Partitions apres shuffle : {total_par_ville.getNumPartitions()}")
-        print(f"Dependances shuffle dans le lineage : {nb_stages}")
+        print(f"Stages dans le lineage   : {nb_stages}")
+        print(f"Dependances shuffle (ShuffledRDD) : {nb_shuffles}")
         print("Durees mesurees :")
         for label, duree in durees.items():
             print(f"  - {label:<40} {duree:>6.2f} s")

@@ -259,6 +259,19 @@ tbody tr:nth-child(even) td { background: #fafbfc; }
 hr { display: none; }
 
 /* Marqueurs a completer par le binome */
+img {
+    display: block;
+    max-width: 100%;
+    /* Les captures de terminal sont hautes : sans plafond, chacune bascule
+       sur la page suivante et laisse une demi-page blanche derriere elle. */
+    max-height: 128mm;
+    height: auto;
+    margin: 3mm auto 4mm auto;
+    border: 1px solid var(--trait);
+    border-radius: 2px;
+    page-break-inside: avoid;
+}
+
 .todo {
     display: inline-block;
     background: var(--fond-todo);
@@ -373,10 +386,17 @@ def convertir(corps_md: str, sauts_de_page: bool = True):
     return html, md.toc
 
 
-def ecrire_pdf(html: str, sortie: Path, navigateur: str) -> None:
-    """Imprime le HTML en PDF avec Edge/Chrome en mode headless."""
+def ecrire_pdf(html: str, sortie: Path, navigateur: str,
+               dossier_images: Path | None = None) -> None:
+    """Imprime le HTML en PDF avec Edge/Chrome en mode headless.
+
+    Le fichier HTML intermediaire est ecrit dans le dossier du document source
+    et non dans un dossier temporaire : c'est la seule facon que les chemins
+    d'images relatifs (``captures/01.png``) soient resolus par le navigateur.
+    """
     with tempfile.TemporaryDirectory() as tmp:
-        source = Path(tmp) / "rapport.html"
+        base = dossier_images or Path(tmp)
+        source = base / "_rendu_temporaire.html"
         source.write_text(html, encoding="utf-8")
         profil = Path(tmp) / "profil"
         commande = [
@@ -390,6 +410,8 @@ def ecrire_pdf(html: str, sortie: Path, navigateur: str) -> None:
             source.as_uri(),
         ]
         resultat = subprocess.run(commande, capture_output=True, text=True, timeout=180)
+        if dossier_images:
+            source.unlink(missing_ok=True)
         if not sortie.exists():
             sys.exit(
                 "Echec de l'impression PDF.\n"
@@ -458,7 +480,8 @@ def main() -> None:
     if args.html:
         Path(args.html).write_text(page, encoding="utf-8")
 
-    ecrire_pdf(page, sortie, trouver_navigateur(args.navigateur))
+    ecrire_pdf(page, sortie, trouver_navigateur(args.navigateur),
+               dossier_images=source.resolve().parent)
     print(f"PDF genere : {sortie} ({sortie.stat().st_size / 1024:.0f} Ko)")
 
 

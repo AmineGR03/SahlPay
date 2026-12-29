@@ -300,11 +300,9 @@ def exporter_visualisation(liste, aretes, sommets, chemin: str) -> None:
 
     largeur, hauteur = 900, 640
     cx, cy, rayon = largeur / 2, hauteur / 2, 240
-    pieces = [
-        f'<circle cx="{cx}" cy="{cy}" r="34" fill="#c0392b" />',
-        f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" fill="#fff" '
-        f'font-size="12" font-weight="700">{html.escape(cible)}</text>',
-    ]
+    # Les traits sont traces en premier : dessines apres, ils passeraient
+    # par-dessus le sommet central et rendraient son libelle illisible.
+    pieces = []
     for index, voisin in enumerate(voisins):
         angle = 2 * math.pi * index / max(len(voisins), 1)
         x = cx + rayon * math.cos(angle)
@@ -319,6 +317,13 @@ def exporter_visualisation(liste, aretes, sommets, chemin: str) -> None:
             f'<text x="{x:.1f}" y="{y + 32:.1f}" text-anchor="middle" '
             f'font-size="9" fill="#2c3e50">{html.escape(voisin["src"])}</text>'
         )
+
+    # Le sommet central est dessine en dernier, donc au-dessus des traits.
+    pieces.append(f'<circle cx="{cx}" cy="{cy}" r="38" fill="#c0392b" '
+                  f'stroke="#fff" stroke-width="3" />')
+    pieces.append(
+        f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" fill="#fff" '
+        f'font-size="13" font-weight="700">{html.escape(cible)}</text>')
 
     document = f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
